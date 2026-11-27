@@ -141,7 +141,7 @@
     <a class="top-cta" href="https://line.me/R/ti/p/@581vndzf" rel="noopener">加 LINE 好友</a>
   </div>
 </header>
-<main id="main" class="subpage topic">
+<main id="main" class="subpage topic" data-slug="christmas">
 <div class="wrap">
   <nav class="crumbs" aria-label="麵包屑"><a href="/zaoan/">早安圖王</a><span aria-hidden="true">›</span><span aria-current="page">聖誕節祝福圖片</span></nav>
 </div>
@@ -156,6 +156,8 @@
   <section id="merry">
     <h2>聖誕快樂圖片</h2>
     <p>聖誕樹、花圈、雪景小屋，暖暖的燈光，中文字清楚好讀。</p>
+    <p class="save-hint" data-ga-loc="save-hint"><b>長按圖片</b>，就能存到手機。<a class="hint-how" href="#save">怎麼存？</a><br>
+      想在圖上寫「媽媽」「阿嬤」？<a class="hint-line" href="https://line.me/R/ti/p/@581vndzf" rel="noopener">加 LINE 免費做 5 張 →</a></p>
     <div class="pic-grid">
       <figure class="pic"><img src="img/christmas-tree-01.webp" width="800" height="800" fetchpriority="high" decoding="async" alt="聖誕節祝福圖片範例：掛滿燈飾的聖誕樹與禮物，寫著「聖誕快樂」"><figcaption>「聖誕快樂」</figcaption></figure>
       <figure class="pic"><img src="img/christmas-tree-02.webp" width="800" height="800" loading="lazy" decoding="async" alt="聖誕節祝福圖片範例：紅金裝飾的聖誕樹與窗外飄雪，寫著「聖誕快樂　平安喜樂」"><figcaption>「聖誕快樂　平安喜樂」</figcaption></figure>
@@ -173,7 +175,7 @@
       </ul>
     </div>
   </section>
-  <div class="topic-cta" data-ga-loc="christmas" id="cta-top">
+  <div class="topic-cta" data-ga-loc="cta-top" id="cta-top">
     <p class="cta-title">想打上親友名字？加 LINE 免費做 5 張</p>
     <p>在 LINE 點選單、打上「阿嬤」「美華姊」這樣的稱呼，AI 大約 20 秒做好。加好友先送 5 張，不用綁卡、不用下載 App。</p>
     <a class="btn-line xl" href="https://line.me/R/ti/p/@581vndzf" rel="noopener"><span class="line-icon" aria-hidden="true">LINE</span><span>加好友・免費做 5 張</span></a>
@@ -215,6 +217,11 @@
       </ul>
     </div>
   </section>
+  <div class="after-save" id="after-save" data-ga-loc="after-save" hidden>
+    <p class="as-title">存好了嗎？想要一張寫上家人名字的？</p>
+    <p>在 LINE 點選單、打上「媽媽」「阿嬤」這樣的稱呼，AI 大約 20 秒做好一張新的。加好友先送 5 張，不用綁卡。</p>
+    <a class="btn-line" href="https://line.me/R/ti/p/@581vndzf" rel="noopener"><span class="line-icon" aria-hidden="true">LINE</span><span>加好友・免費做 5 張</span></a>
+  </div>
   <section id="save">
     <h2>怎麼存圖、傳給親友</h2>
     <ol class="flow">
@@ -224,7 +231,7 @@
     </ol>
     <p class="note-free">這頁的範例圖都是早安圖王用 AI 做的，<b>歡迎長按存圖、分享給親友</b>。</p>
   </section>
-  <div class="topic-cta" data-ga-loc="christmas" id="cta-bottom">
+  <div class="topic-cta" data-ga-loc="cta-bottom" id="cta-bottom">
     <p class="cta-title">想打上親友名字？加 LINE 免費做 5 張</p>
     <p>在 LINE 點選單、打上「阿嬤」「美華姊」這樣的稱呼，AI 大約 20 秒做好。加好友先送 5 張，不用綁卡、不用下載 App。</p>
     <a class="btn-line xl" href="https://line.me/R/ti/p/@581vndzf" rel="noopener"><span class="line-icon" aria-hidden="true">LINE</span><span>加好友・免費做 5 張</span></a>
@@ -283,6 +290,41 @@ document.addEventListener('click', function (e) {
   if (navigator.clipboard && window.isSecureContext) navigator.clipboard.writeText(t).then(done, fallback);
   else fallback();
 });
+// 存圖意圖：範例圖被右鍵（contextmenu，含 Android 長按）或手指按住不動 0.4 秒（iOS 長按不會觸發 contextmenu）
+// → GA4 事件 image_save_intent（每張圖每次瀏覽只送一次），並在那個圖區下方顯示一次 #after-save 提示
+(function () {
+  var imgs = document.querySelectorAll('.pic img');
+  var main = document.getElementById('main');
+  var slug = main ? main.getAttribute('data-slug') || '' : '';
+  var box = document.getElementById('after-save');
+  var sent = {}, timer = null, sx = 0, sy = 0;
+  function intent(img, method) {
+    var n = Array.prototype.indexOf.call(imgs, img) + 1;
+    if (!n || sent[n]) return;
+    sent[n] = 1;
+    var m = (img.getAttribute('src') || '').match(/([\w-]+)\.webp$/);
+    if (window.gtag) gtag('event', 'image_save_intent', {
+      page_slug: slug, image_index: n, image_name: m ? m[1] : '', method: method, transport_type: 'beacon'
+    });
+    var grid = img.closest('.pic-grid');
+    if (box && box.hidden && grid) { grid.parentNode.insertBefore(box, grid.nextSibling); box.hidden = false; }
+  }
+  function picImg(e) { return e.target && e.target.closest ? e.target.closest('.pic img') : null; }
+  document.addEventListener('contextmenu', function (e) { var img = picImg(e); if (img) intent(img, 'contextmenu'); });
+  document.addEventListener('touchstart', function (e) {
+    clearTimeout(timer);
+    var img = picImg(e);
+    if (!img || e.touches.length !== 1) return;
+    sx = e.touches[0].clientX; sy = e.touches[0].clientY;
+    timer = setTimeout(function () { intent(img, 'longpress'); }, 400);
+  }, {passive: true});
+  document.addEventListener('touchmove', function (e) {
+    var t = e.touches[0];
+    if (t && (Math.abs(t.clientX - sx) > 10 || Math.abs(t.clientY - sy) > 10)) clearTimeout(timer);
+  }, {passive: true});
+  document.addEventListener('touchend', function () { clearTimeout(timer); }, {passive: true});
+  document.addEventListener('touchcancel', function () { clearTimeout(timer); }, {passive: true});
+})();
 </script>
 <footer class="site-footer">
   <div class="wrap">
@@ -305,7 +347,7 @@ document.addEventListener('click', function (e) {
   </div>
 </footer>
 <div class="float-cta">
-  <a href="https://line.me/R/ti/p/@581vndzf" rel="noopener"><span class="line-icon" aria-hidden="true">LINE</span><span>加 LINE・領 5 張</span></a>
+  <a href="https://line.me/R/ti/p/@581vndzf" rel="noopener"><span class="line-icon" aria-hidden="true">LINE</span><span>打上名字・免費 5 張</span></a>
 </div>
 </body>
 </html>

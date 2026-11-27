@@ -131,7 +131,9 @@ for t in TOPICS:
     fn = t["slug"] + "/index.html"
     body = topic_page.render(t)
     built[fn] = (head(t["title"], t["desc"], t["slug"] + "/", "has-float", jsonld_topic(t, body), "", root="../")
-                 + header(fn, root="../") + body + footer(float_cta=True, root="../"))
+                 + header(fn, root="../") + body
+                 # 主題頁的浮動按鈕直接講加好友能做什麼（首頁維持原文案）
+                 + footer(float_cta=True, root="../", float_text="打上名字・免費 5 張"))
     pages.append((fn, t["title"], t["desc"], t["crumb"], "0.8"))
 
 titles = [p[1] for p in pages]

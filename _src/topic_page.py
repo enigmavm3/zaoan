@@ -2,7 +2,7 @@
 import html as h
 import os
 
-from parts import HOME, line_btn
+from parts import HOME, LINE_URL, line_btn
 from topics import LINE_CTA, TOPIC_BY_SLUG, TOPICS, iter_images
 
 R = "../"  # 主題頁在 /zaoan/<slug>/，回網站根目錄
@@ -62,10 +62,25 @@ def wishes(lines):
 def cta(topic, where):
     more = ("" if topic["slug"] == "generator" else
             f'\n    <p class="cta-more"><a href="{R}generator/">長輩圖產生器：怎麼做一張打上名字的圖 →</a></p>')
-    return f'''  <div class="topic-cta" data-ga-loc="{topic['slug']}" id="cta-{where}">
+    # data-ga-loc → add_friend_click 的 location（cta-top／cta-bottom；頁面由 page 參數區分）
+    return f'''  <div class="topic-cta" data-ga-loc="cta-{where}" id="cta-{where}">
     <p class="cta-title">{LINE_CTA}</p>
     <p>在 LINE 點選單、打上「阿嬤」「美華姊」這樣的稱呼，AI 大約 20 秒做好。加好友先送 5 張，不用綁卡、不用下載 App。</p>
     {line_btn("加好友・免費做 5 張", "xl")}{more}
+  </div>
+'''
+
+
+# 第一個圖區上方的存圖小提示：來存圖的人在動手存之前就看到「怎麼存」和「為什麼加好友」
+SAVE_HINT = f'''    <p class="save-hint" data-ga-loc="save-hint"><b>長按圖片</b>，就能存到手機。<a class="hint-how" href="#save">怎麼存？</a><br>
+      想在圖上寫「媽媽」「阿嬤」？<a class="hint-line" href="{LINE_URL}" rel="noopener">加 LINE 免費做 5 張 →</a></p>
+'''
+
+# 存圖當下的提示：訪客第一次長按／右鍵範例圖時，由頁尾 script 移到那個圖區下方再顯示（一頁只出現一次）
+AFTER_SAVE = f'''  <div class="after-save" id="after-save" data-ga-loc="after-save" hidden>
+    <p class="as-title">存好了嗎？想要一張寫上家人名字的？</p>
+    <p>在 LINE 點選單、打上「媽媽」「阿嬤」這樣的稱呼，AI 大約 20 秒做好一張新的。加好友先送 5 張，不用綁卡。</p>
+    {line_btn("加好友・免費做 5 張")}
   </div>
 '''
 
@@ -205,7 +220,7 @@ def render(topic):
     mid = (f'<a href="{R}{par["slug"]}/">{esc(par["crumb"])}</a><span aria-hidden="true">›</span>' if par else "")
     back = (f'\n  <p class="back-hub">← 回到<a href="{R}{par["slug"]}/">{esc(par["short"])}</a>（過年每一天的祝福圖、日期一覽）</p>' if par else "")
     lead = "\n  ".join(f"<p>{p}</p>" for p in topic["lead"])
-    out = [f'''<main id="main" class="subpage topic">
+    out = [f'''<main id="main" class="subpage topic" data-slug="{topic["slug"]}">
 <div class="wrap">
   <nav class="crumbs" aria-label="麵包屑"><a href="{HOME}">早安圖王</a><span aria-hidden="true">›</span>{mid}<span aria-current="page">{esc(topic["crumb"])}</span></nav>
 </div>
@@ -228,7 +243,7 @@ def render(topic):
         out.append(f'''  <section id="{s["id"]}">
     <h2>{esc(s["h2"])}</h2>
     <p>{s["intro"]}</p>
-    <div class="pic-grid">
+{SAVE_HINT if i == 0 else ""}    <div class="pic-grid">
       {pics}
     </div>
 {wishes(s["wishes"])}
@@ -236,6 +251,7 @@ def render(topic):
 ''')
         if i == 0:
             out.append(cta(topic, "top"))
+    out.append(AFTER_SAVE)
     if topic["slug"] == "generator":
         out.append(extra_generator())
     out.append(SAVE)
@@ -264,6 +280,41 @@ document.addEventListener('click', function (e) {
   if (navigator.clipboard && window.isSecureContext) navigator.clipboard.writeText(t).then(done, fallback);
   else fallback();
 });
+// 存圖意圖：範例圖被右鍵（contextmenu，含 Android 長按）或手指按住不動 0.4 秒（iOS 長按不會觸發 contextmenu）
+// → GA4 事件 image_save_intent（每張圖每次瀏覽只送一次），並在那個圖區下方顯示一次 #after-save 提示
+(function () {
+  var imgs = document.querySelectorAll('.pic img');
+  var main = document.getElementById('main');
+  var slug = main ? main.getAttribute('data-slug') || '' : '';
+  var box = document.getElementById('after-save');
+  var sent = {}, timer = null, sx = 0, sy = 0;
+  function intent(img, method) {
+    var n = Array.prototype.indexOf.call(imgs, img) + 1;
+    if (!n || sent[n]) return;
+    sent[n] = 1;
+    var m = (img.getAttribute('src') || '').match(/([\\w-]+)\\.webp$/);
+    if (window.gtag) gtag('event', 'image_save_intent', {
+      page_slug: slug, image_index: n, image_name: m ? m[1] : '', method: method, transport_type: 'beacon'
+    });
+    var grid = img.closest('.pic-grid');
+    if (box && box.hidden && grid) { grid.parentNode.insertBefore(box, grid.nextSibling); box.hidden = false; }
+  }
+  function picImg(e) { return e.target && e.target.closest ? e.target.closest('.pic img') : null; }
+  document.addEventListener('contextmenu', function (e) { var img = picImg(e); if (img) intent(img, 'contextmenu'); });
+  document.addEventListener('touchstart', function (e) {
+    clearTimeout(timer);
+    var img = picImg(e);
+    if (!img || e.touches.length !== 1) return;
+    sx = e.touches[0].clientX; sy = e.touches[0].clientY;
+    timer = setTimeout(function () { intent(img, 'longpress'); }, 400);
+  }, {passive: true});
+  document.addEventListener('touchmove', function (e) {
+    var t = e.touches[0];
+    if (t && (Math.abs(t.clientX - sx) > 10 || Math.abs(t.clientY - sy) > 10)) clearTimeout(timer);
+  }, {passive: true});
+  document.addEventListener('touchend', function () { clearTimeout(timer); }, {passive: true});
+  document.addEventListener('touchcancel', function () { clearTimeout(timer); }, {passive: true});
+})();
 </script>
 ''')
     return "".join(out)

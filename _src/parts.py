@@ -101,10 +101,10 @@ def header(current, root=""):
 '''
 
 
-def footer(float_cta=False, root=""):
+def footer(float_cta=False, root="", float_text="加 LINE・領 5 張"):
     fl = f'''
 <div class="float-cta">
-  <a href="{LINE_URL}" rel="noopener">{LINE_ICON}<span>加 LINE・領 5 張</span></a>
+  <a href="{LINE_URL}" rel="noopener">{LINE_ICON}<span>{float_text}</span></a>
 </div>''' if float_cta else ""
     return f'''<footer class="site-footer">
   <div class="wrap">

@@ -8,7 +8,7 @@
 1. 季節字卡時間差：冬至、聖誕、元旦、2027 羊年過年在節日前 4–8 週上線，固定網址（不帶年份），每年只改 title／內文年份，逐年累積排名。
 2. 拿下商業意圖字「長輩圖產生器」：唯一能直接轉換的大字。
 3. 長尾、競爭弱的常青字：神明早安圖（GSC 已有曝光）、天冷／寒流早安圖（11–2 月）。
-4. 轉換：主題頁 CTA「想打上親友名字？加 LINE 免費做 5 張」→ GA4 `add_friend_click`（`location`＝頁面 slug）。
+4. 轉換：主題頁 CTA「想打上親友名字？加 LINE 免費做 5 張」→ GA4 `add_friend_click`（`location`＝按鈕位置：`header`／`cta-top`／`cta-bottom`／`save-hint`／`after-save`／`float`／`footer`，頁面用 `page` 參數分）；另有 `image_save_intent`（範例圖被長按／右鍵，參數 `page_slug`、`image_index`、`image_name`、`method`）。
 
 ## 進度（第一批，分支 `seo-batch1`）
 
@@ -79,6 +79,7 @@
 ## 每週追蹤（GSC／GA4）
 
 > 上線後：GSC 提交 `sitemap.xml`、逐頁「要求建立索引」。每週一填一列。
+> GA4 新參數（`location`、`page`、`page_slug`、`image_index`、`image_name`、`method`）要先在 GA4 後台註冊成事件範圍自訂維度，報表才看得到細項（尚未註冊）。
 
 | 週（週一） | 頁面 | GSC 曝光 | 點擊 | 平均排名 | 新出現的查詢字（補進內文） | GA4 add_friend_click（location） | 備註／動作 |
 |---|---|---|---|---|---|---|---|
