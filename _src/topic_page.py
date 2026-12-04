@@ -46,17 +46,31 @@ def pic(topic, f, t, d, eager=False):
             f'alt="{esc(alt_of(topic, d, t))}"><figcaption>「{esc(t.replace(" ", "　"))}」</figcaption></figure>')
 
 
-def wishes(lines):
+def wishes(lines, h3="可以複製的祝福語"):
     lis = "\n".join(
         f'        <li><span class="wish-text">{esc(w)}</span>'
         f'<button type="button" class="copy-btn" data-copy="{esc(w)}" aria-label="複製這句：{esc(w)}">複製</button></li>'
         for w in lines)
     return f'''    <div class="wish-box">
-      <h3>可以複製的祝福語</h3>
+      <h3>{esc(h3)}</h3>
       <ul class="wish-list">
 {lis}
       </ul>
     </div>'''
+
+
+def wish_section(topic):
+    """純文字祝福語段落（第三批）：wish_groups＝dict(id, h2, intro, groups=[(對象, [句子…])])，放在圖區之後。"""
+    w = topic.get("wish_groups")
+    if not w:
+        return ""
+    boxes = "\n".join(wishes(lines, h3) for h3, lines in w["groups"])
+    return f'''  <section id="{w["id"]}">
+    <h2>{esc(w["h2"])}</h2>
+    <p>{w["intro"]}</p>
+{boxes}
+  </section>
+'''
 
 
 def cta(topic, where):
@@ -215,7 +229,8 @@ def extra_cny(topic):
 
 def render(topic):
     secs = topic["sections"]
-    jump = "".join(f'<li><a href="#{s["id"]}">{esc(s["h2"])}</a></li>' for s in topic.get("info", []) + secs)
+    jump = "".join(f'<li><a href="#{s["id"]}">{esc(s["h2"])}</a></li>'
+                   for s in topic.get("info", []) + secs + ([topic["wish_groups"]] if topic.get("wish_groups") else []))
     par = TOPIC_BY_SLUG.get(topic.get("parent"))
     mid = (f'<a href="{R}{par["slug"]}/">{esc(par["crumb"])}</a><span aria-hidden="true">›</span>' if par else "")
     back = (f'\n  <p class="back-hub">← 回到<a href="{R}{par["slug"]}/">{esc(par["short"])}</a>（過年每一天的祝福圖、日期一覽）</p>' if par else "")
@@ -251,6 +266,7 @@ def render(topic):
 ''')
         if i == 0:
             out.append(cta(topic, "top"))
+    out.append(wish_section(topic))
     out.append(AFTER_SAVE)
     if topic["slug"] == "generator":
         out.append(extra_generator())

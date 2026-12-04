@@ -1,4 +1,4 @@
-"""SEO 主題頁內容（第一批 7 頁＋第二批 4 頁，依 SEO_RESEARCH.md 第 4 節）。
+"""SEO 主題頁內容（第一批 7 頁＋第二批 4 頁＋第三批 1 頁，依 SEO_RESEARCH.md 第 4 節）。
 
 每張範例圖：(檔名, 圖上文字, 英文場景描述（生圖用）, 中文畫面描述（alt 用）)
 - 圖上文字空白 = 換行（生圖時分兩行）
@@ -47,6 +47,11 @@ KINDS = {
         base="Create a bright and auspicious Taiwanese greeting image for the first workday after Chinese New Year (kaigong, the start of work), for the 2027 Year of the Goat.",
         tstyle="gold text with red outline, bold and celebratory",
         tail="Mood: prosperous, energetic, fresh start, auspicious. Style: rich photorealistic with warm festive light. NO Western elements."),
+    "birthday": dict(
+        base="Create a warm and joyful birthday greeting image for Taiwanese elders and family.",
+        tstyle="festive red or gold, elegant rounded font, very easy to read",
+        tail=("Mood: joyful, warm, heartfelt, auspicious. Style: photorealistic with soft warm lighting, NOT cartoon. "
+              "Candles are plain with NO numbers; cakes, balloons and gift boxes have NO writing on them.")),
     "generic": dict(
         base="Create a warm Chinese-style greeting image for Taiwanese elders.",
         tstyle="elegant brush calligraphy or modern rounded font, gold or warm red",
@@ -59,13 +64,13 @@ TOPICS = [
 # ───────────────────────────── 1. 冬至 ─────────────────────────────
 dict(
  slug="dongzhi", kind="dongzhi", crumb="冬至祝福圖", short="冬至祝福圖", emoji="🥣",
- title="2026 冬至祝福圖｜冬至圖片、湯圓早安圖與祝福語｜早安圖王",
- desc="2026 冬至是 12 月 22 日（星期二）。15 張冬至祝福圖、湯圓早安圖、冬至長輩圖，繁體中文、可長按存圖轉傳，附可直接複製的冬至祝福語。想打上親友名字，加 LINE 好友免費做 5 張。",
+ title="2026 冬至圖片與冬至祝福語｜冬至早安圖、長輩圖（12/22）｜早安圖王",
+ desc="2026 冬至是 12 月 22 日（星期二）。17 張冬至圖片、冬至早安圖、冬至祝福圖與長輩圖，長按就能存圖傳 LINE；還有給長輩、朋友、同事、客戶的冬至祝福語，一鍵複製。想打上親友名字，加 LINE 好友免費做 5 張。",
  h1="冬至祝福圖",
  lead=["2026 年冬至是 <b>12 月 22 日（星期二）</b>。冬至吃湯圓，祝福家人團團圓圓、平平安安。",
-       "下面有 15 張冬至祝福圖、冬至早安圖，還有可以直接複製的祝福語。歡迎長按存圖，傳給親友。"],
+       "下面有 17 張冬至圖片、冬至早安圖和冬至長輩圖，還有分對象（長輩、朋友、同事、客戶）的<a href=\"#wishes\">冬至祝福語</a>，都可以直接複製。歡迎長按存圖，傳給親友。"],
  sections=[
-  dict(id="tangyuan", h2="湯圓冬至圖", intro="紅白湯圓、芝麻湯圓、熱騰騰的甜湯，一看就知道是冬至。",
+  dict(id="tangyuan", h2="湯圓冬至圖片", intro="紅白湯圓、芝麻湯圓、熱騰騰的甜湯，一看就知道是冬至。",
    images=[
     ("dongzhi-tangyuan-01", "冬至快樂", "a steaming bowl of red and white tangyuan rice balls in sweet ginger soup on a wooden table, warm kitchen light", "一碗紅白湯圓冒著熱氣"),
     ("dongzhi-tangyuan-02", "冬至吃湯圓", "a blue-and-white porcelain bowl full of pink and white tangyuan, rising steam, a porcelain spoon", "青花瓷碗裝著粉紅與白色湯圓"),
@@ -86,16 +91,18 @@ dict(
    wishes=["冬至早安！天冷了，出門多穿一件，記得吃湯圓暖暖身子。",
            "早安！今天冬至，祝您平安喜樂、事事順心。",
            "冬至早安，白天最短、思念最長，祝您一切安好。"]),
-  dict(id="reunion", h2="團圓與梅花", intro="想要莊重一點、適合傳到家族群組的，可以選這幾張。",
+  dict(id="reunion", h2="冬至長輩圖：團圓與梅花", intro="想要莊重一點、適合傳給長輩或家族群組的冬至長輩圖，可以選這幾張。",
    images=[
     ("dongzhi-reunion-01", "冬至團圓", "a round dining table set with many bowls of tangyuan, warm lamp light, a family home atmosphere with no people", "圓桌上擺滿一碗碗湯圓"),
     ("dongzhi-plum-01", "冬至吉祥", "red plum blossoms in the snow, traditional Chinese ink wash painting style", "水墨畫風的雪中紅梅"),
     ("dongzhi-plum-02", "闔家平安", "ink wash painting of plum branches with a bowl of tangyuan, red seal stamp accent", "水墨梅枝與一碗湯圓"),
+    ("dongzhi-elder-01", "冬至快樂 身體健康", "a bowl of red and white tangyuan in sweet soup beside blooming red peonies, festive warm golden light", "一碗湯圓與紅牡丹"),
+    ("dongzhi-elder-02", "冬至平安 福氣滿滿", "a steaming bowl of tangyuan on a plain solid red tablecloth with no patterns, a branch of red plum blossoms, soft gold sparkles, auspicious red and gold tones", "紅桌巾上的熱湯圓與紅梅"),
    ],
    wishes=["冬至團圓，祝您闔家平安、幸福美滿。",
            "冬至吉祥，梅花迎冬，好運跟著來。",
            "冬至大如年，祝您全家和樂、健康平安。"]),
-  dict(id="name", h2="打上名字的冬至圖", intro="下面這幾張是在早安圖王打上稱呼做出來的，收到的人會特別有感覺。",
+  dict(id="name", h2="打上名字的冬至祝福圖", intro="下面這幾張是在早安圖王打上稱呼做出來的，收到的人會特別有感覺。",
    images=[
     ("dongzhi-name-01", "阿嬤冬至快樂", "a steaming bowl of red and white tangyuan, a warm cozy kitchen, plum blossoms", "熱湯圓與梅花"),
     ("dongzhi-name-02", "爸媽冬至平安", "two bowls of tangyuan side by side on a wooden table, warm golden light", "兩碗湯圓並排"),
@@ -104,6 +111,24 @@ dict(
    wishes=["阿嬤，冬至快樂！記得吃湯圓，身體健康喔。",
            "爸、媽，冬至天冷多穿一點，週末回家一起吃湯圓。"]),
  ],
+ wish_groups=dict(id="wishes", h2="冬至祝福語：給長輩、朋友、同事的短句",
+  intro="冬至祝福不用長，一句問候＋湯圓＋平安健康就很得體。按「複製」，再到 LINE 貼上，配一張上面的冬至圖片一起傳。",
+  groups=[
+   ("給長輩、爸媽", ["冬至快樂！天冷多穿一件，記得吃碗熱湯圓。",
+                  "祝您冬至平安、身體健康，吃了湯圓福氣多一歲。",
+                  "爸、媽，冬至快樂！今晚一起吃湯圓，團團圓圓。",
+                  "冬至到了，祝您吃得好、睡得暖，天天笑呵呵。"]),
+   ("給朋友", ["冬至快樂！湯圓吃起來，日子甜起來。",
+              "冬天最長的夜，送你最暖的祝福，冬至快樂。",
+              "冬至記得吃湯圓，祝你圓圓滿滿、好運連連。",
+              "天冷了照顧好自己，冬至快樂！"]),
+   ("給同事、主管", ["冬至快樂！今天下班記得吃碗熱湯圓。",
+                  "祝您冬至快樂、工作順利、身體健康。",
+                  "冬至到了，謝謝這一年的照顧，祝您闔家平安。"]),
+   ("給客戶", ["冬至快樂！謝謝您一直以來的支持，祝您闔家團圓、生意興隆。",
+              "冬至吉祥，祝您事事圓滿、福氣滿滿。",
+              "天冷保重，祝您冬至平安、一切順心。"]),
+  ]),
  faq=[
   ("2026 年冬至是哪一天？",
    ["2026 年冬至是 <b>12 月 22 日（星期二）</b>。冬至是二十四節氣之一，落在國曆 12 月 21 日或 22 日，每年不一定。台灣習俗吃湯圓，俗話說「吃了湯圓又長一歲」。"]),
@@ -113,7 +138,7 @@ dict(
    ["可以。加 LINE 好友「早安圖王」，冬至前後在選單「節慶圖」就有「冬至湯圓」；任何時候也可以點「自己打字」，輸入「阿嬤冬至快樂」。",
     "加好友先送 5 張免費，大約 20 秒做好。"]),
   ("冬至祝福語怎麼寫比較得體？",
-   ["短短一句就好：問候＋湯圓＋平安健康。例如「冬至快樂！吃碗熱湯圓，全家團團圓圓、平平安安。」給長輩可以加一句「天冷多穿一件」。"]),
+   ["短短一句就好：問候＋湯圓＋平安健康。例如「冬至快樂！吃碗熱湯圓，全家團團圓圓、平平安安。」給長輩可以加一句「天冷多穿一件」。給朋友、同事、客戶的句子，整理在<a href=\"#wishes\">冬至祝福語</a>，可以直接複製。"]),
  ],
  related=["christmas", "new-year", "cold-weather", "generator"],
 ),
@@ -137,7 +162,7 @@ dict(
    wishes=["媽媽早安！今天也要開開心心的。",
            "阿嬤早安，祝您身體健康、天天笑呵呵。",
            "王老師早安，謝謝您的照顧，祝您一切順心。"]),
-  dict(id="themes", h2="各種主題都能做", intro="早安、晚安、生日、新婚、添丁、康復、升官、神佛加持，點選單就有。",
+  dict(id="themes", h2="各種主題都能做", intro="早安、晚安、生日、新婚、添丁、康復、升官、神佛加持，點選單就有。生日的範例圖和祝福語，請看<a href=\"../birthday/\">生日快樂早安圖</a>。",
    images=[
     ("generator-morning-01", "早安 平安喜樂", "traditional Chinese ink wash painting of green bamboo and a gentle sunrise", "水墨竹子與日出", "morning"),
     ("generator-night-01", "晚安 好夢", "serene moonlit night with stars over a peaceful lake, deep blue sky", "月光與星空下的湖面", "generic"),
@@ -308,7 +333,7 @@ dict(
    wishes=["寒流來了，晚上睡覺蓋好被子，注意保暖。",
            "天冷又下雨，出門帶傘、走路慢慢來。",
            "寒流早安！頭、脖子、手腳都要顧好，別著涼。"]),
-  dict(id="cozy", h2="冬天暖心問候", intro="天冷的時候，一句「吃飽穿暖」就是最好的祝福。",
+  dict(id="cozy", h2="冬天暖心問候", intro="天冷的時候，一句「吃飽穿暖」就是最好的祝福。冬至吃湯圓的圖和祝福語，請看<a href=\"../dongzhi/\">冬至圖片與冬至祝福語</a>。",
    images=[
     ("cold-soup-01", "吃飽穿暖", "a steaming hot pot of chicken soup on a table in a warm home, winter evening glow", "一鍋熱騰騰的雞湯"),
     ("cold-plum-01", "冬日平安", "red plum blossoms in the snow, traditional Chinese ink wash painting style", "水墨畫風的雪中紅梅"),
@@ -773,6 +798,90 @@ dict(
    ["加 LINE 好友「早安圖王」，點選單「自己打字」，輸入「王經理開工大吉」，大約 20 秒就做好；過年期間選單「節慶圖」的「過年大吉」也可以用。加好友先送 5 張免費。"]),
  ],
  related=["chinese-new-year", "caishen", "deity", "generator"],
+),
+
+# ═════════════════════════ 第三批（2026-12-04） ═════════════════════════
+
+# ───────────────────────────── 12. 生日快樂早安圖（常青主頁） ─────────────────────────────
+dict(
+ slug="birthday", kind="birthday", crumb="生日快樂早安圖", short="生日快樂早安圖", emoji="🎂",
+ title="生日快樂早安圖 2026｜生日快樂圖片、長輩生日祝福圖與祝福語｜早安圖王",
+ desc="2026 生日快樂早安圖：14 張生日快樂圖片、長輩生日祝福圖（壽桃、福如東海）、給媽媽爸爸和朋友的生日圖，繁體中文、可長按存圖轉傳，附給長輩、爸媽、朋友、同事的生日祝福語，一鍵複製。想寫上家人名字，加 LINE 好友免費做 5 張。",
+ h1="生日快樂早安圖",
+ lead=["壽星生日當天一早，傳一張<b>生日快樂早安圖</b>，就是最早送到的祝福。",
+       "這頁有 14 張生日快樂圖片、長輩生日祝福圖（壽桃、福如東海），和寫上「媽媽」「阿公」這樣稱呼的生日圖，還有分對象的<a href=\"#wishes\">生日祝福語</a>可以直接複製。歡迎長按存圖，傳給親友。"],
+ sections=[
+  dict(id="morning", h2="生日快樂早安圖", intro="蛋糕、花束、早晨的陽光，生日當天早上傳最有心意。",
+   images=[
+    ("birthday-morning-01", "早安 生日快樂", "a cream birthday cake with lit plain candles and a bouquet of pink roses by a sunny window, golden morning light", "窗邊的生日蛋糕與粉紅玫瑰"),
+    ("birthday-morning-02", "生日快樂 早安", "a cup of hot tea and a small strawberry cake with one plain candle on a wooden table, soft morning sunlight, fresh flowers", "熱茶與草莓小蛋糕"),
+    ("birthday-morning-03", "生日早安 平安喜樂", "blooming sunflowers and a few red and gold balloons in golden sunrise light, festive and warm", "日出光裡的向日葵與氣球"),
+    ("birthday-morning-04", "早安 祝您生日快樂", "pink peonies and a red gift box with a gold ribbon on a table in soft morning light", "粉紅牡丹與紅色禮物盒"),
+   ],
+   wishes=["早安！祝您生日快樂，今天開開心心。",
+           "生日快樂！一早就想到您，祝您平安喜樂。",
+           "早安，壽星！祝您新的一歲身體健康、心想事成。"]),
+  dict(id="family", h2="寫上稱呼的生日圖：給媽媽、爸爸、阿公、外婆", intro="圖上寫著「媽媽」「阿公」，收到的人一看就知道是特地為他做的。",
+   images=[
+    ("birthday-name-01", "祝媽媽生日快樂", "a bouquet of pink carnations beside a cream birthday cake decorated with fresh strawberries, warm light", "康乃馨花束與草莓蛋糕"),
+    ("birthday-name-02", "爸爸 生日快樂", "a chocolate birthday cake with plain candles beside a cup of hot tea and a red gift box, warm golden light", "巧克力蛋糕、熱茶與禮物盒"),
+    ("birthday-name-03", "阿公 生日快樂 福如東海", "pink longevity peach buns (shoutao) on a red plate beside a red birthday cake with gold decorations, festive warm glow", "壽桃與紅色生日蛋糕"),
+    ("birthday-name-04", "外婆 生日快樂 身體健康", "pink longevity peach buns and red peonies with gold accents on a red silk cloth, warm festive glow", "壽桃與紅牡丹"),
+   ],
+   wishes=["媽媽生日快樂！謝謝您一直照顧我們，要好好疼自己。",
+           "爸爸生日快樂，祝您身體健康，週末回家一起吃蛋糕！",
+           "阿公生日快樂，祝您福如東海、天天笑呵呵。"]),
+  dict(id="elder", h2="長輩生日祝福圖：福如東海、壽比南山", intro="給長輩祝壽，壽桃、壽麵、松鶴，莊重又喜氣，適合傳到家族群組。",
+   images=[
+    ("birthday-elder-01", "福如東海 壽比南山", "pink longevity peach buns stacked on a plain smooth red lacquer tray with no engravings or patterns, green pine branches, gold accents, festive red background", "紅漆盤上的壽桃與松枝"),
+    ("birthday-elder-02", "生日快樂 長命百歲", "a bowl of longevity noodles topped with a red-dyed egg, pink peach buns beside it, warm festive red tones", "壽麵、紅蛋與壽桃"),
+    ("birthday-elder-03", "福壽安康", "an elegant red-crowned crane beside a green pine tree with pink peach blossoms at golden sunrise, traditional Chinese painting style", "松樹、丹頂鶴與桃花"),
+   ],
+   wishes=["祝您生日快樂，福如東海、壽比南山。",
+           "生日快樂！祝您身體健康、長命百歲。",
+           "祝您福壽安康，吃得下、睡得好，平安喜樂每一天。"]),
+  dict(id="friend", h2="給朋友、老師的生日快樂圖片", intro="寫上朋友的名字或「王老師」，比一張貼圖多一分誠意。",
+   images=[
+    ("birthday-friend-01", "美華姐 生日快樂", "a bouquet of colorful roses and a pink birthday cake with plain candles, sparkling warm bokeh lights", "彩色玫瑰與粉紅蛋糕"),
+    ("birthday-friend-02", "王老師 生日快樂", "a bouquet of sunflowers and a fresh fruit birthday cake on a wooden desk with a few books, warm light", "向日葵、水果蛋糕與書本"),
+    ("birthday-friend-03", "生日快樂 天天開心", "a birthday cake with lit plain candles, colorful balloons and confetti, bright cheerful warm light", "蛋糕、氣球與彩帶"),
+   ],
+   wishes=["美華姐，生日快樂！祝你越活越年輕、天天開心。",
+           "王老師生日快樂，謝謝您的教導，祝您平安喜樂。",
+           "生日快樂！祝你心想事成、好運一整年。"]),
+ ],
+ wish_groups=dict(id="wishes", h2="生日祝福語：給長輩、爸媽、朋友、同事",
+  intro="不知道要寫什麼？按「複製」，再到 LINE 貼上，配一張上面的生日快樂圖片一起傳。",
+  groups=[
+   ("給長輩", ["祝您生日快樂，福如東海、壽比南山。",
+              "生日快樂！祝您身體健康、長命百歲。",
+              "祝您福壽安康，天天笑呵呵。",
+              "生日快樂，祝您吃得下、睡得好，平安喜樂每一天。"]),
+   ("給爸媽", ["媽媽生日快樂！謝謝您一直照顧我們，要好好疼自己。",
+              "爸爸生日快樂，祝您身體健康，我們週末回家吃蛋糕！",
+              "祝媽媽生日快樂，永遠年輕漂亮、天天開心。",
+              "爸，生日快樂！辛苦了，換我們照顧您。"]),
+   ("給朋友", ["生日快樂！祝你天天開心、心想事成。",
+              "又長大一歲，祝你越活越年輕、好運一整年。",
+              "生日快樂，願你身邊都是愛你的人。"]),
+   ("給同事、老師", ["生日快樂！祝您工作順利、身體健康。",
+                  "老師生日快樂，謝謝您的教導，祝您平安喜樂。",
+                  "祝您生日快樂，新的一歲萬事如意。"]),
+  ]),
+ faq=[
+  ("這些生日快樂圖片可以免費存下來、傳給親友嗎？",
+   ["可以。這頁的圖都是早安圖王用 AI 做的，歡迎長按圖片存到手機，再到 LINE 傳給壽星或家族群組。"]),
+  ("可以做一張寫上家人名字的生日圖嗎？",
+   ["可以。加 LINE 好友「早安圖王」，點選單「生日」，選好風格，再打上「媽媽」「阿公」或朋友的名字，大約 20 秒做好；也可以點「自己打字」，輸入「祝媽媽生日快樂 福如東海」。",
+    "加好友先送 5 張免費，不用綁卡、不用下載 App。"]),
+  ("給長輩的生日祝福語怎麼寫？",
+   ["講健康、長壽最得體，例如「祝您生日快樂，福如東海、壽比南山。」「祝您身體健康、長命百歲。」給爸媽可以加一句謝謝。更多分對象的句子，整理在<a href=\"#wishes\">生日祝福語</a>。"]),
+  ("長輩過農曆生日，什麼時候傳比較好？",
+   ["不少長輩習慣過農曆生日，換成國曆每年日期不一樣，傳圖前可以先翻月曆或問一下家人。生日當天一早傳一張生日快樂早安圖，就是最早送到的祝福。"]),
+  ("有生日快樂長輩圖產生器嗎？",
+   ["早安圖王就是 LINE 裡的 AI 長輩圖產生器：不用下載 App，打上名字就能做生日圖。和長輩圖 App、線上工具的比較，請看<a href=\"../generator/\">長輩圖產生器</a>。"]),
+ ],
+ related=["generator", "deity", "new-year", "cold-weather"],
 ),
 ]
 

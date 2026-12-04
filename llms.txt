@@ -26,7 +26,7 @@
 
 ## 主題頁（範例圖＋可複製的祝福語，圖都是早安圖王 AI 做的，可自由存圖轉傳）
 
-- [冬至祝福圖](https://triplehai.com/zaoan/dongzhi/)：2026 冬至 12 月 22 日（二），湯圓冬至圖、冬至早安圖、冬至祝福語
+- [冬至祝福圖](https://triplehai.com/zaoan/dongzhi/)：2026 冬至 12 月 22 日（二），湯圓冬至圖片、冬至早安圖、冬至長輩圖；冬至祝福語分給長輩、朋友、同事、客戶
 - [長輩圖產生器](https://triplehai.com/zaoan/generator/)：在 LINE 打上名字由 AI 做長輩圖；與長輩圖 App、線上產生器的比較；三步驟教學
 - [聖誕節祝福圖片](https://triplehai.com/zaoan/christmas/)：聖誕快樂圖片、平安夜祝福圖（2026 平安夜 12/24、聖誕節 12/25）、聖誕早安圖
 - [元旦祝福圖](https://triplehai.com/zaoan/new-year/)：2027 新年快樂圖片、元旦早安圖、給長輩的元旦祝福圖（2027 元旦 1/1（五））
@@ -37,6 +37,7 @@
   - [初一早安圖](https://triplehai.com/zaoan/cny-day1/)：2027 大年初一 2/6（六）；新春早安圖、羊年吉祥話圖、拜年長輩圖
   - [初五迎財神圖片](https://triplehai.com/zaoan/caishen/)：2027 初五 2/10（三）；財神爺迎財神圖、開市大吉圖、迎財神習俗與吉時說法（各地不同）
   - [開工早安圖](https://triplehai.com/zaoan/kaigong/)：2027 春節連假 2/4–2/10，多數公司行號 2/11（四，初六）開工；開工大吉圖片、給同事與客戶的開工祝福圖
+- [生日快樂早安圖](https://triplehai.com/zaoan/birthday/)：生日快樂圖片、長輩生日祝福圖（壽桃、福如東海）、寫上媽媽／爸爸／阿公／外婆等稱呼的生日圖；生日祝福語分給長輩、爸媽、朋友、同事與老師
 
 ## 其他
 
