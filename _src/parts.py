@@ -1,5 +1,5 @@
 BASE = "https://triplehai.com/zaoan/"
-LINE_URL = "https://line.me/R/ti/p/@581vndzf"
+LINE_URL = "https://line.me/R/ti/p/@tuwang"
 HOME = "/zaoan/"
 
 LINE_ICON = '<span class="line-icon" aria-hidden="true">LINE</span>'
@@ -116,7 +116,7 @@ def footer(float_cta=False, root="", float_text="加 LINE・領 5 張"):
         </div>
         <p>艾鐸有限公司・統一編號 62222415</p>
         <p>客服信箱：<a href="mailto:contact@triplehai.com">contact@triplehai.com</a></p>
-        <p>LINE 官方帳號 ID：<a href="{LINE_URL}" rel="noopener">@581vndzf</a></p>      </div>
+        <p>LINE 官方帳號 ID：<a href="{LINE_URL}" rel="noopener">@tuwang</a></p>      </div>
       <ul class="foot-links">
         <li><a href="{root}terms.html">服務條款</a></li>
         <li><a href="{root}privacy.html">隱私權政策</a></li>

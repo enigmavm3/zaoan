@@ -74,7 +74,7 @@ def jsonld_for(fn, crumb, body):
         return ld([
             {"@type": "Organization", "@id": ORG_ID, "name": "艾鐸有限公司", "legalName": "艾鐸有限公司",
              "url": BASE, "logo": {"@type": "ImageObject", "url": BASE + "img/logo-512.jpg", "width": 512, "height": 512},
-             "email": "contact@triplehai.com", "taxID": "62222415", "sameAs": [LINE_URL],
+             "email": "contact@triplehai.com", "taxID": "62222415", "sameAs": ["https://page.line.me/tuwang", LINE_URL],
              "contactPoint": {"@type": "ContactPoint", "contactType": "customer service",
                               "email": "contact@triplehai.com", "url": LINE_URL, "availableLanguage": "zh-Hant-TW"}},
             {"@type": "WebSite", "@id": SITE_ID, "name": "早安圖王", "url": BASE, "inLanguage": "zh-Hant-TW",

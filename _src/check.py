@@ -90,7 +90,7 @@ for k, v in report.items():
     pg = k.split(":", 1)[1]
     for h in v["links"]:
         if h.startswith(("http", "mailto:")):
-            if "line.me" in h and h != "https://line.me/R/ti/p/@581vndzf": link_problems.add((pg, h))
+            if "line.me" in h and h != "https://line.me/R/ti/p/@tuwang": link_problems.add((pg, h))
             continue
         if h == "#" or h == "": link_problems.add((pg, "EMPTY " + h)); continue
         url = urllib.parse.urljoin(SITE + pg, h)

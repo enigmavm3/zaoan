@@ -28,7 +28,7 @@ d.text((70,340),"早安圖・長輩圖・生日・節慶・神佛祝福",font=F(
 # CTA pill
 d.rounded_rectangle([70,410,520,486],radius=38,fill=(0,132,58))
 d.text((295,448),"加好友免費送 5 張",font=F(36),fill=(255,255,255),anchor="mm")
-d.text((70,520),"LINE ID：@581vndzf　triplehai.com/zaoan",font=F(26),fill=(122,85,18))
+d.text((70,520),"LINE ID：@tuwang　triplehai.com/zaoan",font=F(26),fill=(122,85,18))
 im.save(R+"og-image.jpg",quality=86,optimize=True,progressive=True)
 # WebP
 import os
