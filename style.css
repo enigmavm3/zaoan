@@ -438,6 +438,19 @@ b, strong { font-weight: 700; }
 .qr-card { background: #fff; color: var(--ink); border-radius: 18px; padding: 16px 16px 12px; text-align: center; box-shadow: 0 14px 30px rgba(0, 0, 0, .25); }
 .qr-card img { width: 160px; height: 160px; image-rendering: pixelated; margin: 0 auto; }
 .qr-card p { margin: 8px 0 0; font-size: 16px; line-height: 1.5; color: var(--ink); }
+/* 加好友 QR code：只在電腦（滑鼠指標＋寬螢幕）顯示；手機、平板（觸控）一律不顯示 */
+.qr-desk { display: none; }
+.qr-desk img {
+  flex: none; box-sizing: content-box; width: 165px; height: 165px; padding: 8px;
+  background: #fff; border-radius: 12px; box-shadow: inset 0 0 0 1px var(--rule); image-rendering: pixelated;
+}
+.qr-desk p, .topic-cta .qr-desk p { margin: 0; max-width: 9em; font-size: 18px; line-height: 1.5; font-weight: 700; color: var(--ink); text-align: left; }
+@media (hover: hover) and (pointer: fine) and (min-width: 861px) {
+  .qr-desk { display: flex; align-items: center; gap: 14px; }
+}
+@media (hover: none), (pointer: coarse) {
+  .qr-card { display: none; }
+}
 
 /* ---------- 內頁（價目／條款／隱私） ---------- */
 .subpage .page-head { padding-top: 56px; padding-bottom: 28px; text-align: center; }
@@ -710,6 +723,21 @@ td.num { font-family: var(--serif); font-weight: 900; font-size: 22px; color: va
 }
 .after-save .as-title { margin: 0 0 6px; font-family: var(--serif); font-weight: 900; font-size: 23px; line-height: 1.4; text-wrap: balance; }
 .after-save p { margin: 0 0 14px; text-wrap: pretty; }
+/* 主題頁：每張範例圖下方的加好友小連結（per-image）：文字連結，比主 CTA 低一階；連結一律貼齊卡片底部 */
+.pic { display: flex; flex-direction: column; }
+.pic figure { margin: 0 0 6px; }
+.pic-line {
+  display: block; margin-top: auto; padding: 10px 4px 4px; border-top: 1px dashed var(--rule);
+  text-align: center; font-size: 16px; line-height: 1.45; font-weight: 700; color: var(--line-shadow); text-decoration: none;
+}
+.pic-line b { color: var(--line); font-weight: 900; }
+.pic-line i { font-style: normal; }
+/* 兩段各自 inline-block（手機在逗號後斷行）；底線要畫在 span 上，inline-block 不會繼承父層的底線 */
+.pic-line span { display: inline-block; text-decoration: underline; text-decoration-color: rgba(0, 132, 58, .35); text-underline-offset: 4px; }
+.pic-line:hover { color: var(--line-hover); }
+.pic-line:hover span { text-decoration-color: currentColor; }
+/* 主 CTA 的按鈕＋（電腦才有的）QR code 排一列 */
+.cta-act { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 20px 40px; }
 .cmp td.us { background: rgba(0, 132, 58, .07); font-weight: 700; }
 .cmp th, .cmp td { white-space: normal; }
 .rel-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; margin-top: 14px; }
@@ -725,6 +753,9 @@ td.num { font-family: var(--serif); font-weight: 900; font-size: 22px; color: va
 @media (max-width: 560px) {
   .pic { padding: 6px; }
   .pic figcaption { font-size: 17px; }
+  /* 360–390px 手機卡片內寬約 144–160px，剛好放 9 個字：拿掉左右內距、字距微縮、藏逗號，讓兩段各一行 */
+  .pic-line { padding: 10px 0 4px; letter-spacing: -.02em; }
+  .pic-line i { display: none; }
   .doc .wish-list li { flex-direction: column; align-items: stretch; gap: 8px; }
   .copy-btn { align-self: flex-end; }
   .wish-box { padding: 14px 16px; }

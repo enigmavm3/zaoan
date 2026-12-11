@@ -2,7 +2,7 @@
 import html as h
 import os
 
-from parts import HOME, LINE_URL, line_btn
+from parts import HOME, LINE_URL, line_btn, qr_desk
 from topics import LINE_CTA, TOPIC_BY_SLUG, TOPICS, iter_images
 
 R = "../"  # 主題頁在 /zaoan/<slug>/，回網站根目錄
@@ -40,10 +40,29 @@ def first_image(topic):
     return topic["slug"], f, t, d
 
 
+# 每張範例圖下方的加好友小連結用的節日名（「另做一張〔X〕圖，打上親友名字・免費」）；沒列到的主題用「祝福」
+# 手機卡片一行約 9 個字：手機版藏起逗號（換行就是停頓），「另做一張X圖」≤ 9 字才不會從詞中間斷行，所以 X 最多 4 個字
+PIC_NOUN = {
+    "dongzhi": "冬至", "generator": "長輩", "christmas": "聖誕", "new-year": "元旦", "cold-weather": "天冷早安",
+    "deity": "神明早安", "chinese-new-year": "過年", "cny-eve": "除夕", "cny-day1": "初一", "caishen": "迎財神",
+    "kaigong": "開工", "birthday": "生日",
+}
+
+
+def pic_line(topic):
+    """範例圖下方的加好友小連結（比主 CTA 低一階的文字連結）。bot 做的是新圖，文案用「另做一張」，不能暗示把這一張加上名字。
+    兩段各自 inline-block：手機斷成兩行（逗號藏起來），電腦一行。
+    data-ga-loc 放在 <a> 本身 → add_friend_click location＝per-image。放在 <figure> 外面，不混進圖說（圖片搜尋看 figcaption）。"""
+    noun = PIC_NOUN.get(topic["slug"], "祝福")
+    return (f'<a class="pic-line" href="{LINE_URL}" rel="noopener" data-ga-loc="per-image">'
+            f'<span>另做一張{noun}圖<i>，</i></span><span>打上親友名字・<b>免費</b></span></a>')
+
+
 def pic(topic, f, t, d, eager=False):
     load = 'fetchpriority="high"' if eager else 'loading="lazy"'
-    return (f'<figure class="pic"><img src="img/{f}.webp" width="800" height="800" {load} decoding="async" '
-            f'alt="{esc(alt_of(topic, d, t))}"><figcaption>「{esc(t.replace(" ", "　"))}」</figcaption></figure>')
+    return (f'<div class="pic"><figure><img src="img/{f}.webp" width="800" height="800" {load} decoding="async" '
+            f'alt="{esc(alt_of(topic, d, t))}"><figcaption>「{esc(t.replace(" ", "　"))}」</figcaption></figure>'
+            f'{pic_line(topic)}</div>')
 
 
 def wishes(lines, h3="可以複製的祝福語"):
@@ -80,7 +99,7 @@ def cta(topic, where):
     return f'''  <div class="topic-cta" data-ga-loc="cta-{where}" id="cta-{where}">
     <p class="cta-title">{LINE_CTA}</p>
     <p>在 LINE 點選單、打上「阿嬤」「美華姊」這樣的稱呼，AI 大約 20 秒做好。加好友先送 5 張，不用綁卡、不用下載 App。</p>
-    {line_btn("加好友・免費做 5 張", "xl")}{more}
+    <div class="cta-act">{line_btn("加好友・免費做 5 張", "xl")}{qr_desk(R)}</div>{more}
   </div>
 '''
 

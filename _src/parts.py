@@ -101,6 +101,15 @@ def header(current, root=""):
 '''
 
 
+def qr_desk(root="", cls=""):
+    """電腦（滑鼠指標＋寬螢幕）才顯示的加好友 QR code：電腦點加好友只會跳到 LINE 的 QR 頁，直接給 QR 少一步。
+    手機、平板（觸控）一律不顯示（style.css .qr-desk）；loading=lazy＋display:none 時手機也不會下載。
+    img/line-qr.png＝https://line.me/R/ti/p/@tuwang（33×33 模組、每格 10px），顯示 165px＝每格 5px 才不糊。"""
+    c = f"qr-desk {cls}".strip()
+    return (f'<div class="{c}"><img src="{root}img/line-qr.png" width="165" height="165" loading="lazy" decoding="async" '
+            f'alt="早安圖王 LINE 加好友 QR code"><p>用手機 LINE 掃描，<br>加好友免費做 5 張</p></div>')
+
+
 def footer(float_cta=False, root="", float_text="加 LINE・領 5 張"):
     fl = f'''
 <div class="float-cta">
@@ -122,6 +131,7 @@ def footer(float_cta=False, root="", float_text="加 LINE・領 5 張"):
         <li><a href="{root}privacy.html">隱私權政策</a></li>
         <li><a href="{root}pricing.html">價目與退款</a></li>
       </ul>
+      {qr_desk(root, "foot-qr")}
     </div>
     <p class="copy">© 2026 艾鐸有限公司　早安圖王</p>
   </div>
