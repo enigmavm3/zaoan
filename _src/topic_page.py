@@ -98,7 +98,7 @@ def cta(topic, where):
     # data-ga-loc → add_friend_click 的 location（cta-top／cta-bottom；頁面由 page 參數區分）
     return f'''  <div class="topic-cta" data-ga-loc="cta-{where}" id="cta-{where}">
     <p class="cta-title">{LINE_CTA}</p>
-    <p>在 LINE 點選單、打上「阿嬤」「美華姊」這樣的稱呼，AI 大約 20 秒做好。加好友先送 5 張，不用綁卡、不用下載 App。</p>
+    <p>在 LINE 點選單、打上「阿嬤」「美華姊」這樣的稱呼，十幾秒就做好。加好友先送 5 張，不用綁卡、不用下載 App。</p>
     <div class="cta-act">{line_btn("加好友・免費做 5 張", "xl")}{qr_desk(R)}</div>{more}
   </div>
 '''
@@ -112,7 +112,7 @@ SAVE_HINT = f'''    <p class="save-hint" data-ga-loc="save-hint"><b>長按圖片
 # 存圖當下的提示：訪客第一次長按／右鍵範例圖時，由頁尾 script 移到那個圖區下方再顯示（一頁只出現一次）
 AFTER_SAVE = f'''  <div class="after-save" id="after-save" data-ga-loc="after-save" hidden>
     <p class="as-title">存好了嗎？想要一張寫上家人名字的？</p>
-    <p>在 LINE 點選單、打上「媽媽」「阿嬤」這樣的稱呼，AI 大約 20 秒做好一張新的。加好友先送 5 張，不用綁卡。</p>
+    <p>在 LINE 點選單、打上「媽媽」「阿嬤」這樣的稱呼，十幾秒就做好一張新的。加好友先送 5 張，不用綁卡。</p>
     {line_btn("加好友・免費做 5 張")}
   </div>
 '''
@@ -166,7 +166,7 @@ def extra_generator():
         ("圖上加名字", "可以，自己排版", "可以，自己排版", "可以，AI 直接寫進圖裡"),
         ("背景圖", "App 內建圖庫，數量多", "依網站而定", "每次由 AI 重新畫，不會和別人一模一樣"),
         ("費用", "多數免費，可能有廣告或付費進階功能", "多數免費", "加好友送 5 張，之後每張 NT$5～10"),
-        ("等多久", "馬上", "馬上", "約 20 秒"),
+        ("等多久", "馬上", "馬上", "十幾秒"),
         ("要注意", "選可信任的 App，留意權限和廣告", "要自己存圖，再傳到 LINE", "前 5 張後要付費；字的位置不能自己調"),
         ("適合誰", "會操作 App、想自己慢慢排版的人", "用電腦、想快速加字的人", "不想學排版、想在 LINE 直接收圖轉傳的長輩"),
     ]
@@ -194,7 +194,7 @@ def extra_generator():
     <ol class="flow">
       <li><b>加 LINE 好友</b>：點下面的綠色按鈕，或在 LINE 搜尋 ID <b>@tuwang</b>。加入就送 5 點免費。</li>
       <li><b>點選單選主題</b>：聊天室下方有早安、晚安、生日、節慶圖、祝賀圖、神佛加持，點一下再選風格。</li>
-      <li><b>打上名字</b>：輸入「媽媽早安」這樣的字，大約 20 秒，圖就傳到聊天室，按住圖片就能轉傳。</li>
+      <li><b>打上名字</b>：輸入「媽媽早安」這樣的字，十幾秒，圖就傳到聊天室，按住圖片就能轉傳。</li>
     </ol>
     <p>也可以點「自己打字」，輸入想說的話；或傳一張自己的照片，請 AI 加上祝福字（一樣 1 點）。價格請看<a href="{R}pricing.html">價目與退款</a>。</p>
   </section>
