@@ -9,14 +9,24 @@
 
 金鑰：環境變數 OPENAI_API_KEY，沒有就讀 C:\\Dev\\work\\tuwang\\.env 的 OPENAI_API_KEY。金鑰不會印出或寫進任何檔案。
 每次呼叫都會記在 --log（預設 %TEMP%\\zaoan_imagegen.log），方便統計呼叫次數。
+
+2026-12-16 起：圖的第 5 欄 kind 寫成 "tuwang:<模板 code>:<風格 key>" → prompt 改用 tuwang 新版結構
+（scripts/seed_templates.TEMPLATES + app/core/prompt_builder.build_prompt，圖上文字原樣當 greeting_text），
+和 bot 在 LINE 實際出圖一致。這種圖要 import tuwang（會讀 tuwang 的設定），在 tuwang 資料夾用 railway 注入環境變數：
+  cd C:\\Dev\\work\\tuwang
+  railway run --service tuwang python C:\\Dev\\work\\zaoan\\_src\\gen_topic_images.py --slug christmas --max-calls 6
+tuwang 位置可用環境變數 TUWANG_ROOT 改。
 """
 import argparse, base64, datetime, io, os, sys
+from types import SimpleNamespace
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from topics import KINDS, TOPIC_BY_SLUG, iter_images
 
 SITE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 TUWANG_ENV = r"C:\Dev\work\tuwang\.env"
+TUWANG_ROOT = os.environ.get("TUWANG_ROOT", r"C:\Dev\work\tuwang")
+TUWANG_PREFIX = "tuwang:"
 NO_EXTRA_TEXT = ("The ONLY text in the image is the greeting above. Do NOT add any other Chinese characters, seals, couplets, "
                  "signs, labels or small writing anywhere (not on envelopes, lanterns, pendants, ornaments or the background).")
 
@@ -36,6 +46,25 @@ def build_prompt(kind, text, scene):
         NO_EXTRA_TEXT,
         "Ensure Chinese characters are rendered correctly and are the visual focus.",
     ]).replace("\n\n", "\n")
+
+
+def tuwang_prompt(kind, text):
+    """kind="tuwang:<模板 code>:<風格 key>" → tuwang 新版 prompt（和 bot 出圖同一套），text 原樣當 greeting_text。"""
+    _, code, style = kind.split(":")
+    if TUWANG_ROOT not in sys.path:
+        sys.path.insert(1, TUWANG_ROOT)
+    from app.core.prompt_builder import build_prompt as tuwang_build
+    from scripts.seed_templates import TEMPLATES
+    spec = next(t for t in TEMPLATES if t["code"] == code)
+    if not any(v["key"] == style for v in spec["style_variations"]):
+        sys.exit(f"tuwang 模板 {code} 沒有風格 {style}")
+    return tuwang_build(SimpleNamespace(**spec), style_key=style, greeting_text=text)
+
+
+def prompt_for(kind, text, scene):
+    if kind.startswith(TUWANG_PREFIX):
+        return tuwang_prompt(kind, text)
+    return build_prompt(kind, text, scene)
 
 
 def api_key():
@@ -67,7 +96,7 @@ def main():
             continue
         if os.path.exists(os.path.join(out_dir, f + ".webp")) and not only:
             continue
-        todo.append((f, build_prompt(kind, text, scene)))
+        todo.append((f, prompt_for(kind, text, scene)))
     if a.dry_run:
         for f, p in todo:
             print(f"== {f}\n{p}\n")
