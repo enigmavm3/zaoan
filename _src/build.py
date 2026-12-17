@@ -109,7 +109,8 @@ built = {}
 for fn, title, desc, crumb, _ in pages:
     is_index = fn == "index.html"
     body = open(fn.replace('.html', '_body.html'), encoding='utf8').read()
-    body = (body.replace('__LINE_BTN_FINAL__', line_btn('加好友・領 5 張免費', 'xl'))
+    body = (body.replace('__LINE_BTN_FINAL__', line_btn('加好友・領 5 張免費', 'xl') + '\n        ' + trust_line())
+                .replace('__TRUST_LINE__', trust_line())
                 .replace('__LINE_BTN_PLAN__', line_btn('加好友後在 LINE 購買', 'block'))
                 .replace('__LINE_BTN__', line_btn())
                 .replace('__HOT_TOPICS__', topic_page.hot_topics()))

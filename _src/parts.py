@@ -144,3 +144,13 @@ def footer(float_cta=False, root="", float_text="加 LINE・領 5 張"):
 def line_btn(text="加好友・領 5 張免費", cls=""):
     c = f"btn-line {cls}".strip()
     return f'<a class="{c}" href="{LINE_URL}" rel="noopener">{LINE_ICON}<span>{text}</span></a>'
+
+
+# 加好友按鈕旁的安心小字（2026-12-17 用戶定稿，一字不改）：訪客怕詐騙不敢加，點擊流程不變、只多一行字。
+# 一律放在 <a> 外面，點字不會觸發 add_friend_click。三段各自 inline-block，窄螢幕只在「・」處斷行；
+# 手機（≤560px）斷在第二個「・」，那個「・」藏起來（換行就是停頓，同 .pic-line 的逗號）。
+# ✔ 後接 U+FE0E（文字樣式），避免 iOS／Android 畫成彩色 emoji 而吃不到綠色；子集字型沒有 U+2714，由系統字型補。
+def trust_line(cls=""):
+    c = f"trust-line {cls}".strip()
+    return (f'<p class="{c}"><span><span class="tl-ok" aria-hidden="true">✔︎</span> LINE 官方認證帳號・</span>'
+            f'<span>艾鐸有限公司經營<i>・</i></span><span>不用綁卡、不會要你匯款或給密碼</span></p>')

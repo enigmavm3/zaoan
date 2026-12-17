@@ -552,6 +552,18 @@ td.num { font-family: var(--serif); font-weight: 900; font-size: 22px; color: va
   display: inline-flex; gap: 10px; align-items: center;
 }
 
+/* ---------- 加好友按鈕旁的安心小字（parts.trust_line）---------- */
+.trust-line { margin: 10px 0 0; font-size: 17px; line-height: 1.5; font-weight: 400; color: #5a4a3a; text-wrap: balance; }
+.trust-line > span { display: inline-block; }
+.trust-line i { font-style: normal; }
+.trust-line .tl-ok { color: var(--line); font-weight: 900; font-variant-emoji: text; margin-right: 2px;
+  font-family: "Segoe UI Symbol", "Apple Symbols", "Noto Sans Symbols 2", var(--sans); }
+.cta-row .trust-line { order: 1; flex-basis: 100%; margin: -4px 0 0; font-size: 16px; }
+.topic-cta .trust-line { margin: 14px 0 0; }
+.pic-grid .tl-grid { grid-column: 1 / -1; margin: 0; text-align: center; }
+.final .trust-line { margin: 12px 0 0; font-size: 17px; color: rgba(251, 239, 214, .92); }
+.final .trust-line .tl-ok { color: #9be3b4; }
+
 /* ---------- 響應式 ---------- */
 @media (max-width: 1100px) {
   .nav a { padding: 8px 10px; font-size: 17px; }
@@ -609,6 +621,10 @@ td.num { font-family: var(--serif); font-weight: 900; font-size: 22px; color: va
   .btn-line { font-size: 20px; padding: 14px 16px; gap: 10px; }
   .btn-line.xl { font-size: 20px; padding: 16px 14px; min-height: 68px; }
   .trust-row { font-size: 17px; }
+  .trust-line { font-size: 16px; }
+  .trust-line i { display: none; }
+  .cta-row .trust-line { order: 0; margin: -6px 0 0; text-align: center; }
+  .final .trust-line { font-size: 16px; }
   .coin { width: 58px; height: 58px; font-size: 30px; }
   .coin.tr { top: -14px; right: -8px; }
   .coin.bl { bottom: -14px; left: -8px; }

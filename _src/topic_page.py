@@ -2,7 +2,7 @@
 import html as h
 import os
 
-from parts import HOME, LINE_URL, line_btn, qr_desk
+from parts import HOME, LINE_URL, line_btn, qr_desk, trust_line
 from topics import LINE_CTA, TOPIC_BY_SLUG, TOPICS, iter_images
 
 R = "../"  # 主題頁在 /zaoan/<slug>/，回網站根目錄
@@ -99,7 +99,8 @@ def cta(topic, where):
     return f'''  <div class="topic-cta" data-ga-loc="cta-{where}" id="cta-{where}">
     <p class="cta-title">{LINE_CTA}</p>
     <p>在 LINE 點選單、打上「阿嬤」「美華姊」這樣的稱呼，十幾秒就做好。加好友先送 5 張，不用綁卡、不用下載 App。</p>
-    <div class="cta-act">{line_btn("加好友・免費做 5 張", "xl")}{qr_desk(R)}</div>{more}
+    <div class="cta-act">{line_btn("加好友・免費做 5 張", "xl")}{qr_desk(R)}</div>
+    {trust_line()}{more}
   </div>
 '''
 
@@ -279,6 +280,7 @@ def render(topic):
     <p>{s["intro"]}</p>
 {SAVE_HINT if i == 0 else ""}    <div class="pic-grid">
       {pics}
+      {trust_line("tl-grid")}
     </div>
 {wishes(s["wishes"])}
   </section>
