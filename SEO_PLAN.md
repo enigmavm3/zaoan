@@ -9,6 +9,7 @@
 2. 拿下商業意圖字「長輩圖產生器」：唯一能直接轉換的大字。
 3. 長尾、競爭弱的常青字：神明早安圖（GSC 已有曝光）、天冷／寒流早安圖（11–2 月）。
 4. 轉換：主題頁 CTA「想打上親友名字？加 LINE 免費做 5 張」→ GA4 `add_friend_click`（`location`＝按鈕位置：`header`／`cta-top`／`cta-bottom`／`save-hint`／`after-save`／`float`／`footer`，頁面用 `page` 參數分）；另有 `image_save_intent`（範例圖被長按／右鍵，參數 `page_slug`、`image_index`、`image_name`、`method`）。
+   2026-12-21 起每張範例圖的領圖連結（`line.me/R/oaMessage`，location `per-image`／`after-save`）也算 `add_friend_click`，多帶 `image_name`。
 
 ## 進度（第一批，分支 `seo-batch1`）
 
@@ -54,6 +55,15 @@
 - [x] 範例圖：gpt-image-2 low 1024px（→800px WebP），金鑰由 `railway run -s tuwang` 注入（未印出、未寫檔），共呼叫 **18 次**（上限 40；生日 14 張＋冬至補 2 張＝16 張上線，2 次重做；約 US$0.11），逐張人工檢查、放大檢查背景。
       退回原因：dongzhi-elder-02 右側紅色織錦上的金色花紋模糊、像亂碼字 ×1（改成素面紅桌巾）、birthday-elder-01 紅漆盤上的暗紅浮雕圓紋像字 ×1（改成素面漆盤）。圖上文字不用「嬤」「麼」（給長輩那張用「外婆」）；「壽」在兩張圖都正確
 - [x] build（無缺圖警告）、check（`PORT=8799`；375／1366 無溢出、無壞連結、無 HTTP≥400、字級 ≥16px、每頁 1 個 H1、JSON-LD 可解析、title 不重複）通過
+
+## 「加 LINE 就送你這張圖」（2026-12-21，負責人拍板，未 commit）
+
+- 背景：近一週 548 位訪客、127 人長按存圖、86 人按加好友，只有 8 人從官網加入 LINE → 每張範例圖改成「加 LINE 好友，送你這張圖」
+- 每張圖下方連結改成該張專屬的 `https://line.me/R/oaMessage/@tuwang/?<領圖：{圖上的字}（{slug}/{name}）>`（後端 tuwang 照同一格式回圖，格式不能單方面改；`_src/line_claim.py`）
+- 每張 `{slug}/img/{name}.webp` 旁產生同名 `.jpg`（800×800、品質 88、RGB，LINE 圖片訊息用）：build 時自動補（已存在且比 webp 新就跳過），共 194 張、約 33 MB
+- 長按／右鍵範例圖：送圖提示 `#after-save` 換成那一張（縮圖＋「加 LINE 領這張圖」按鈕），搬到那一排下方；不擋原生長按選單；`image_save_intent` 照舊
+- 文案：desc、lead、FAQ「可以免費存下來嗎」答案、存圖小提示、怎麼存圖段的說明、首頁熱門主題副標、llms.txt 改主打「加 LINE 好友就送你這張圖」（仍說明可以長按存圖）；title、h1、alt、figcaption 不動
+- build 結尾逐頁檢查所有領圖連結（decode 後 slug＝該頁、圖上的字＝topics.py 原文、.webp／.jpg 都在、每張圖剛好一個），有錯就中止；check.py 允許 oaMessage 連結
 
 ## 頁面清單
 

@@ -51,8 +51,9 @@ __FONT_FACE__
   gtag('js', new Date());
   gtag('config', 'G-QWQ6SVBYF4');
   // 加 LINE 好友按鈕點擊 → GA4 重要事件 add_friend_click（location＝按鈕所在區塊）
+  // 2026-12-21 起每張範例圖的領圖連結（line.me/R/oaMessage，加好友後送出預填文字領圖）也算；有 data-img 時多帶 image_name
   document.addEventListener('click', function (e) {{
-    var a = e.target.closest && e.target.closest('a[href*="line.me/R/ti/p"]');
+    var a = e.target.closest && e.target.closest('a[href*="line.me/R/ti/p"], a[href*="line.me/R/oaMessage"]');
     if (!a) return;
     var box = a.closest('section[id], .hero, header, footer, .float-cta');
     var loc = box ? (box.id || (box.classList.contains('hero') ? 'hero' : box.tagName.toLowerCase())) : 'other';
@@ -60,11 +61,14 @@ __FONT_FACE__
     // 主題頁的 CTA 區塊用 data-ga-loc 指定（＝頁面 slug）
     var tagged = a.closest('[data-ga-loc]');
     if (tagged) loc = tagged.getAttribute('data-ga-loc');
-    gtag('event', 'add_friend_click', {{
+    var params = {{
       location: loc,
       page: location.pathname,
       transport_type: 'beacon'
-    }});
+    }};
+    var img = a.getAttribute('data-img');
+    if (img) params.image_name = img;
+    gtag('event', 'add_friend_click', params);
   }});
 </script>
 </head>

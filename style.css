@@ -739,6 +739,9 @@ td.num { font-family: var(--serif); font-weight: 900; font-size: 22px; color: va
 }
 .after-save .as-title { margin: 0 0 6px; font-family: var(--serif); font-weight: 900; font-size: 23px; line-height: 1.4; text-wrap: balance; }
 .after-save p { margin: 0 0 14px; text-wrap: pretty; }
+/* 長按哪張就把提示搬到那一排下方：在圖區 grid 裡橫跨整排；縮圖讓長輩看得出送的是哪一張 */
+.pic-grid .after-save { grid-column: 1 / -1; margin: 0; }
+.after-save .as-thumb { display: block; width: 120px; height: 120px; margin: 0 auto 10px; border-radius: 10px; object-fit: cover; box-shadow: 0 0 0 1px var(--rule); }
 /* 主題頁：每張範例圖下方的加好友小連結（per-image）：文字連結，比主 CTA 低一階；連結一律貼齊卡片底部 */
 .pic { display: flex; flex-direction: column; }
 .pic figure { margin: 0 0 6px; }

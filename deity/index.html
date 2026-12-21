@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>神明早安圖 2026｜觀音、媽祖、關公、土地公、財神｜早安圖王</title>
-<meta name="description" content="2026 神明早安圖：觀世音菩薩、媽祖、關聖帝君、土地公、財神爺、彌勒佛，6 尊神佛共 18 張，莊重好看、繁體中文，可長按存圖轉傳，每尊附適合的祝福語。加 LINE 好友免費做 5 張。">
+<meta name="description" content="2026 神明早安圖：觀世音菩薩、媽祖、關聖帝君、土地公、財神爺、彌勒佛，6 尊神佛共 18 張，莊重好看、繁體中文，每尊附適合的祝福語。加 LINE 好友就送你喜歡的那張，還能免費做 5 張。">
 <link rel="canonical" href="https://triplehai.com/zaoan/deity/">
 <meta name="theme-color" content="#b11a2a">
 <link rel="icon" type="image/png" sizes="192x192" href="../img/icon.png">
@@ -13,7 +13,7 @@
 <meta property="og:locale" content="zh_TW">
 <meta property="og:site_name" content="早安圖王">
 <meta property="og:title" content="神明早安圖 2026｜觀音、媽祖、關公、土地公、財神｜早安圖王">
-<meta property="og:description" content="2026 神明早安圖：觀世音菩薩、媽祖、關聖帝君、土地公、財神爺、彌勒佛，6 尊神佛共 18 張，莊重好看、繁體中文，可長按存圖轉傳，每尊附適合的祝福語。加 LINE 好友免費做 5 張。">
+<meta property="og:description" content="2026 神明早安圖：觀世音菩薩、媽祖、關聖帝君、土地公、財神爺、彌勒佛，6 尊神佛共 18 張，莊重好看、繁體中文，每尊附適合的祝福語。加 LINE 好友就送你喜歡的那張，還能免費做 5 張。">
 <meta property="og:url" content="https://triplehai.com/zaoan/deity/">
 <meta property="og:image" content="https://triplehai.com/zaoan/img/og-image.jpg">
 <meta property="og:image:width" content="1200">
@@ -21,7 +21,7 @@
 <meta property="og:image:alt" content="早安圖王：在 LINE 打上名字，AI 做好專屬早安圖、長輩圖、生日與節慶祝福圖">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="神明早安圖 2026｜觀音、媽祖、關公、土地公、財神｜早安圖王">
-<meta name="twitter:description" content="2026 神明早安圖：觀世音菩薩、媽祖、關聖帝君、土地公、財神爺、彌勒佛，6 尊神佛共 18 張，莊重好看、繁體中文，可長按存圖轉傳，每尊附適合的祝福語。加 LINE 好友免費做 5 張。">
+<meta name="twitter:description" content="2026 神明早安圖：觀世音菩薩、媽祖、關聖帝君、土地公、財神爺、彌勒佛，6 尊神佛共 18 張，莊重好看、繁體中文，每尊附適合的祝福語。加 LINE 好友就送你喜歡的那張，還能免費做 5 張。">
 <meta name="twitter:image" content="https://triplehai.com/zaoan/img/og-image.jpg">
 <meta name="twitter:image:alt" content="早安圖王：在 LINE 打上名字，AI 做好專屬早安圖、長輩圖、生日與節慶祝福圖">
 <style>
@@ -87,7 +87,7 @@
      "name": "這些神明圖可以免費存下來嗎？",
      "acceptedAnswer": {
       "@type": "Answer",
-      "text": "可以。這頁的圖都是早安圖王用 AI 做的，歡迎長按圖片存到手機，以恭敬的心分享給親友。"
+      "text": "可以。這頁的圖都是早安圖王用 AI 做的。按圖下方的「加 LINE 好友，送你這張圖」，在 LINE 按一下送出，這張圖就送到你的 LINE，以恭敬的心分享給親友；也可以長按圖片存到手機。"
      }
     }
    ]
@@ -104,8 +104,9 @@
   gtag('js', new Date());
   gtag('config', 'G-QWQ6SVBYF4');
   // 加 LINE 好友按鈕點擊 → GA4 重要事件 add_friend_click（location＝按鈕所在區塊）
+  // 2026-12-21 起每張範例圖的領圖連結（line.me/R/oaMessage，加好友後送出預填文字領圖）也算；有 data-img 時多帶 image_name
   document.addEventListener('click', function (e) {
-    var a = e.target.closest && e.target.closest('a[href*="line.me/R/ti/p"]');
+    var a = e.target.closest && e.target.closest('a[href*="line.me/R/ti/p"], a[href*="line.me/R/oaMessage"]');
     if (!a) return;
     var box = a.closest('section[id], .hero, header, footer, .float-cta');
     var loc = box ? (box.id || (box.classList.contains('hero') ? 'hero' : box.tagName.toLowerCase())) : 'other';
@@ -113,11 +114,14 @@
     // 主題頁的 CTA 區塊用 data-ga-loc 指定（＝頁面 slug）
     var tagged = a.closest('[data-ga-loc]');
     if (tagged) loc = tagged.getAttribute('data-ga-loc');
-    gtag('event', 'add_friend_click', {
+    var params = {
       location: loc,
       page: location.pathname,
       transport_type: 'beacon'
-    });
+    };
+    var img = a.getAttribute('data-img');
+    if (img) params.image_name = img;
+    gtag('event', 'add_friend_click', params);
   });
 </script>
 </head>
@@ -148,7 +152,7 @@
 <div class="wrap page-head">
   <h1>神明早安圖</h1>
   <p>想傳一張神明保佑的早安圖給親友？這頁有 <b>觀世音菩薩、媽祖、關聖帝君、土地公、財神爺、彌勒佛</b> 6 尊神佛，共 18 張神明早安圖。</p>
-  <p>每一尊都附上適合的祝福語，可以直接複製。歡迎長按存圖，以恭敬的心分享給親友。</p>
+  <p>每一尊都附上適合的祝福語，可以直接複製。喜歡哪一張，按圖下方的「加 LINE 好友，送你這張圖」，圖就會送到你的 LINE，再以恭敬的心分享給親友。</p>
   <ul class="topic-jump"><li><a href="#guanyin">觀世音菩薩早安圖</a></li><li><a href="#mazu">媽祖早安圖</a></li><li><a href="#guangong">關公早安圖</a></li><li><a href="#tudigong">土地公早安圖</a></li><li><a href="#caishen">財神早安圖</a></li><li><a href="#maitreya">彌勒佛早安圖</a></li></ul>
 </div>
 
@@ -156,12 +160,12 @@
   <section id="guanyin">
     <h2>觀世音菩薩早安圖</h2>
     <p>白衣觀音、蓮花座，祝福平安、慈悲護佑。</p>
-    <p class="save-hint" data-ga-loc="save-hint"><b>長按圖片</b>，就能存到手機。<a class="hint-how" href="#save">怎麼存？</a><br>
+    <p class="save-hint" data-ga-loc="save-hint"><b>喜歡哪一張？</b>按圖下方的「加 LINE 好友，送你這張圖」，在 LINE 按一下送出，圖就送到你的 LINE。<br>
       想在圖上寫「媽媽」「阿嬤」？<a class="hint-line" href="https://line.me/R/ti/p/@tuwang" rel="noopener">加 LINE 免費做 5 張 →</a></p>
     <div class="pic-grid">
-      <div class="pic"><figure><img src="img/deity-guanyin-01.webp" width="800" height="800" fetchpriority="high" decoding="async" alt="神明早安圖範例：白衣觀世音菩薩坐在蓮花座上，寫著「早安　平安吉祥」"><figcaption>「早安　平安吉祥」</figcaption></figure><a class="pic-line" href="https://line.me/R/ti/p/@tuwang" rel="noopener" data-ga-loc="per-image"><span>另做一張神明早安圖<i>，</i></span><span>打上親友名字・<b>免費</b></span></a></div>
-      <div class="pic"><figure><img src="img/deity-guanyin-02.webp" width="800" height="800" loading="lazy" decoding="async" alt="神明早安圖範例：站在蓮花上的觀世音菩薩，寫著「觀音護佑　平安」"><figcaption>「觀音護佑　平安」</figcaption></figure><a class="pic-line" href="https://line.me/R/ti/p/@tuwang" rel="noopener" data-ga-loc="per-image"><span>另做一張神明早安圖<i>，</i></span><span>打上親友名字・<b>免費</b></span></a></div>
-      <div class="pic"><figure><img src="img/deity-guanyin-03.webp" width="800" height="800" loading="lazy" decoding="async" alt="神明早安圖範例：蓮花環繞的觀世音菩薩，寫著「慈悲喜樂」"><figcaption>「慈悲喜樂」</figcaption></figure><a class="pic-line" href="https://line.me/R/ti/p/@tuwang" rel="noopener" data-ga-loc="per-image"><span>另做一張神明早安圖<i>，</i></span><span>打上親友名字・<b>免費</b></span></a></div>
+      <div class="pic"><figure><img src="img/deity-guanyin-01.webp" width="800" height="800" fetchpriority="high" decoding="async" alt="神明早安圖範例：白衣觀世音菩薩坐在蓮花座上，寫著「早安　平安吉祥」"><figcaption>「早安　平安吉祥」</figcaption></figure><a class="pic-line" href="https://line.me/R/oaMessage/@tuwang/?%E9%A0%98%E5%9C%96%EF%BC%9A%E6%97%A9%E5%AE%89%20%E5%B9%B3%E5%AE%89%E5%90%89%E7%A5%A5%EF%BC%88deity%2Fdeity-guanyin-01%EF%BC%89" rel="noopener" data-ga-loc="per-image" data-img="deity-guanyin-01"><span>加 LINE 好友<i>，</i></span><span><b>送你這張圖</b></span></a></div>
+      <div class="pic"><figure><img src="img/deity-guanyin-02.webp" width="800" height="800" loading="lazy" decoding="async" alt="神明早安圖範例：站在蓮花上的觀世音菩薩，寫著「觀音護佑　平安」"><figcaption>「觀音護佑　平安」</figcaption></figure><a class="pic-line" href="https://line.me/R/oaMessage/@tuwang/?%E9%A0%98%E5%9C%96%EF%BC%9A%E8%A7%80%E9%9F%B3%E8%AD%B7%E4%BD%91%20%E5%B9%B3%E5%AE%89%EF%BC%88deity%2Fdeity-guanyin-02%EF%BC%89" rel="noopener" data-ga-loc="per-image" data-img="deity-guanyin-02"><span>加 LINE 好友<i>，</i></span><span><b>送你這張圖</b></span></a></div>
+      <div class="pic"><figure><img src="img/deity-guanyin-03.webp" width="800" height="800" loading="lazy" decoding="async" alt="神明早安圖範例：蓮花環繞的觀世音菩薩，寫著「慈悲喜樂」"><figcaption>「慈悲喜樂」</figcaption></figure><a class="pic-line" href="https://line.me/R/oaMessage/@tuwang/?%E9%A0%98%E5%9C%96%EF%BC%9A%E6%85%88%E6%82%B2%E5%96%9C%E6%A8%82%EF%BC%88deity%2Fdeity-guanyin-03%EF%BC%89" rel="noopener" data-ga-loc="per-image" data-img="deity-guanyin-03"><span>加 LINE 好友<i>，</i></span><span><b>送你這張圖</b></span></a></div>
       <p class="trust-line tl-grid"><span><span class="tl-ok" aria-hidden="true">✔︎</span> LINE 官方認證帳號・</span><span>艾鐸有限公司經營<i>・</i></span><span>不用綁卡、不會要你匯款或給密碼</span></p>
     </div>
     <div class="wish-box">
@@ -184,9 +188,9 @@
     <h2>媽祖早安圖</h2>
     <p>海上守護神，祝福出入平安、闔家安康。</p>
     <div class="pic-grid">
-      <div class="pic"><figure><img src="img/deity-mazu-01.webp" width="800" height="800" loading="lazy" decoding="async" alt="神明早安圖範例：身穿紅金禮袍的媽祖與海上帆船，寫著「媽祖保佑　平安」"><figcaption>「媽祖保佑　平安」</figcaption></figure><a class="pic-line" href="https://line.me/R/ti/p/@tuwang" rel="noopener" data-ga-loc="per-image"><span>另做一張神明早安圖<i>，</i></span><span>打上親友名字・<b>免費</b></span></a></div>
-      <div class="pic"><figure><img src="img/deity-mazu-02.webp" width="800" height="800" loading="lazy" decoding="async" alt="神明早安圖範例：日出海上祥雲中的媽祖，寫著「早安　出入平安」"><figcaption>「早安　出入平安」</figcaption></figure><a class="pic-line" href="https://line.me/R/ti/p/@tuwang" rel="noopener" data-ga-loc="per-image"><span>另做一張神明早安圖<i>，</i></span><span>打上親友名字・<b>免費</b></span></a></div>
-      <div class="pic"><figure><img src="img/deity-mazu-03.webp" width="800" height="800" loading="lazy" decoding="async" alt="神明早安圖範例：廟中端坐的媽祖與紅燈籠，寫著「風調雨順」"><figcaption>「風調雨順」</figcaption></figure><a class="pic-line" href="https://line.me/R/ti/p/@tuwang" rel="noopener" data-ga-loc="per-image"><span>另做一張神明早安圖<i>，</i></span><span>打上親友名字・<b>免費</b></span></a></div>
+      <div class="pic"><figure><img src="img/deity-mazu-01.webp" width="800" height="800" loading="lazy" decoding="async" alt="神明早安圖範例：身穿紅金禮袍的媽祖與海上帆船，寫著「媽祖保佑　平安」"><figcaption>「媽祖保佑　平安」</figcaption></figure><a class="pic-line" href="https://line.me/R/oaMessage/@tuwang/?%E9%A0%98%E5%9C%96%EF%BC%9A%E5%AA%BD%E7%A5%96%E4%BF%9D%E4%BD%91%20%E5%B9%B3%E5%AE%89%EF%BC%88deity%2Fdeity-mazu-01%EF%BC%89" rel="noopener" data-ga-loc="per-image" data-img="deity-mazu-01"><span>加 LINE 好友<i>，</i></span><span><b>送你這張圖</b></span></a></div>
+      <div class="pic"><figure><img src="img/deity-mazu-02.webp" width="800" height="800" loading="lazy" decoding="async" alt="神明早安圖範例：日出海上祥雲中的媽祖，寫著「早安　出入平安」"><figcaption>「早安　出入平安」</figcaption></figure><a class="pic-line" href="https://line.me/R/oaMessage/@tuwang/?%E9%A0%98%E5%9C%96%EF%BC%9A%E6%97%A9%E5%AE%89%20%E5%87%BA%E5%85%A5%E5%B9%B3%E5%AE%89%EF%BC%88deity%2Fdeity-mazu-02%EF%BC%89" rel="noopener" data-ga-loc="per-image" data-img="deity-mazu-02"><span>加 LINE 好友<i>，</i></span><span><b>送你這張圖</b></span></a></div>
+      <div class="pic"><figure><img src="img/deity-mazu-03.webp" width="800" height="800" loading="lazy" decoding="async" alt="神明早安圖範例：廟中端坐的媽祖與紅燈籠，寫著「風調雨順」"><figcaption>「風調雨順」</figcaption></figure><a class="pic-line" href="https://line.me/R/oaMessage/@tuwang/?%E9%A0%98%E5%9C%96%EF%BC%9A%E9%A2%A8%E8%AA%BF%E9%9B%A8%E9%A0%86%EF%BC%88deity%2Fdeity-mazu-03%EF%BC%89" rel="noopener" data-ga-loc="per-image" data-img="deity-mazu-03"><span>加 LINE 好友<i>，</i></span><span><b>送你這張圖</b></span></a></div>
       <p class="trust-line tl-grid"><span><span class="tl-ok" aria-hidden="true">✔︎</span> LINE 官方認證帳號・</span><span>艾鐸有限公司經營<i>・</i></span><span>不用綁卡、不會要你匯款或給密碼</span></p>
     </div>
     <div class="wish-box">
@@ -202,9 +206,9 @@
     <h2>關公早安圖</h2>
     <p>關聖帝君忠義正直，祝福事業順利、正氣滿滿。</p>
     <div class="pic-grid">
-      <div class="pic"><figure><img src="img/deity-guangong-01.webp" width="800" height="800" loading="lazy" decoding="async" alt="神明早安圖範例：綠袍紅臉、手持春秋的關聖帝君，寫著「忠義護佑　早安」"><figcaption>「忠義護佑　早安」</figcaption></figure><a class="pic-line" href="https://line.me/R/ti/p/@tuwang" rel="noopener" data-ga-loc="per-image"><span>另做一張神明早安圖<i>，</i></span><span>打上親友名字・<b>免費</b></span></a></div>
-      <div class="pic"><figure><img src="img/deity-guangong-02.webp" width="800" height="800" loading="lazy" decoding="async" alt="神明早安圖範例：手持青龍偃月刀的關聖帝君，寫著「早安　事業順利」"><figcaption>「早安　事業順利」</figcaption></figure><a class="pic-line" href="https://line.me/R/ti/p/@tuwang" rel="noopener" data-ga-loc="per-image"><span>另做一張神明早安圖<i>，</i></span><span>打上親友名字・<b>免費</b></span></a></div>
-      <div class="pic"><figure><img src="img/deity-guangong-03.webp" width="800" height="800" loading="lazy" decoding="async" alt="神明早安圖範例：端坐廟中的關聖帝君，寫著「正氣平安」"><figcaption>「正氣平安」</figcaption></figure><a class="pic-line" href="https://line.me/R/ti/p/@tuwang" rel="noopener" data-ga-loc="per-image"><span>另做一張神明早安圖<i>，</i></span><span>打上親友名字・<b>免費</b></span></a></div>
+      <div class="pic"><figure><img src="img/deity-guangong-01.webp" width="800" height="800" loading="lazy" decoding="async" alt="神明早安圖範例：綠袍紅臉、手持春秋的關聖帝君，寫著「忠義護佑　早安」"><figcaption>「忠義護佑　早安」</figcaption></figure><a class="pic-line" href="https://line.me/R/oaMessage/@tuwang/?%E9%A0%98%E5%9C%96%EF%BC%9A%E5%BF%A0%E7%BE%A9%E8%AD%B7%E4%BD%91%20%E6%97%A9%E5%AE%89%EF%BC%88deity%2Fdeity-guangong-01%EF%BC%89" rel="noopener" data-ga-loc="per-image" data-img="deity-guangong-01"><span>加 LINE 好友<i>，</i></span><span><b>送你這張圖</b></span></a></div>
+      <div class="pic"><figure><img src="img/deity-guangong-02.webp" width="800" height="800" loading="lazy" decoding="async" alt="神明早安圖範例：手持青龍偃月刀的關聖帝君，寫著「早安　事業順利」"><figcaption>「早安　事業順利」</figcaption></figure><a class="pic-line" href="https://line.me/R/oaMessage/@tuwang/?%E9%A0%98%E5%9C%96%EF%BC%9A%E6%97%A9%E5%AE%89%20%E4%BA%8B%E6%A5%AD%E9%A0%86%E5%88%A9%EF%BC%88deity%2Fdeity-guangong-02%EF%BC%89" rel="noopener" data-ga-loc="per-image" data-img="deity-guangong-02"><span>加 LINE 好友<i>，</i></span><span><b>送你這張圖</b></span></a></div>
+      <div class="pic"><figure><img src="img/deity-guangong-03.webp" width="800" height="800" loading="lazy" decoding="async" alt="神明早安圖範例：端坐廟中的關聖帝君，寫著「正氣平安」"><figcaption>「正氣平安」</figcaption></figure><a class="pic-line" href="https://line.me/R/oaMessage/@tuwang/?%E9%A0%98%E5%9C%96%EF%BC%9A%E6%AD%A3%E6%B0%A3%E5%B9%B3%E5%AE%89%EF%BC%88deity%2Fdeity-guangong-03%EF%BC%89" rel="noopener" data-ga-loc="per-image" data-img="deity-guangong-03"><span>加 LINE 好友<i>，</i></span><span><b>送你這張圖</b></span></a></div>
       <p class="trust-line tl-grid"><span><span class="tl-ok" aria-hidden="true">✔︎</span> LINE 官方認證帳號・</span><span>艾鐸有限公司經營<i>・</i></span><span>不用綁卡、不會要你匯款或給密碼</span></p>
     </div>
     <div class="wish-box">
@@ -220,9 +224,9 @@
     <h2>土地公早安圖</h2>
     <p>福德正神慈祥和氣，祝福平安發財、生意興隆。</p>
     <div class="pic-grid">
-      <div class="pic"><figure><img src="img/deity-tudigong-01.webp" width="800" height="800" loading="lazy" decoding="async" alt="神明早安圖範例：白鬍子、手拿元寶的土地公，寫著「福德正神　保佑」"><figcaption>「福德正神　保佑」</figcaption></figure><a class="pic-line" href="https://line.me/R/ti/p/@tuwang" rel="noopener" data-ga-loc="per-image"><span>另做一張神明早安圖<i>，</i></span><span>打上親友名字・<b>免費</b></span></a></div>
-      <div class="pic"><figure><img src="img/deity-tudigong-02.webp" width="800" height="800" loading="lazy" decoding="async" alt="神明早安圖範例：金幣祥雲環繞的土地公，寫著「早安　生意興隆」"><figcaption>「早安　生意興隆」</figcaption></figure><a class="pic-line" href="https://line.me/R/ti/p/@tuwang" rel="noopener" data-ga-loc="per-image"><span>另做一張神明早安圖<i>，</i></span><span>打上親友名字・<b>免費</b></span></a></div>
-      <div class="pic"><figure><img src="img/deity-tudigong-03.webp" width="800" height="800" loading="lazy" decoding="async" alt="神明早安圖範例：小廟裡的土地公與供品，寫著「福氣滿滿」"><figcaption>「福氣滿滿」</figcaption></figure><a class="pic-line" href="https://line.me/R/ti/p/@tuwang" rel="noopener" data-ga-loc="per-image"><span>另做一張神明早安圖<i>，</i></span><span>打上親友名字・<b>免費</b></span></a></div>
+      <div class="pic"><figure><img src="img/deity-tudigong-01.webp" width="800" height="800" loading="lazy" decoding="async" alt="神明早安圖範例：白鬍子、手拿元寶的土地公，寫著「福德正神　保佑」"><figcaption>「福德正神　保佑」</figcaption></figure><a class="pic-line" href="https://line.me/R/oaMessage/@tuwang/?%E9%A0%98%E5%9C%96%EF%BC%9A%E7%A6%8F%E5%BE%B7%E6%AD%A3%E7%A5%9E%20%E4%BF%9D%E4%BD%91%EF%BC%88deity%2Fdeity-tudigong-01%EF%BC%89" rel="noopener" data-ga-loc="per-image" data-img="deity-tudigong-01"><span>加 LINE 好友<i>，</i></span><span><b>送你這張圖</b></span></a></div>
+      <div class="pic"><figure><img src="img/deity-tudigong-02.webp" width="800" height="800" loading="lazy" decoding="async" alt="神明早安圖範例：金幣祥雲環繞的土地公，寫著「早安　生意興隆」"><figcaption>「早安　生意興隆」</figcaption></figure><a class="pic-line" href="https://line.me/R/oaMessage/@tuwang/?%E9%A0%98%E5%9C%96%EF%BC%9A%E6%97%A9%E5%AE%89%20%E7%94%9F%E6%84%8F%E8%88%88%E9%9A%86%EF%BC%88deity%2Fdeity-tudigong-02%EF%BC%89" rel="noopener" data-ga-loc="per-image" data-img="deity-tudigong-02"><span>加 LINE 好友<i>，</i></span><span><b>送你這張圖</b></span></a></div>
+      <div class="pic"><figure><img src="img/deity-tudigong-03.webp" width="800" height="800" loading="lazy" decoding="async" alt="神明早安圖範例：小廟裡的土地公與供品，寫著「福氣滿滿」"><figcaption>「福氣滿滿」</figcaption></figure><a class="pic-line" href="https://line.me/R/oaMessage/@tuwang/?%E9%A0%98%E5%9C%96%EF%BC%9A%E7%A6%8F%E6%B0%A3%E6%BB%BF%E6%BB%BF%EF%BC%88deity%2Fdeity-tudigong-03%EF%BC%89" rel="noopener" data-ga-loc="per-image" data-img="deity-tudigong-03"><span>加 LINE 好友<i>，</i></span><span><b>送你這張圖</b></span></a></div>
       <p class="trust-line tl-grid"><span><span class="tl-ok" aria-hidden="true">✔︎</span> LINE 官方認證帳號・</span><span>艾鐸有限公司經營<i>・</i></span><span>不用綁卡、不會要你匯款或給密碼</span></p>
     </div>
     <div class="wish-box">
@@ -238,9 +242,9 @@
     <h2>財神早安圖</h2>
     <p>財神爺招財進寶，初五迎財神也很適合傳。初五專用的圖和迎財神習俗，請看<a href="../caishen/">初五迎財神圖片</a>。</p>
     <div class="pic-grid">
-      <div class="pic"><figure><img src="img/deity-caishen-01.webp" width="800" height="800" loading="lazy" decoding="async" alt="神明早安圖範例：手捧聚寶盆的財神爺，寫著「早安　財源廣進」"><figcaption>「早安　財源廣進」</figcaption></figure><a class="pic-line" href="https://line.me/R/ti/p/@tuwang" rel="noopener" data-ga-loc="per-image"><span>另做一張神明早安圖<i>，</i></span><span>打上親友名字・<b>免費</b></span></a></div>
-      <div class="pic"><figure><img src="img/deity-caishen-02.webp" width="800" height="800" loading="lazy" decoding="async" alt="神明早安圖範例：紅燈籠與梅花旁的財神爺，寫著「招財進寶」"><figcaption>「招財進寶」</figcaption></figure><a class="pic-line" href="https://line.me/R/ti/p/@tuwang" rel="noopener" data-ga-loc="per-image"><span>另做一張神明早安圖<i>，</i></span><span>打上親友名字・<b>免費</b></span></a></div>
-      <div class="pic"><figure><img src="img/deity-caishen-03.webp" width="800" height="800" loading="lazy" decoding="async" alt="神明早安圖範例：金幣如雨的財神爺，寫著「財神到　早安」"><figcaption>「財神到　早安」</figcaption></figure><a class="pic-line" href="https://line.me/R/ti/p/@tuwang" rel="noopener" data-ga-loc="per-image"><span>另做一張神明早安圖<i>，</i></span><span>打上親友名字・<b>免費</b></span></a></div>
+      <div class="pic"><figure><img src="img/deity-caishen-01.webp" width="800" height="800" loading="lazy" decoding="async" alt="神明早安圖範例：手捧聚寶盆的財神爺，寫著「早安　財源廣進」"><figcaption>「早安　財源廣進」</figcaption></figure><a class="pic-line" href="https://line.me/R/oaMessage/@tuwang/?%E9%A0%98%E5%9C%96%EF%BC%9A%E6%97%A9%E5%AE%89%20%E8%B2%A1%E6%BA%90%E5%BB%A3%E9%80%B2%EF%BC%88deity%2Fdeity-caishen-01%EF%BC%89" rel="noopener" data-ga-loc="per-image" data-img="deity-caishen-01"><span>加 LINE 好友<i>，</i></span><span><b>送你這張圖</b></span></a></div>
+      <div class="pic"><figure><img src="img/deity-caishen-02.webp" width="800" height="800" loading="lazy" decoding="async" alt="神明早安圖範例：紅燈籠與梅花旁的財神爺，寫著「招財進寶」"><figcaption>「招財進寶」</figcaption></figure><a class="pic-line" href="https://line.me/R/oaMessage/@tuwang/?%E9%A0%98%E5%9C%96%EF%BC%9A%E6%8B%9B%E8%B2%A1%E9%80%B2%E5%AF%B6%EF%BC%88deity%2Fdeity-caishen-02%EF%BC%89" rel="noopener" data-ga-loc="per-image" data-img="deity-caishen-02"><span>加 LINE 好友<i>，</i></span><span><b>送你這張圖</b></span></a></div>
+      <div class="pic"><figure><img src="img/deity-caishen-03.webp" width="800" height="800" loading="lazy" decoding="async" alt="神明早安圖範例：金幣如雨的財神爺，寫著「財神到　早安」"><figcaption>「財神到　早安」</figcaption></figure><a class="pic-line" href="https://line.me/R/oaMessage/@tuwang/?%E9%A0%98%E5%9C%96%EF%BC%9A%E8%B2%A1%E7%A5%9E%E5%88%B0%20%E6%97%A9%E5%AE%89%EF%BC%88deity%2Fdeity-caishen-03%EF%BC%89" rel="noopener" data-ga-loc="per-image" data-img="deity-caishen-03"><span>加 LINE 好友<i>，</i></span><span><b>送你這張圖</b></span></a></div>
       <p class="trust-line tl-grid"><span><span class="tl-ok" aria-hidden="true">✔︎</span> LINE 官方認證帳號・</span><span>艾鐸有限公司經營<i>・</i></span><span>不用綁卡、不會要你匯款或給密碼</span></p>
     </div>
     <div class="wish-box">
@@ -256,9 +260,9 @@
     <h2>彌勒佛早安圖</h2>
     <p>彌勒佛笑口常開，祝福歡喜自在、天天開心。</p>
     <div class="pic-grid">
-      <div class="pic"><figure><img src="img/deity-maitreya-01.webp" width="800" height="800" loading="lazy" decoding="async" alt="神明早安圖範例：笑容滿面、大肚子的彌勒佛，寫著「笑口常開」"><figcaption>「笑口常開」</figcaption></figure><a class="pic-line" href="https://line.me/R/ti/p/@tuwang" rel="noopener" data-ga-loc="per-image"><span>另做一張神明早安圖<i>，</i></span><span>打上親友名字・<b>免費</b></span></a></div>
-      <div class="pic"><figure><img src="img/deity-maitreya-02.webp" width="800" height="800" loading="lazy" decoding="async" alt="神明早安圖範例：背著布袋、笑呵呵的彌勒佛，寫著「早安　歡喜自在」"><figcaption>「早安　歡喜自在」</figcaption></figure><a class="pic-line" href="https://line.me/R/ti/p/@tuwang" rel="noopener" data-ga-loc="per-image"><span>另做一張神明早安圖<i>，</i></span><span>打上親友名字・<b>免費</b></span></a></div>
-      <div class="pic"><figure><img src="img/deity-maitreya-03.webp" width="800" height="800" loading="lazy" decoding="async" alt="神明早安圖範例：花樹下開懷大笑的彌勒佛，寫著「知足常樂」"><figcaption>「知足常樂」</figcaption></figure><a class="pic-line" href="https://line.me/R/ti/p/@tuwang" rel="noopener" data-ga-loc="per-image"><span>另做一張神明早安圖<i>，</i></span><span>打上親友名字・<b>免費</b></span></a></div>
+      <div class="pic"><figure><img src="img/deity-maitreya-01.webp" width="800" height="800" loading="lazy" decoding="async" alt="神明早安圖範例：笑容滿面、大肚子的彌勒佛，寫著「笑口常開」"><figcaption>「笑口常開」</figcaption></figure><a class="pic-line" href="https://line.me/R/oaMessage/@tuwang/?%E9%A0%98%E5%9C%96%EF%BC%9A%E7%AC%91%E5%8F%A3%E5%B8%B8%E9%96%8B%EF%BC%88deity%2Fdeity-maitreya-01%EF%BC%89" rel="noopener" data-ga-loc="per-image" data-img="deity-maitreya-01"><span>加 LINE 好友<i>，</i></span><span><b>送你這張圖</b></span></a></div>
+      <div class="pic"><figure><img src="img/deity-maitreya-02.webp" width="800" height="800" loading="lazy" decoding="async" alt="神明早安圖範例：背著布袋、笑呵呵的彌勒佛，寫著「早安　歡喜自在」"><figcaption>「早安　歡喜自在」</figcaption></figure><a class="pic-line" href="https://line.me/R/oaMessage/@tuwang/?%E9%A0%98%E5%9C%96%EF%BC%9A%E6%97%A9%E5%AE%89%20%E6%AD%A1%E5%96%9C%E8%87%AA%E5%9C%A8%EF%BC%88deity%2Fdeity-maitreya-02%EF%BC%89" rel="noopener" data-ga-loc="per-image" data-img="deity-maitreya-02"><span>加 LINE 好友<i>，</i></span><span><b>送你這張圖</b></span></a></div>
+      <div class="pic"><figure><img src="img/deity-maitreya-03.webp" width="800" height="800" loading="lazy" decoding="async" alt="神明早安圖範例：花樹下開懷大笑的彌勒佛，寫著「知足常樂」"><figcaption>「知足常樂」</figcaption></figure><a class="pic-line" href="https://line.me/R/oaMessage/@tuwang/?%E9%A0%98%E5%9C%96%EF%BC%9A%E7%9F%A5%E8%B6%B3%E5%B8%B8%E6%A8%82%EF%BC%88deity%2Fdeity-maitreya-03%EF%BC%89" rel="noopener" data-ga-loc="per-image" data-img="deity-maitreya-03"><span>加 LINE 好友<i>，</i></span><span><b>送你這張圖</b></span></a></div>
       <p class="trust-line tl-grid"><span><span class="tl-ok" aria-hidden="true">✔︎</span> LINE 官方認證帳號・</span><span>艾鐸有限公司經營<i>・</i></span><span>不用綁卡、不會要你匯款或給密碼</span></p>
     </div>
     <div class="wish-box">
@@ -271,9 +275,10 @@
     </div>
   </section>
   <div class="after-save" id="after-save" data-ga-loc="after-save" hidden>
-    <p class="as-title">存好了嗎？想要一張寫上家人名字的？</p>
-    <p>在 LINE 點選單、打上「媽媽」「阿嬤」這樣的稱呼，十幾秒就做好一張新的。加好友先送 5 張，不用綁卡。</p>
-    <a class="btn-line" href="https://line.me/R/ti/p/@tuwang" rel="noopener"><span class="line-icon" aria-hidden="true">LINE</span><span>加好友・免費做 5 張</span></a>
+    <img class="as-thumb" src="img/deity-guanyin-01.webp" width="800" height="800" loading="lazy" decoding="async" alt="神明早安圖範例：白衣觀世音菩薩坐在蓮花座上，寫著「早安　平安吉祥」">
+    <p class="as-title">這張圖送你</p>
+    <p>加 LINE 好友、按一下送出，這張圖就直接送到你的 LINE，還能免費做 5 張寫上家人名字的。不用綁卡。</p>
+    <a class="btn-line" href="https://line.me/R/oaMessage/@tuwang/?%E9%A0%98%E5%9C%96%EF%BC%9A%E6%97%A9%E5%AE%89%20%E5%B9%B3%E5%AE%89%E5%90%89%E7%A5%A5%EF%BC%88deity%2Fdeity-guanyin-01%EF%BC%89" rel="noopener" data-img="deity-guanyin-01"><span class="line-icon" aria-hidden="true">LINE</span><span>加 LINE 領這張圖</span></a>
   </div>
   <section id="save">
     <h2>怎麼存圖、傳給親友</h2>
@@ -282,7 +287,7 @@
       <li>iPhone 選「<b>加入「照片」</b>」，Android 選「<b>下載圖片</b>」，圖就存到手機相簿了。</li>
       <li>打開 LINE 聊天室，點相片圖示，選剛剛存的圖傳出去。</li>
     </ol>
-    <p class="note-free">這頁的範例圖都是早安圖王用 AI 做的，<b>歡迎長按存圖、分享給親友</b>。</p>
+    <p class="note-free">這頁的範例圖都是早安圖王用 AI 做的，可以存圖分享給親友。更簡單的方法：按圖下方的「<b>加 LINE 好友，送你這張圖</b>」，在 LINE 按一下送出，圖就直接送到你的 LINE 聊天室，按住圖片就能轉傳。</p>
   </section>
   <div class="topic-cta" data-ga-loc="cta-bottom" id="cta-bottom">
     <p class="cta-title">想打上親友名字？加 LINE 免費做 5 張</p>
@@ -308,7 +313,7 @@
       </details>
       <details>
         <summary>這些神明圖可以免費存下來嗎？</summary>
-        <div class="ans"><p>可以。這頁的圖都是早安圖王用 AI 做的，歡迎長按圖片存到手機，以恭敬的心分享給親友。</p></div>
+        <div class="ans"><p>可以。這頁的圖都是早安圖王用 AI 做的。按圖下方的「加 LINE 好友，送你這張圖」，在 LINE 按一下送出，這張圖就送到你的 LINE，以恭敬的心分享給親友；也可以長按圖片存到手機。</p></div>
       </details>
     </div>
   </section>
@@ -345,23 +350,50 @@ document.addEventListener('click', function (e) {
   else fallback();
 });
 // 存圖意圖：範例圖被右鍵（contextmenu，含 Android 長按）或手指按住不動 0.4 秒（iOS 長按不會觸發 contextmenu）
-// → GA4 事件 image_save_intent（每張圖每次瀏覽只送一次），並在那個圖區下方顯示一次 #after-save 提示
+// → GA4 事件 image_save_intent（每張圖每次瀏覽只送一次）；送圖提示 #after-save 每次長按都換成那一張、搬到那一排下方。
+// 不擋原生長按選單：不 preventDefault、不用 -webkit-touch-callout:none、不蓋透明層
 (function () {
   var imgs = document.querySelectorAll('.pic img');
   var main = document.getElementById('main');
   var slug = main ? main.getAttribute('data-slug') || '' : '';
   var box = document.getElementById('after-save');
+  var btn = box && box.querySelector('a.btn-line');
+  var thumb = box && box.querySelector('.as-thumb');
   var sent = {}, timer = null, sx = 0, sy = 0;
+  function showBox(img) {
+    var card = img.closest('.pic'), grid = img.closest('.pic-grid');
+    var link = card && card.querySelector('a.pic-line');
+    if (!box || !btn || !grid || !link) return;
+    btn.setAttribute('href', link.getAttribute('href'));
+    btn.setAttribute('data-img', link.getAttribute('data-img') || '');
+    if (thumb) { thumb.src = img.currentSrc || img.src; thumb.alt = img.alt; }
+    // 插在這張圖那一排的最後一張後面（提示橫跨整排），其他圖的順序不變；先略過提示自己再算同一排
+    var top = card.getBoundingClientRect().top, last = card, n = card.nextElementSibling;
+    while (n) {
+      if (n === box) { n = n.nextElementSibling; continue; }
+      if (!n.classList.contains('pic') || Math.abs(n.getBoundingClientRect().top - top) > 2) break;
+      last = n; n = n.nextElementSibling;
+    }
+    // 提示原本在這張圖上方時，搬走會讓圖往上跳 → 捲回去，讓手指下的圖留在原位
+    var before = card.getBoundingClientRect().top;
+    if (last.nextElementSibling !== box) grid.insertBefore(box, last.nextElementSibling);
+    box.hidden = false;
+    var shift = card.getBoundingClientRect().top - before;
+    // html 有 scroll-behavior: smooth，這裡要瞬間捲（instant），不能有動畫；舊瀏覽器不認 instant 就退回 auto
+    if (Math.abs(shift) > 1) {
+      try { window.scrollBy({top: shift, left: 0, behavior: 'instant'}); } catch (_) { window.scrollBy(0, shift); }
+    }
+  }
   function intent(img, method) {
     var n = Array.prototype.indexOf.call(imgs, img) + 1;
-    if (!n || sent[n]) return;
+    if (!n) return;
+    showBox(img);
+    if (sent[n]) return;
     sent[n] = 1;
     var m = (img.getAttribute('src') || '').match(/([\w-]+)\.webp$/);
     if (window.gtag) gtag('event', 'image_save_intent', {
       page_slug: slug, image_index: n, image_name: m ? m[1] : '', method: method, transport_type: 'beacon'
     });
-    var grid = img.closest('.pic-grid');
-    if (box && box.hidden && grid) { grid.parentNode.insertBefore(box, grid.nextSibling); box.hidden = false; }
   }
   function picImg(e) { return e.target && e.target.closest ? e.target.closest('.pic img') : null; }
   document.addEventListener('contextmenu', function (e) { var img = picImg(e); if (img) intent(img, 'contextmenu'); });

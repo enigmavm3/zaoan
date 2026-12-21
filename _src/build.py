@@ -176,4 +176,12 @@ for t in TOPICS:
     miss = topic_page.missing_images(t)
     if miss:
         print(f"WARNING 缺範例圖 {t['slug']}：{len(miss)} 張（例：{miss[0]}.webp）")
+# 「加 LINE 就送你這張圖」：每張範例圖旁補同名 .jpg（LINE 機器人回圖用），再逐頁檢查領圖連結（line_claim.py）
+import line_claim
+n_jpg, jpg_bytes, made = line_claim.ensure_jpgs(TOPICS, OUT, topic_page.images_of)
+print(f"領圖 JPG：{n_jpg} 張、共 {jpg_bytes / 1048576:.1f} MB（這次新產生 {made} 張）")
+probs = [p for t in TOPICS for p in line_claim.verify(t, built[t["slug"] + "/index.html"], OUT, topic_page.images_of)]
+for p in probs:
+    print("ERROR 領圖連結", p)
+assert not probs, "領圖連結有問題"
 print('ok')

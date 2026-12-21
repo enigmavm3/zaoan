@@ -200,8 +200,9 @@
   gtag('js', new Date());
   gtag('config', 'G-QWQ6SVBYF4');
   // 加 LINE 好友按鈕點擊 → GA4 重要事件 add_friend_click（location＝按鈕所在區塊）
+  // 2026-12-21 起每張範例圖的領圖連結（line.me/R/oaMessage，加好友後送出預填文字領圖）也算；有 data-img 時多帶 image_name
   document.addEventListener('click', function (e) {
-    var a = e.target.closest && e.target.closest('a[href*="line.me/R/ti/p"]');
+    var a = e.target.closest && e.target.closest('a[href*="line.me/R/ti/p"], a[href*="line.me/R/oaMessage"]');
     if (!a) return;
     var box = a.closest('section[id], .hero, header, footer, .float-cta');
     var loc = box ? (box.id || (box.classList.contains('hero') ? 'hero' : box.tagName.toLowerCase())) : 'other';
@@ -209,11 +210,14 @@
     // 主題頁的 CTA 區塊用 data-ga-loc 指定（＝頁面 slug）
     var tagged = a.closest('[data-ga-loc]');
     if (tagged) loc = tagged.getAttribute('data-ga-loc');
-    gtag('event', 'add_friend_click', {
+    var params = {
       location: loc,
       page: location.pathname,
       transport_type: 'beacon'
-    });
+    };
+    var img = a.getAttribute('data-img');
+    if (img) params.image_name = img;
+    gtag('event', 'add_friend_click', params);
   });
 </script>
 </head>
@@ -465,7 +469,7 @@
     <div class="sec-head">
       <div class="sec-eyebrow">熱門主題</div>
       <h2 class="sec-title">冬至、聖誕、過年……<br><span class="red">當季祝福圖</span>先看看</h2>
-      <p class="sec-sub">每個主題都有十幾張範例圖和可以直接複製的祝福語，歡迎長按存圖、分享給親友。</p>
+      <p class="sec-sub">每個主題都有十幾張範例圖和可以直接複製的祝福語；喜歡哪一張，加 LINE 好友就送你。</p>
     </div>
     <div class="rel-grid hot">
       <a class="rel-card" href="dongzhi/"><img src="dongzhi/img/dongzhi-tangyuan-01.webp" width="800" height="800" loading="lazy" decoding="async" alt="冬至祝福圖範例圖"><span>🥣 冬至祝福圖</span></a>

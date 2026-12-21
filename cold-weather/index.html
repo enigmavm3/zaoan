@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>天冷早安圖 2026｜寒流來襲、注意保暖長輩圖與問候語｜早安圖王</title>
-<meta name="description" content="2026 冬天的天冷早安圖：寒流來襲、天冷保暖、早晚溫差大，14 張繁體中文早安圖，可長按存圖轉傳，附可複製的天冷問候語。想打上爸媽的稱呼，加 LINE 好友免費做 5 張。">
+<meta name="description" content="2026 冬天的天冷早安圖：寒流來襲、天冷保暖、早晚溫差大，14 張繁體中文早安圖，附可複製的天冷問候語。加 LINE 好友就送你喜歡的那張，還能免費做 5 張打上爸媽稱呼的。">
 <link rel="canonical" href="https://triplehai.com/zaoan/cold-weather/">
 <meta name="theme-color" content="#b11a2a">
 <link rel="icon" type="image/png" sizes="192x192" href="../img/icon.png">
@@ -13,7 +13,7 @@
 <meta property="og:locale" content="zh_TW">
 <meta property="og:site_name" content="早安圖王">
 <meta property="og:title" content="天冷早安圖 2026｜寒流來襲、注意保暖長輩圖與問候語｜早安圖王">
-<meta property="og:description" content="2026 冬天的天冷早安圖：寒流來襲、天冷保暖、早晚溫差大，14 張繁體中文早安圖，可長按存圖轉傳，附可複製的天冷問候語。想打上爸媽的稱呼，加 LINE 好友免費做 5 張。">
+<meta property="og:description" content="2026 冬天的天冷早安圖：寒流來襲、天冷保暖、早晚溫差大，14 張繁體中文早安圖，附可複製的天冷問候語。加 LINE 好友就送你喜歡的那張，還能免費做 5 張打上爸媽稱呼的。">
 <meta property="og:url" content="https://triplehai.com/zaoan/cold-weather/">
 <meta property="og:image" content="https://triplehai.com/zaoan/img/og-image.jpg">
 <meta property="og:image:width" content="1200">
@@ -21,7 +21,7 @@
 <meta property="og:image:alt" content="早安圖王：在 LINE 打上名字，AI 做好專屬早安圖、長輩圖、生日與節慶祝福圖">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="天冷早安圖 2026｜寒流來襲、注意保暖長輩圖與問候語｜早安圖王">
-<meta name="twitter:description" content="2026 冬天的天冷早安圖：寒流來襲、天冷保暖、早晚溫差大，14 張繁體中文早安圖，可長按存圖轉傳，附可複製的天冷問候語。想打上爸媽的稱呼，加 LINE 好友免費做 5 張。">
+<meta name="twitter:description" content="2026 冬天的天冷早安圖：寒流來襲、天冷保暖、早晚溫差大，14 張繁體中文早安圖，附可複製的天冷問候語。加 LINE 好友就送你喜歡的那張，還能免費做 5 張打上爸媽稱呼的。">
 <meta name="twitter:image" content="https://triplehai.com/zaoan/img/og-image.jpg">
 <meta name="twitter:image:alt" content="早安圖王：在 LINE 打上名字，AI 做好專屬早安圖、長輩圖、生日與節慶祝福圖">
 <style>
@@ -71,7 +71,7 @@
      "name": "天冷早安圖可以免費存下來嗎？",
      "acceptedAnswer": {
       "@type": "Answer",
-      "text": "可以。這頁的圖都是早安圖王用 AI 做的，歡迎長按圖片存到手機，再傳給親友。"
+      "text": "可以。這頁的圖都是早安圖王用 AI 做的。按圖下方的「加 LINE 好友，送你這張圖」，在 LINE 按一下送出，這張圖就送到你的 LINE，再傳給親友；也可以長按圖片存到手機。"
      }
     },
     {
@@ -96,8 +96,9 @@
   gtag('js', new Date());
   gtag('config', 'G-QWQ6SVBYF4');
   // 加 LINE 好友按鈕點擊 → GA4 重要事件 add_friend_click（location＝按鈕所在區塊）
+  // 2026-12-21 起每張範例圖的領圖連結（line.me/R/oaMessage，加好友後送出預填文字領圖）也算；有 data-img 時多帶 image_name
   document.addEventListener('click', function (e) {
-    var a = e.target.closest && e.target.closest('a[href*="line.me/R/ti/p"]');
+    var a = e.target.closest && e.target.closest('a[href*="line.me/R/ti/p"], a[href*="line.me/R/oaMessage"]');
     if (!a) return;
     var box = a.closest('section[id], .hero, header, footer, .float-cta');
     var loc = box ? (box.id || (box.classList.contains('hero') ? 'hero' : box.tagName.toLowerCase())) : 'other';
@@ -105,11 +106,14 @@
     // 主題頁的 CTA 區塊用 data-ga-loc 指定（＝頁面 slug）
     var tagged = a.closest('[data-ga-loc]');
     if (tagged) loc = tagged.getAttribute('data-ga-loc');
-    gtag('event', 'add_friend_click', {
+    var params = {
       location: loc,
       page: location.pathname,
       transport_type: 'beacon'
-    });
+    };
+    var img = a.getAttribute('data-img');
+    if (img) params.image_name = img;
+    gtag('event', 'add_friend_click', params);
   });
 </script>
 </head>
@@ -140,7 +144,7 @@
 <div class="wrap page-head">
   <h1>天冷早安圖</h1>
   <p>天冷了、寒流來了，傳一張早安圖提醒親友<b>多穿一件、注意保暖</b>。</p>
-  <p>這頁有 14 張天冷早安圖、寒流早安圖，都附上可以直接複製的問候語。歡迎長按存圖，傳給家人和朋友。</p>
+  <p>這頁有 14 張天冷早安圖、寒流早安圖，都附上可以直接複製的問候語。喜歡哪一張，按圖下方的「加 LINE 好友，送你這張圖」，圖就會送到你的 LINE，再傳給家人和朋友。</p>
   <ul class="topic-jump"><li><a href="#warm">天冷了，多穿一件</a></li><li><a href="#cold-front">寒流早安圖</a></li><li><a href="#cozy">冬天暖心問候</a></li></ul>
 </div>
 
@@ -148,14 +152,14 @@
   <section id="warm">
     <h2>天冷了，多穿一件</h2>
     <p>熱茶、圍巾、暖暖的光，一看就覺得溫暖。</p>
-    <p class="save-hint" data-ga-loc="save-hint"><b>長按圖片</b>，就能存到手機。<a class="hint-how" href="#save">怎麼存？</a><br>
+    <p class="save-hint" data-ga-loc="save-hint"><b>喜歡哪一張？</b>按圖下方的「加 LINE 好友，送你這張圖」，在 LINE 按一下送出，圖就送到你的 LINE。<br>
       想在圖上寫「媽媽」「阿嬤」？<a class="hint-line" href="https://line.me/R/ti/p/@tuwang" rel="noopener">加 LINE 免費做 5 張 →</a></p>
     <div class="pic-grid">
-      <div class="pic"><figure><img src="img/cold-tea-01.webp" width="800" height="800" fetchpriority="high" decoding="async" alt="天冷早安圖範例：熱茶與紅色毛線圍巾，寫著「天冷了　多穿一件」"><figcaption>「天冷了　多穿一件」</figcaption></figure><a class="pic-line" href="https://line.me/R/ti/p/@tuwang" rel="noopener" data-ga-loc="per-image"><span>另做一張天冷早安圖<i>，</i></span><span>打上親友名字・<b>免費</b></span></a></div>
-      <div class="pic"><figure><img src="img/cold-scarf-01.webp" width="800" height="800" loading="lazy" decoding="async" alt="天冷早安圖範例：毛線圍巾、手套與帽子，寫著「天冷　注意保暖」"><figcaption>「天冷　注意保暖」</figcaption></figure><a class="pic-line" href="https://line.me/R/ti/p/@tuwang" rel="noopener" data-ga-loc="per-image"><span>另做一張天冷早安圖<i>，</i></span><span>打上親友名字・<b>免費</b></span></a></div>
-      <div class="pic"><figure><img src="img/cold-tea-02.webp" width="800" height="800" loading="lazy" decoding="async" alt="天冷早安圖範例：陶壺倒出熱茶，寫著「暖暖早安」"><figcaption>「暖暖早安」</figcaption></figure><a class="pic-line" href="https://line.me/R/ti/p/@tuwang" rel="noopener" data-ga-loc="per-image"><span>另做一張天冷早安圖<i>，</i></span><span>打上親友名字・<b>免費</b></span></a></div>
-      <div class="pic"><figure><img src="img/cold-ginger-01.webp" width="800" height="800" loading="lazy" decoding="async" alt="天冷早安圖範例：薑茶與紅棗，寫著「喝杯熱茶　暖暖身」"><figcaption>「喝杯熱茶　暖暖身」</figcaption></figure><a class="pic-line" href="https://line.me/R/ti/p/@tuwang" rel="noopener" data-ga-loc="per-image"><span>另做一張天冷早安圖<i>，</i></span><span>打上親友名字・<b>免費</b></span></a></div>
-      <div class="pic"><figure><img src="img/cold-heater-01.webp" width="800" height="800" loading="lazy" decoding="async" alt="天冷早安圖範例：暖爐、毛毯與熱茶，寫著「早安　記得保暖」"><figcaption>「早安　記得保暖」</figcaption></figure><a class="pic-line" href="https://line.me/R/ti/p/@tuwang" rel="noopener" data-ga-loc="per-image"><span>另做一張天冷早安圖<i>，</i></span><span>打上親友名字・<b>免費</b></span></a></div>
+      <div class="pic"><figure><img src="img/cold-tea-01.webp" width="800" height="800" fetchpriority="high" decoding="async" alt="天冷早安圖範例：熱茶與紅色毛線圍巾，寫著「天冷了　多穿一件」"><figcaption>「天冷了　多穿一件」</figcaption></figure><a class="pic-line" href="https://line.me/R/oaMessage/@tuwang/?%E9%A0%98%E5%9C%96%EF%BC%9A%E5%A4%A9%E5%86%B7%E4%BA%86%20%E5%A4%9A%E7%A9%BF%E4%B8%80%E4%BB%B6%EF%BC%88cold-weather%2Fcold-tea-01%EF%BC%89" rel="noopener" data-ga-loc="per-image" data-img="cold-tea-01"><span>加 LINE 好友<i>，</i></span><span><b>送你這張圖</b></span></a></div>
+      <div class="pic"><figure><img src="img/cold-scarf-01.webp" width="800" height="800" loading="lazy" decoding="async" alt="天冷早安圖範例：毛線圍巾、手套與帽子，寫著「天冷　注意保暖」"><figcaption>「天冷　注意保暖」</figcaption></figure><a class="pic-line" href="https://line.me/R/oaMessage/@tuwang/?%E9%A0%98%E5%9C%96%EF%BC%9A%E5%A4%A9%E5%86%B7%20%E6%B3%A8%E6%84%8F%E4%BF%9D%E6%9A%96%EF%BC%88cold-weather%2Fcold-scarf-01%EF%BC%89" rel="noopener" data-ga-loc="per-image" data-img="cold-scarf-01"><span>加 LINE 好友<i>，</i></span><span><b>送你這張圖</b></span></a></div>
+      <div class="pic"><figure><img src="img/cold-tea-02.webp" width="800" height="800" loading="lazy" decoding="async" alt="天冷早安圖範例：陶壺倒出熱茶，寫著「暖暖早安」"><figcaption>「暖暖早安」</figcaption></figure><a class="pic-line" href="https://line.me/R/oaMessage/@tuwang/?%E9%A0%98%E5%9C%96%EF%BC%9A%E6%9A%96%E6%9A%96%E6%97%A9%E5%AE%89%EF%BC%88cold-weather%2Fcold-tea-02%EF%BC%89" rel="noopener" data-ga-loc="per-image" data-img="cold-tea-02"><span>加 LINE 好友<i>，</i></span><span><b>送你這張圖</b></span></a></div>
+      <div class="pic"><figure><img src="img/cold-ginger-01.webp" width="800" height="800" loading="lazy" decoding="async" alt="天冷早安圖範例：薑茶與紅棗，寫著「喝杯熱茶　暖暖身」"><figcaption>「喝杯熱茶　暖暖身」</figcaption></figure><a class="pic-line" href="https://line.me/R/oaMessage/@tuwang/?%E9%A0%98%E5%9C%96%EF%BC%9A%E5%96%9D%E6%9D%AF%E7%86%B1%E8%8C%B6%20%E6%9A%96%E6%9A%96%E8%BA%AB%EF%BC%88cold-weather%2Fcold-ginger-01%EF%BC%89" rel="noopener" data-ga-loc="per-image" data-img="cold-ginger-01"><span>加 LINE 好友<i>，</i></span><span><b>送你這張圖</b></span></a></div>
+      <div class="pic"><figure><img src="img/cold-heater-01.webp" width="800" height="800" loading="lazy" decoding="async" alt="天冷早安圖範例：暖爐、毛毯與熱茶，寫著「早安　記得保暖」"><figcaption>「早安　記得保暖」</figcaption></figure><a class="pic-line" href="https://line.me/R/oaMessage/@tuwang/?%E9%A0%98%E5%9C%96%EF%BC%9A%E6%97%A9%E5%AE%89%20%E8%A8%98%E5%BE%97%E4%BF%9D%E6%9A%96%EF%BC%88cold-weather%2Fcold-heater-01%EF%BC%89" rel="noopener" data-ga-loc="per-image" data-img="cold-heater-01"><span>加 LINE 好友<i>，</i></span><span><b>送你這張圖</b></span></a></div>
       <p class="trust-line tl-grid"><span><span class="tl-ok" aria-hidden="true">✔︎</span> LINE 官方認證帳號・</span><span>艾鐸有限公司經營<i>・</i></span><span>不用綁卡、不會要你匯款或給密碼</span></p>
     </div>
     <div class="wish-box">
@@ -178,11 +182,11 @@
     <h2>寒流早安圖</h2>
     <p>寒流、冷氣團來的時候，提醒長輩保暖最實在。</p>
     <div class="pic-grid">
-      <div class="pic"><figure><img src="img/cold-front-01.webp" width="800" height="800" loading="lazy" decoding="async" alt="天冷早安圖範例：結霜的松樹與山間晨霧，寫著「寒流來了　注意保暖」"><figcaption>「寒流來了　注意保暖」</figcaption></figure><a class="pic-line" href="https://line.me/R/ti/p/@tuwang" rel="noopener" data-ga-loc="per-image"><span>另做一張天冷早安圖<i>，</i></span><span>打上親友名字・<b>免費</b></span></a></div>
-      <div class="pic"><figure><img src="img/cold-snow-01.webp" width="800" height="800" loading="lazy" decoding="async" alt="天冷早安圖範例：高山上的雪與日出，寫著「寒流早安」"><figcaption>「寒流早安」</figcaption></figure><a class="pic-line" href="https://line.me/R/ti/p/@tuwang" rel="noopener" data-ga-loc="per-image"><span>另做一張天冷早安圖<i>，</i></span><span>打上親友名字・<b>免費</b></span></a></div>
-      <div class="pic"><figure><img src="img/cold-snow-02.webp" width="800" height="800" loading="lazy" decoding="async" alt="天冷早安圖範例：結霜的紅山茶花，寫著「天冷　保重身體」"><figcaption>「天冷　保重身體」</figcaption></figure><a class="pic-line" href="https://line.me/R/ti/p/@tuwang" rel="noopener" data-ga-loc="per-image"><span>另做一張天冷早安圖<i>，</i></span><span>打上親友名字・<b>免費</b></span></a></div>
-      <div class="pic"><figure><img src="img/cold-rain-01.webp" width="800" height="800" loading="lazy" decoding="async" alt="天冷早安圖範例：雨天裡的紅雨傘，寫著「天冷下雨　出門小心」"><figcaption>「天冷下雨　出門小心」</figcaption></figure><a class="pic-line" href="https://line.me/R/ti/p/@tuwang" rel="noopener" data-ga-loc="per-image"><span>另做一張天冷早安圖<i>，</i></span><span>打上親友名字・<b>免費</b></span></a></div>
-      <div class="pic"><figure><img src="img/cold-frost-01.webp" width="800" height="800" loading="lazy" decoding="async" alt="天冷早安圖範例：晨光中結霜的梅枝，寫著「早安　平安健康」"><figcaption>「早安　平安健康」</figcaption></figure><a class="pic-line" href="https://line.me/R/ti/p/@tuwang" rel="noopener" data-ga-loc="per-image"><span>另做一張天冷早安圖<i>，</i></span><span>打上親友名字・<b>免費</b></span></a></div>
+      <div class="pic"><figure><img src="img/cold-front-01.webp" width="800" height="800" loading="lazy" decoding="async" alt="天冷早安圖範例：結霜的松樹與山間晨霧，寫著「寒流來了　注意保暖」"><figcaption>「寒流來了　注意保暖」</figcaption></figure><a class="pic-line" href="https://line.me/R/oaMessage/@tuwang/?%E9%A0%98%E5%9C%96%EF%BC%9A%E5%AF%92%E6%B5%81%E4%BE%86%E4%BA%86%20%E6%B3%A8%E6%84%8F%E4%BF%9D%E6%9A%96%EF%BC%88cold-weather%2Fcold-front-01%EF%BC%89" rel="noopener" data-ga-loc="per-image" data-img="cold-front-01"><span>加 LINE 好友<i>，</i></span><span><b>送你這張圖</b></span></a></div>
+      <div class="pic"><figure><img src="img/cold-snow-01.webp" width="800" height="800" loading="lazy" decoding="async" alt="天冷早安圖範例：高山上的雪與日出，寫著「寒流早安」"><figcaption>「寒流早安」</figcaption></figure><a class="pic-line" href="https://line.me/R/oaMessage/@tuwang/?%E9%A0%98%E5%9C%96%EF%BC%9A%E5%AF%92%E6%B5%81%E6%97%A9%E5%AE%89%EF%BC%88cold-weather%2Fcold-snow-01%EF%BC%89" rel="noopener" data-ga-loc="per-image" data-img="cold-snow-01"><span>加 LINE 好友<i>，</i></span><span><b>送你這張圖</b></span></a></div>
+      <div class="pic"><figure><img src="img/cold-snow-02.webp" width="800" height="800" loading="lazy" decoding="async" alt="天冷早安圖範例：結霜的紅山茶花，寫著「天冷　保重身體」"><figcaption>「天冷　保重身體」</figcaption></figure><a class="pic-line" href="https://line.me/R/oaMessage/@tuwang/?%E9%A0%98%E5%9C%96%EF%BC%9A%E5%A4%A9%E5%86%B7%20%E4%BF%9D%E9%87%8D%E8%BA%AB%E9%AB%94%EF%BC%88cold-weather%2Fcold-snow-02%EF%BC%89" rel="noopener" data-ga-loc="per-image" data-img="cold-snow-02"><span>加 LINE 好友<i>，</i></span><span><b>送你這張圖</b></span></a></div>
+      <div class="pic"><figure><img src="img/cold-rain-01.webp" width="800" height="800" loading="lazy" decoding="async" alt="天冷早安圖範例：雨天裡的紅雨傘，寫著「天冷下雨　出門小心」"><figcaption>「天冷下雨　出門小心」</figcaption></figure><a class="pic-line" href="https://line.me/R/oaMessage/@tuwang/?%E9%A0%98%E5%9C%96%EF%BC%9A%E5%A4%A9%E5%86%B7%E4%B8%8B%E9%9B%A8%20%E5%87%BA%E9%96%80%E5%B0%8F%E5%BF%83%EF%BC%88cold-weather%2Fcold-rain-01%EF%BC%89" rel="noopener" data-ga-loc="per-image" data-img="cold-rain-01"><span>加 LINE 好友<i>，</i></span><span><b>送你這張圖</b></span></a></div>
+      <div class="pic"><figure><img src="img/cold-frost-01.webp" width="800" height="800" loading="lazy" decoding="async" alt="天冷早安圖範例：晨光中結霜的梅枝，寫著「早安　平安健康」"><figcaption>「早安　平安健康」</figcaption></figure><a class="pic-line" href="https://line.me/R/oaMessage/@tuwang/?%E9%A0%98%E5%9C%96%EF%BC%9A%E6%97%A9%E5%AE%89%20%E5%B9%B3%E5%AE%89%E5%81%A5%E5%BA%B7%EF%BC%88cold-weather%2Fcold-frost-01%EF%BC%89" rel="noopener" data-ga-loc="per-image" data-img="cold-frost-01"><span>加 LINE 好友<i>，</i></span><span><b>送你這張圖</b></span></a></div>
       <p class="trust-line tl-grid"><span><span class="tl-ok" aria-hidden="true">✔︎</span> LINE 官方認證帳號・</span><span>艾鐸有限公司經營<i>・</i></span><span>不用綁卡、不會要你匯款或給密碼</span></p>
     </div>
     <div class="wish-box">
@@ -198,10 +202,10 @@
     <h2>冬天暖心問候</h2>
     <p>天冷的時候，一句「吃飽穿暖」就是最好的祝福。冬至吃湯圓的圖和祝福語，請看<a href="../dongzhi/">冬至圖片與冬至祝福語</a>。</p>
     <div class="pic-grid">
-      <div class="pic"><figure><img src="img/cold-soup-01.webp" width="800" height="800" loading="lazy" decoding="async" alt="天冷早安圖範例：一鍋熱騰騰的雞湯，寫著「吃飽穿暖」"><figcaption>「吃飽穿暖」</figcaption></figure><a class="pic-line" href="https://line.me/R/ti/p/@tuwang" rel="noopener" data-ga-loc="per-image"><span>另做一張天冷早安圖<i>，</i></span><span>打上親友名字・<b>免費</b></span></a></div>
-      <div class="pic"><figure><img src="img/cold-plum-01.webp" width="800" height="800" loading="lazy" decoding="async" alt="天冷早安圖範例：水墨畫風的雪中紅梅，寫著「冬日平安」"><figcaption>「冬日平安」</figcaption></figure><a class="pic-line" href="https://line.me/R/ti/p/@tuwang" rel="noopener" data-ga-loc="per-image"><span>另做一張天冷早安圖<i>，</i></span><span>打上親友名字・<b>免費</b></span></a></div>
-      <div class="pic"><figure><img src="img/cold-sun-01.webp" width="800" height="800" loading="lazy" decoding="async" alt="天冷早安圖範例：冬日陽光照著窗邊盆花，寫著「冬陽暖暖　早安」"><figcaption>「冬陽暖暖　早安」</figcaption></figure><a class="pic-line" href="https://line.me/R/ti/p/@tuwang" rel="noopener" data-ga-loc="per-image"><span>另做一張天冷早安圖<i>，</i></span><span>打上親友名字・<b>免費</b></span></a></div>
-      <div class="pic"><figure><img src="img/cold-name-01.webp" width="800" height="800" loading="lazy" decoding="async" alt="天冷早安圖範例：紅圍巾與熱茶，寫著「媽媽　天冷多穿點」"><figcaption>「媽媽　天冷多穿點」</figcaption></figure><a class="pic-line" href="https://line.me/R/ti/p/@tuwang" rel="noopener" data-ga-loc="per-image"><span>另做一張天冷早安圖<i>，</i></span><span>打上親友名字・<b>免費</b></span></a></div>
+      <div class="pic"><figure><img src="img/cold-soup-01.webp" width="800" height="800" loading="lazy" decoding="async" alt="天冷早安圖範例：一鍋熱騰騰的雞湯，寫著「吃飽穿暖」"><figcaption>「吃飽穿暖」</figcaption></figure><a class="pic-line" href="https://line.me/R/oaMessage/@tuwang/?%E9%A0%98%E5%9C%96%EF%BC%9A%E5%90%83%E9%A3%BD%E7%A9%BF%E6%9A%96%EF%BC%88cold-weather%2Fcold-soup-01%EF%BC%89" rel="noopener" data-ga-loc="per-image" data-img="cold-soup-01"><span>加 LINE 好友<i>，</i></span><span><b>送你這張圖</b></span></a></div>
+      <div class="pic"><figure><img src="img/cold-plum-01.webp" width="800" height="800" loading="lazy" decoding="async" alt="天冷早安圖範例：水墨畫風的雪中紅梅，寫著「冬日平安」"><figcaption>「冬日平安」</figcaption></figure><a class="pic-line" href="https://line.me/R/oaMessage/@tuwang/?%E9%A0%98%E5%9C%96%EF%BC%9A%E5%86%AC%E6%97%A5%E5%B9%B3%E5%AE%89%EF%BC%88cold-weather%2Fcold-plum-01%EF%BC%89" rel="noopener" data-ga-loc="per-image" data-img="cold-plum-01"><span>加 LINE 好友<i>，</i></span><span><b>送你這張圖</b></span></a></div>
+      <div class="pic"><figure><img src="img/cold-sun-01.webp" width="800" height="800" loading="lazy" decoding="async" alt="天冷早安圖範例：冬日陽光照著窗邊盆花，寫著「冬陽暖暖　早安」"><figcaption>「冬陽暖暖　早安」</figcaption></figure><a class="pic-line" href="https://line.me/R/oaMessage/@tuwang/?%E9%A0%98%E5%9C%96%EF%BC%9A%E5%86%AC%E9%99%BD%E6%9A%96%E6%9A%96%20%E6%97%A9%E5%AE%89%EF%BC%88cold-weather%2Fcold-sun-01%EF%BC%89" rel="noopener" data-ga-loc="per-image" data-img="cold-sun-01"><span>加 LINE 好友<i>，</i></span><span><b>送你這張圖</b></span></a></div>
+      <div class="pic"><figure><img src="img/cold-name-01.webp" width="800" height="800" loading="lazy" decoding="async" alt="天冷早安圖範例：紅圍巾與熱茶，寫著「媽媽　天冷多穿點」"><figcaption>「媽媽　天冷多穿點」</figcaption></figure><a class="pic-line" href="https://line.me/R/oaMessage/@tuwang/?%E9%A0%98%E5%9C%96%EF%BC%9A%E5%AA%BD%E5%AA%BD%20%E5%A4%A9%E5%86%B7%E5%A4%9A%E7%A9%BF%E9%BB%9E%EF%BC%88cold-weather%2Fcold-name-01%EF%BC%89" rel="noopener" data-ga-loc="per-image" data-img="cold-name-01"><span>加 LINE 好友<i>，</i></span><span><b>送你這張圖</b></span></a></div>
       <p class="trust-line tl-grid"><span><span class="tl-ok" aria-hidden="true">✔︎</span> LINE 官方認證帳號・</span><span>艾鐸有限公司經營<i>・</i></span><span>不用綁卡、不會要你匯款或給密碼</span></p>
     </div>
     <div class="wish-box">
@@ -214,9 +218,10 @@
     </div>
   </section>
   <div class="after-save" id="after-save" data-ga-loc="after-save" hidden>
-    <p class="as-title">存好了嗎？想要一張寫上家人名字的？</p>
-    <p>在 LINE 點選單、打上「媽媽」「阿嬤」這樣的稱呼，十幾秒就做好一張新的。加好友先送 5 張，不用綁卡。</p>
-    <a class="btn-line" href="https://line.me/R/ti/p/@tuwang" rel="noopener"><span class="line-icon" aria-hidden="true">LINE</span><span>加好友・免費做 5 張</span></a>
+    <img class="as-thumb" src="img/cold-tea-01.webp" width="800" height="800" loading="lazy" decoding="async" alt="天冷早安圖範例：熱茶與紅色毛線圍巾，寫著「天冷了　多穿一件」">
+    <p class="as-title">這張圖送你</p>
+    <p>加 LINE 好友、按一下送出，這張圖就直接送到你的 LINE，還能免費做 5 張寫上家人名字的。不用綁卡。</p>
+    <a class="btn-line" href="https://line.me/R/oaMessage/@tuwang/?%E9%A0%98%E5%9C%96%EF%BC%9A%E5%A4%A9%E5%86%B7%E4%BA%86%20%E5%A4%9A%E7%A9%BF%E4%B8%80%E4%BB%B6%EF%BC%88cold-weather%2Fcold-tea-01%EF%BC%89" rel="noopener" data-img="cold-tea-01"><span class="line-icon" aria-hidden="true">LINE</span><span>加 LINE 領這張圖</span></a>
   </div>
   <section id="save">
     <h2>怎麼存圖、傳給親友</h2>
@@ -225,7 +230,7 @@
       <li>iPhone 選「<b>加入「照片」</b>」，Android 選「<b>下載圖片</b>」，圖就存到手機相簿了。</li>
       <li>打開 LINE 聊天室，點相片圖示，選剛剛存的圖傳出去。</li>
     </ol>
-    <p class="note-free">這頁的範例圖都是早安圖王用 AI 做的，<b>歡迎長按存圖、分享給親友</b>。</p>
+    <p class="note-free">這頁的範例圖都是早安圖王用 AI 做的，可以存圖分享給親友。更簡單的方法：按圖下方的「<b>加 LINE 好友，送你這張圖</b>」，在 LINE 按一下送出，圖就直接送到你的 LINE 聊天室，按住圖片就能轉傳。</p>
   </section>
   <div class="topic-cta" data-ga-loc="cta-bottom" id="cta-bottom">
     <p class="cta-title">想打上親友名字？加 LINE 免費做 5 張</p>
@@ -243,7 +248,7 @@
       </details>
       <details>
         <summary>天冷早安圖可以免費存下來嗎？</summary>
-        <div class="ans"><p>可以。這頁的圖都是早安圖王用 AI 做的，歡迎長按圖片存到手機，再傳給親友。</p></div>
+        <div class="ans"><p>可以。這頁的圖都是早安圖王用 AI 做的。按圖下方的「加 LINE 好友，送你這張圖」，在 LINE 按一下送出，這張圖就送到你的 LINE，再傳給親友；也可以長按圖片存到手機。</p></div>
       </details>
       <details>
         <summary>怎麼做一張打上名字的天冷早安圖？</summary>
@@ -284,23 +289,50 @@ document.addEventListener('click', function (e) {
   else fallback();
 });
 // 存圖意圖：範例圖被右鍵（contextmenu，含 Android 長按）或手指按住不動 0.4 秒（iOS 長按不會觸發 contextmenu）
-// → GA4 事件 image_save_intent（每張圖每次瀏覽只送一次），並在那個圖區下方顯示一次 #after-save 提示
+// → GA4 事件 image_save_intent（每張圖每次瀏覽只送一次）；送圖提示 #after-save 每次長按都換成那一張、搬到那一排下方。
+// 不擋原生長按選單：不 preventDefault、不用 -webkit-touch-callout:none、不蓋透明層
 (function () {
   var imgs = document.querySelectorAll('.pic img');
   var main = document.getElementById('main');
   var slug = main ? main.getAttribute('data-slug') || '' : '';
   var box = document.getElementById('after-save');
+  var btn = box && box.querySelector('a.btn-line');
+  var thumb = box && box.querySelector('.as-thumb');
   var sent = {}, timer = null, sx = 0, sy = 0;
+  function showBox(img) {
+    var card = img.closest('.pic'), grid = img.closest('.pic-grid');
+    var link = card && card.querySelector('a.pic-line');
+    if (!box || !btn || !grid || !link) return;
+    btn.setAttribute('href', link.getAttribute('href'));
+    btn.setAttribute('data-img', link.getAttribute('data-img') || '');
+    if (thumb) { thumb.src = img.currentSrc || img.src; thumb.alt = img.alt; }
+    // 插在這張圖那一排的最後一張後面（提示橫跨整排），其他圖的順序不變；先略過提示自己再算同一排
+    var top = card.getBoundingClientRect().top, last = card, n = card.nextElementSibling;
+    while (n) {
+      if (n === box) { n = n.nextElementSibling; continue; }
+      if (!n.classList.contains('pic') || Math.abs(n.getBoundingClientRect().top - top) > 2) break;
+      last = n; n = n.nextElementSibling;
+    }
+    // 提示原本在這張圖上方時，搬走會讓圖往上跳 → 捲回去，讓手指下的圖留在原位
+    var before = card.getBoundingClientRect().top;
+    if (last.nextElementSibling !== box) grid.insertBefore(box, last.nextElementSibling);
+    box.hidden = false;
+    var shift = card.getBoundingClientRect().top - before;
+    // html 有 scroll-behavior: smooth，這裡要瞬間捲（instant），不能有動畫；舊瀏覽器不認 instant 就退回 auto
+    if (Math.abs(shift) > 1) {
+      try { window.scrollBy({top: shift, left: 0, behavior: 'instant'}); } catch (_) { window.scrollBy(0, shift); }
+    }
+  }
   function intent(img, method) {
     var n = Array.prototype.indexOf.call(imgs, img) + 1;
-    if (!n || sent[n]) return;
+    if (!n) return;
+    showBox(img);
+    if (sent[n]) return;
     sent[n] = 1;
     var m = (img.getAttribute('src') || '').match(/([\w-]+)\.webp$/);
     if (window.gtag) gtag('event', 'image_save_intent', {
       page_slug: slug, image_index: n, image_name: m ? m[1] : '', method: method, transport_type: 'beacon'
     });
-    var grid = img.closest('.pic-grid');
-    if (box && box.hidden && grid) { grid.parentNode.insertBefore(box, grid.nextSibling); box.hidden = false; }
   }
   function picImg(e) { return e.target && e.target.closest ? e.target.closest('.pic img') : null; }
   document.addEventListener('contextmenu', function (e) { var img = picImg(e); if (img) intent(img, 'contextmenu'); });

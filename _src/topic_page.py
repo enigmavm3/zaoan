@@ -2,7 +2,8 @@
 import html as h
 import os
 
-from parts import HOME, LINE_URL, line_btn, qr_desk, trust_line
+from line_claim import claim_url
+from parts import HOME, LINE_ICON, LINE_URL, line_btn, qr_desk, trust_line
 from topics import LINE_CTA, TOPIC_BY_SLUG, TOPICS, iter_images
 
 R = "../"  # 主題頁在 /zaoan/<slug>/，回網站根目錄
@@ -40,29 +41,21 @@ def first_image(topic):
     return topic["slug"], f, t, d
 
 
-# 每張範例圖下方的加好友小連結用的節日名（「另做一張〔X〕圖，打上親友名字・免費」）；沒列到的主題用「祝福」
-# 手機卡片一行約 9 個字：手機版藏起逗號（換行就是停頓），「另做一張X圖」≤ 9 字才不會從詞中間斷行，所以 X 最多 4 個字
-PIC_NOUN = {
-    "dongzhi": "冬至", "generator": "長輩", "christmas": "聖誕", "new-year": "元旦", "cold-weather": "天冷早安",
-    "deity": "神明早安", "chinese-new-year": "過年", "cny-eve": "除夕", "cny-day1": "初一", "caishen": "迎財神",
-    "kaigong": "開工", "birthday": "生日",
-}
-
-
-def pic_line(topic):
-    """範例圖下方的加好友小連結（比主 CTA 低一階的文字連結）。bot 做的是新圖，文案用「另做一張」，不能暗示把這一張加上名字。
+# 2026-12-21 起每張範例圖下方的連結＝「加 LINE 就送你這張圖」（line_claim.py）；原本的「另做一張X圖」與 PIC_NOUN 已移除
+def pic_line(topic, f, t):
+    """範例圖下方的領圖連結（比主 CTA 低一階的文字連結）：連到這張圖專屬的 oaMessage 網址，加好友後按送出，LINE 機器人就把這張圖傳給他。
     兩段各自 inline-block：手機斷成兩行（逗號藏起來），電腦一行。
-    data-ga-loc 放在 <a> 本身 → add_friend_click location＝per-image。放在 <figure> 外面，不混進圖說（圖片搜尋看 figcaption）。"""
-    noun = PIC_NOUN.get(topic["slug"], "祝福")
-    return (f'<a class="pic-line" href="{LINE_URL}" rel="noopener" data-ga-loc="per-image">'
-            f'<span>另做一張{noun}圖<i>，</i></span><span>打上親友名字・<b>免費</b></span></a>')
+    data-ga-loc 放在 <a> 本身 → add_friend_click location＝per-image；data-img＝圖檔名（GA image_name、長按提示換按鈕都讀它）。
+    放在 <figure> 外面，不混進圖說（圖片搜尋看 figcaption）。"""
+    return (f'<a class="pic-line" href="{claim_url(topic["slug"], f, t)}" rel="noopener" data-ga-loc="per-image" data-img="{f}">'
+            f'<span>加 LINE 好友<i>，</i></span><span><b>送你這張圖</b></span></a>')
 
 
 def pic(topic, f, t, d, eager=False):
     load = 'fetchpriority="high"' if eager else 'loading="lazy"'
     return (f'<div class="pic"><figure><img src="img/{f}.webp" width="800" height="800" {load} decoding="async" '
             f'alt="{esc(alt_of(topic, d, t))}"><figcaption>「{esc(t.replace(" ", "　"))}」</figcaption></figure>'
-            f'{pic_line(topic)}</div>')
+            f'{pic_line(topic, f, t)}</div>')
 
 
 def wishes(lines, h3="可以複製的祝福語"):
@@ -105,16 +98,25 @@ def cta(topic, where):
 '''
 
 
-# 第一個圖區上方的存圖小提示：來存圖的人在動手存之前就看到「怎麼存」和「為什麼加好友」
-SAVE_HINT = f'''    <p class="save-hint" data-ga-loc="save-hint"><b>長按圖片</b>，就能存到手機。<a class="hint-how" href="#save">怎麼存？</a><br>
+# 第一個圖區上方的小提示：來存圖的人在動手存之前就看到「按圖下方的連結，加 LINE 就送你這張圖」
+SAVE_HINT = f'''    <p class="save-hint" data-ga-loc="save-hint"><b>喜歡哪一張？</b>按圖下方的「加 LINE 好友，送你這張圖」，在 LINE 按一下送出，圖就送到你的 LINE。<br>
       想在圖上寫「媽媽」「阿嬤」？<a class="hint-line" href="{LINE_URL}" rel="noopener">加 LINE 免費做 5 張 →</a></p>
 '''
 
-# 存圖當下的提示：訪客第一次長按／右鍵範例圖時，由頁尾 script 移到那個圖區下方再顯示（一頁只出現一次）
-AFTER_SAVE = f'''  <div class="after-save" id="after-save" data-ga-loc="after-save" hidden>
-    <p class="as-title">存好了嗎？想要一張寫上家人名字的？</p>
-    <p>在 LINE 點選單、打上「媽媽」「阿嬤」這樣的稱呼，十幾秒就做好一張新的。加好友先送 5 張，不用綁卡。</p>
-    {line_btn("加好友・免費做 5 張")}
+
+def after_save(topic):
+    """長按／右鍵範例圖時的送圖提示：由頁尾 script 搬到被長按那張圖所在那一排的下方（橫跨整排），
+    按鈕 href／data-img 與縮圖換成那一張（從同一張卡片的 .pic-line 抄，不在 JS 另組網址）。每次長按都更新。
+    預設內容＝這頁第一張圖（隱藏中，script 沒跑時也不會是壞連結）。文案寫在靜態 HTML，子集字型才收得到字。"""
+    imgs = images_of(topic)
+    if not imgs:
+        return ""
+    _, f, t, _, d, _ = imgs[0]
+    return f'''  <div class="after-save" id="after-save" data-ga-loc="after-save" hidden>
+    <img class="as-thumb" src="img/{f}.webp" width="800" height="800" loading="lazy" decoding="async" alt="{esc(alt_of(topic, d, t))}">
+    <p class="as-title">這張圖送你</p>
+    <p>加 LINE 好友、按一下送出，這張圖就直接送到你的 LINE，還能免費做 5 張寫上家人名字的。不用綁卡。</p>
+    <a class="btn-line" href="{claim_url(topic["slug"], f, t)}" rel="noopener" data-img="{f}">{LINE_ICON}<span>加 LINE 領這張圖</span></a>
   </div>
 '''
 
@@ -155,7 +157,7 @@ SAVE = '''  <section id="save">
       <li>iPhone 選「<b>加入「照片」</b>」，Android 選「<b>下載圖片</b>」，圖就存到手機相簿了。</li>
       <li>打開 LINE 聊天室，點相片圖示，選剛剛存的圖傳出去。</li>
     </ol>
-    <p class="note-free">這頁的範例圖都是早安圖王用 AI 做的，<b>歡迎長按存圖、分享給親友</b>。</p>
+    <p class="note-free">這頁的範例圖都是早安圖王用 AI 做的，可以存圖分享給親友。更簡單的方法：按圖下方的「<b>加 LINE 好友，送你這張圖</b>」，在 LINE 按一下送出，圖就直接送到你的 LINE 聊天室，按住圖片就能轉傳。</p>
   </section>
 '''
 
@@ -288,7 +290,7 @@ def render(topic):
         if i == 0:
             out.append(cta(topic, "top"))
     out.append(wish_section(topic))
-    out.append(AFTER_SAVE)
+    out.append(after_save(topic))
     if topic["slug"] == "generator":
         out.append(extra_generator())
     out.append(SAVE)
@@ -318,23 +320,50 @@ document.addEventListener('click', function (e) {
   else fallback();
 });
 // 存圖意圖：範例圖被右鍵（contextmenu，含 Android 長按）或手指按住不動 0.4 秒（iOS 長按不會觸發 contextmenu）
-// → GA4 事件 image_save_intent（每張圖每次瀏覽只送一次），並在那個圖區下方顯示一次 #after-save 提示
+// → GA4 事件 image_save_intent（每張圖每次瀏覽只送一次）；送圖提示 #after-save 每次長按都換成那一張、搬到那一排下方。
+// 不擋原生長按選單：不 preventDefault、不用 -webkit-touch-callout:none、不蓋透明層
 (function () {
   var imgs = document.querySelectorAll('.pic img');
   var main = document.getElementById('main');
   var slug = main ? main.getAttribute('data-slug') || '' : '';
   var box = document.getElementById('after-save');
+  var btn = box && box.querySelector('a.btn-line');
+  var thumb = box && box.querySelector('.as-thumb');
   var sent = {}, timer = null, sx = 0, sy = 0;
+  function showBox(img) {
+    var card = img.closest('.pic'), grid = img.closest('.pic-grid');
+    var link = card && card.querySelector('a.pic-line');
+    if (!box || !btn || !grid || !link) return;
+    btn.setAttribute('href', link.getAttribute('href'));
+    btn.setAttribute('data-img', link.getAttribute('data-img') || '');
+    if (thumb) { thumb.src = img.currentSrc || img.src; thumb.alt = img.alt; }
+    // 插在這張圖那一排的最後一張後面（提示橫跨整排），其他圖的順序不變；先略過提示自己再算同一排
+    var top = card.getBoundingClientRect().top, last = card, n = card.nextElementSibling;
+    while (n) {
+      if (n === box) { n = n.nextElementSibling; continue; }
+      if (!n.classList.contains('pic') || Math.abs(n.getBoundingClientRect().top - top) > 2) break;
+      last = n; n = n.nextElementSibling;
+    }
+    // 提示原本在這張圖上方時，搬走會讓圖往上跳 → 捲回去，讓手指下的圖留在原位
+    var before = card.getBoundingClientRect().top;
+    if (last.nextElementSibling !== box) grid.insertBefore(box, last.nextElementSibling);
+    box.hidden = false;
+    var shift = card.getBoundingClientRect().top - before;
+    // html 有 scroll-behavior: smooth，這裡要瞬間捲（instant），不能有動畫；舊瀏覽器不認 instant 就退回 auto
+    if (Math.abs(shift) > 1) {
+      try { window.scrollBy({top: shift, left: 0, behavior: 'instant'}); } catch (_) { window.scrollBy(0, shift); }
+    }
+  }
   function intent(img, method) {
     var n = Array.prototype.indexOf.call(imgs, img) + 1;
-    if (!n || sent[n]) return;
+    if (!n) return;
+    showBox(img);
+    if (sent[n]) return;
     sent[n] = 1;
     var m = (img.getAttribute('src') || '').match(/([\\w-]+)\\.webp$/);
     if (window.gtag) gtag('event', 'image_save_intent', {
       page_slug: slug, image_index: n, image_name: m ? m[1] : '', method: method, transport_type: 'beacon'
     });
-    var grid = img.closest('.pic-grid');
-    if (box && box.hidden && grid) { grid.parentNode.insertBefore(box, grid.nextSibling); box.hidden = false; }
   }
   function picImg(e) { return e.target && e.target.closest ? e.target.closest('.pic img') : null; }
   document.addEventListener('contextmenu', function (e) { var img = picImg(e); if (img) intent(img, 'contextmenu'); });
@@ -364,7 +393,7 @@ def hot_topics():
     <div class="sec-head">
       <div class="sec-eyebrow">熱門主題</div>
       <h2 class="sec-title">冬至、聖誕、過年……<br><span class="red">當季祝福圖</span>先看看</h2>
-      <p class="sec-sub">每個主題都有十幾張範例圖和可以直接複製的祝福語，歡迎長按存圖、分享給親友。</p>
+      <p class="sec-sub">每個主題都有十幾張範例圖和可以直接複製的祝福語；喜歡哪一張，加 LINE 好友就送你。</p>
     </div>
     <div class="rel-grid hot">
       {cards}
