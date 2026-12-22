@@ -3,10 +3,11 @@ from playwright.sync_api import sync_playwright
 
 ROOT = sys.argv[1] if len(sys.argv) > 1 else os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SHOTS = sys.argv[2] if len(sys.argv) > 2 else os.path.join(os.environ.get("TEMP", "."), "zaoan_shots")
-# 預設：根目錄 4 頁 + 所有主題頁（<slug>/index.html）
+# 預設：根目錄 4 頁 + 所有主題頁（<slug>/index.html）+ 賀卡頁（card/<名稱>/index.html）
 PAGES = sys.argv[3].split(",") if len(sys.argv) > 3 else (
     ["index.html", "pricing.html", "terms.html", "privacy.html"]
-    + sorted(os.path.relpath(p, ROOT).replace(os.sep, "/") for p in glob.glob(os.path.join(ROOT, "*", "index.html"))))
+    + sorted(os.path.relpath(p, ROOT).replace(os.sep, "/") for p in glob.glob(os.path.join(ROOT, "*", "index.html"))
+             + glob.glob(os.path.join(ROOT, "card", "*", "index.html"))))
 # 伺服器開在 repo 的上一層，網址是 /zaoan/...（和線上 triplehai.com/zaoan/ 一樣，絕對路徑 /zaoan/ 才連得到）
 SITE = "/" + os.path.basename(os.path.normpath(ROOT)) + "/"
 PORT = int(os.environ.get("PORT", "8765"))
@@ -69,7 +70,7 @@ with sync_playwright() as p:
             page.wait_for_timeout(1500)
             r = page.evaluate(JS)
             report[f"{name}:{pg}"] = r
-            out = os.path.join(SHOTS, f"{pg.replace('/index.html','').replace('.html','')}-{name}.png")
+            out = os.path.join(SHOTS, f"{pg.replace('/index.html','').replace('.html','').replace('/','-')}-{name}.png")
             H = page.evaluate("document.documentElement.scrollHeight"); W = vp["width"]
             dpr = 1 if name == "desktop" else 2
             from PIL import Image
@@ -91,6 +92,9 @@ for k, v in report.items():
     for h in v["links"]:
         if h.startswith(("http", "mailto:")):
             # 加好友只准 ti/p/@tuwang；範例圖的領圖連結（oaMessage）由 build.py 的 line_claim.verify 逐張檢查
+            # 賀卡「渡光」的「傳給親友」是 LINE 分享連結，只放行這一頁
+            if pg == "card/duguang/index.html" and h.startswith("https://line.me/R/share?text="):
+                continue
             if "line.me" in h and h != "https://line.me/R/ti/p/@tuwang" and not h.startswith("https://line.me/R/oaMessage/@tuwang/?"):
                 link_problems.add((pg, h))
             continue
