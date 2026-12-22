@@ -4,6 +4,8 @@
 - 圖上文字空白 = 換行（生圖時分兩行）
 - 圖檔在 <slug>/img/<檔名>.webp，由早安圖王同款 AI（gpt-image-2 low）產生，人工逐張檢查錯字；
   第四批（2026-12-22 起，第 5 欄寫 "codex:<畫風>"）改用 codex 內建生圖，不經 gen_topic_images.py，圖不見了要另外重做
+- almanac（農民曆早安圖）放在檔尾 SOLO_TOPICS：插畫在 _src/almanac_art/，日期、農曆、宜忌、提醒由 _src/almanac.py 印上去；
+  加新日期＝補插畫、almanac.py 的 DATED 加一行、那裡加一個 section（intro 的宜忌要和 almanac.py --list 一致）
 - 第 5 欄（選填）＝生圖 kind；寫 "tuwang:<模板 code>:<風格 key>" 時用 tuwang 新版 prompt 生圖（和 LINE 裡選那個風格出的圖一致），
   英文場景欄不使用（留空）。這種區塊的 intro 要寫出 LINE 裡的模板名與風格名（和 tuwang seed_templates 的 name 逐字一致）
 - 每年更新：title／description／lead 的年份與日期（網址不帶年份）
@@ -1243,7 +1245,120 @@ dict(
 ),
 ]
 
-TOPIC_BY_SLUG = {t["slug"]: t for t in TOPICS}
+# 獨立頁：照樣產生頁面、進 sitemap，但不會出現在首頁熱門主題與其他頁的「其他主題」，字型也另外切
+# （既有頁的 HTML 不會因為它們改變）。要讓全站列出來，就把 dict 移到上面的 TOPICS。
+SOLO_TOPICS = [
+# ───────────────────────────── 16. 農民曆早安圖（每天一張，_src/almanac.py 印字） ─────────────────────────────
+dict(
+ visual=dict(body_class="almanac-page", stylesheet="almanac.css", hero="morning-balcony.webp"),
+ slug="almanac", kind="morning", crumb="農民曆早安圖", short="農民曆早安圖", emoji="🗓️",
+ title="農民曆早安圖｜今日早安圖、日曆早安圖，附農曆日期與宜忌｜早安圖王",
+ desc="農民曆早安圖每天一張：國曆、星期、農曆日期、節氣和今日宜忌都寫在圖上，2026 年 12 月 23 日到 2027 年 1 月 5 日共 14 張，另有 6 張不寫日期、哪天都能傳的生活提醒早安圖，附問候語可複製。加 LINE 好友就送你喜歡的那張。",
+ h1="農民曆早安圖",
+ lead=["一張圖就是今天的日曆：國曆幾號、星期幾、<b>農曆日期</b>、宜忌，再加一句生活提醒。早上傳給爸媽、長輩和家族群組，對方不用翻日曆就知道今天是什麼日子。",
+       "目前有 12 月 23 日到 1 月 5 日的<b>今日早安圖</b>，一天一張，點下面的日期直接跳到那一天；日期過了，也有 6 張<a href=\"#any\">不寫日期的早安圖</a>。喜歡哪一張，按圖下方的「加 LINE 好友，送你這張圖」，圖就會送到你的 LINE。"],
+ sections=[
+  dict(id="d1223", h2="12月23日 星期三早安圖", intro="農曆十一月十五。宜安床、祭祀、出行、理髮；忌作灶、安門、開市。",
+   images=[("almanac-2026-12-23", "12月23日 早安 平安喜樂", "grandma on a balcony with green plants, two white-eyes and a black-and-white cat, morning light", "晨光裡種滿盆栽的陽台，阿嬤笑著看兩隻綠繡眼，矮牆上趴著一隻黑白貓", "codex:almanac")],
+   wishes=["早安！今天十二月二十三日，祝您平安喜樂。",
+           "天亮了，窗邊曬曬太陽，今天也要開開心心。",
+           "早安，早晚溫差大，出門記得多帶一件外套。"]),
+  dict(id="d1224", h2="12月24日 星期四早安圖", intro="農曆十一月十六。宜嫁娶、祭祀、祈福、出行；忌動土、安床、栽種。今天是平安夜，早上先傳一張，晚上再說聲平安。",
+   images=[("almanac-2026-12-24", "12月24日 早安 平安夜快樂", "grandpa and granddaughter by a window with a small pine tree", "客廳窗邊，阿公和孫女靠在一起笑，旁邊擺著一棵小松樹", "codex:almanac")],
+   wishes=["平安夜早安！祝您今天平平安安，晚上好好吃頓飯。",
+           "早安，今天是平安夜，祝全家溫暖團圓。",
+           "平安夜快樂！天黑得早，路上慢慢來。"]),
+  dict(id="d1225", h2="12月25日 星期五早安圖", intro="農曆十一月十七。宜祭祀、理髮、納財、掃舍；忌會親友、入宅、開市。聖誕節當天。想要更多聖誕樹、雪人的圖，看<a href=\"../christmas/\">聖誕節祝福圖</a>。",
+   images=[("almanac-2026-12-25", "12月25日 早安 聖誕快樂", "parents with a little boy on shoulders in a park of poinsettias, a corgi", "公園的聖誕紅花圃旁，爸爸肩上坐著小男孩，媽媽和一隻柯基犬走在旁邊", "codex:almanac")],
+   wishes=["聖誕快樂，早安！祝您笑聲滿屋。",
+           "早安！今天聖誕節，晚上全家一起吃頓好的。",
+           "祝您聖誕快樂，天天都有小驚喜。"]),
+  dict(id="d1226", h2="12月26日 星期六早安圖", intro="農曆十一月十八。宜訂盟、祭祀、祈福、動土；忌嫁娶、入宅、出行。",
+   images=[("almanac-2026-12-26", "12月26日 早安 週末愉快", "young man at a Taiwanese breakfast shop and the smiling owner", "街角的早餐店，年輕人坐著吃蛋餅和飯糰，老闆娘在後面笑著招呼", "codex:almanac")],
+   wishes=["早安！週末愉快，今天慢慢吃早餐。",
+           "禮拜六早安，出門曬曬太陽，心情會很好。",
+           "放假了，祝您吃飽睡好、輕鬆自在。"]),
+  dict(id="d1227", h2="12月27日 星期日早安圖", intro="農曆十一月十九。宜入宅、移徙、出行、動土；忌嫁娶、開市、祈福。",
+   images=[("almanac-2026-12-27", "12月27日 早安 悠閒自在", "a couple at a fishing harbour at sunrise", "日出時的小漁港，一對夫妻站在岸邊，港裡停著漁船", "codex:almanac")],
+   wishes=["禮拜天早安！祝您今天悠閒自在。",
+           "早安，約家人出去走走，看看風景。",
+           "星期日不趕時間，喝杯熱茶慢慢來。"]),
+  dict(id="d1228", h2="12月28日 星期一早安圖", intro="農曆十一月二十。宜造畜稠、教牛馬；忌入宅、嫁娶、掃舍。造畜稠是蓋牲口的圈舍，教牛馬是訓練牛馬，都是早年農家的事。",
+   images=[("almanac-2026-12-28", "12月28日 早安 元氣滿滿", "a schoolgirl at a rural train station with rapeseed flowers", "鄉間小車站，月台外開滿黃色油菜花，背著書包的女學生等著進站的火車", "codex:almanac")],
+   wishes=["星期一早安！新的一週，祝您元氣滿滿。",
+           "早安，早餐吃飽，一整天都有力氣。",
+           "今年最後一個星期一，一起加油！"]),
+  dict(id="d1229", h2="12月29日 星期二早安圖", intro="農曆十一月廿一。宜祭祀、祈福、出行、入宅；這天的忌只剩喪葬類項目，圖上就不列。",
+   images=[("almanac-2026-12-29", "12月29日 早安 健康平安", "three elders walking in a park after rain, a squirrel", "雨後的公園步道，三位長輩一起健走，樹上有一隻松鼠", "codex:almanac")],
+   wishes=["早安！祝您健康平安，步步有精神。",
+           "早安，約老朋友去公園走一走吧。",
+           "星期二早安，今天也要笑口常開。"]),
+  dict(id="d1230", h2="12月30日 星期三早安圖", intro="農曆十一月廿二。宜訂盟、會親友、動土、栽種；忌祈福、嫁娶、入宅。",
+   images=[("almanac-2026-12-30", "12月30日 早安 順心如意", "a tea picker in a mountain tea field, a blue magpie", "高山茶園裡，採茶阿姨戴著斗笠微笑，旁邊有一隻藍鵲", "codex:almanac")],
+   wishes=["早安！年底辛苦了，祝您順心如意。",
+           "早安，忙歸忙，記得喝杯熱茶歇一會兒。",
+           "今年快過完了，謝謝您一路照顧。"]),
+  dict(id="d1231", h2="12月31日 星期四早安圖", intro="農曆十一月廿三。宜祭祀、平治道塗、餘事勿取；忌移徙、入宅、嫁娶。平治道塗就是鋪路、修路；餘事勿取是說其他的事這天先不做。一年的最後一天，早上先跟親友說聲謝謝。",
+   images=[("almanac-2026-12-31", "12月31日 早安 跨年快樂", "an old couple sharing a blanket watching sunrise over a sea of clouds", "山頂上，老夫妻披著同一條格子毯，看雲海日出", "codex:almanac")],
+   wishes=["早安！今年最後一天，謝謝您這一年的照顧。",
+           "跨年快樂！祝您明年更好、更健康。",
+           "早安，晚上跨年人多，出門注意安全。"]),
+  dict(id="d0101", h2="1月1日 星期五早安圖", intro="農曆十一月廿四。宜嫁娶、祭祀、祈福、出行；忌開市、訂盟、作灶。2027 年的第一天。想要寫著「2027 新年快樂」的圖，看<a href=\"../new-year/\">元旦祝福圖</a>。",
+   images=[("almanac-2027-01-01", "1月1日 早安 元旦快樂", "grandparents and grandson looking up at kites on a beach at first light", "新年曙光照著海灘，阿公、阿嬤和孫子笑著看天上的風箏", "codex:almanac")],
+   wishes=["元旦快樂，早安！祝您 2027 年平安健康。",
+           "新年第一天早安，祝全家福氣滿滿。",
+           "早安！新的一年，天天都是好日子。"]),
+  dict(id="d0102", h2="1月2日 星期六早安圖", intro="農曆十一月廿五。宜嫁娶、祭祀、祈福、入宅；忌出行、掘井。",
+   images=[("almanac-2027-01-02", "1月2日 早安 闔家平安", "mother and son steaming buns in a kitchen", "廚房裡，媽媽和兒子一起蒸饅頭，蒸籠冒著熱氣", "codex:almanac")],
+   wishes=["早安！祝您闔家平安、和樂融融。",
+           "放假在家，煮頓熱的一起吃，最幸福。",
+           "星期六早安，有空打通電話回家。"]),
+  dict(id="d0103", h2="1月3日 星期日早安圖", intro="農曆十一月廿六。宜祭祀、沐浴、破屋、餘事勿取；忌嫁娶、入宅、出行。",
+   images=[("almanac-2027-01-03", "1月3日 早安 笑口常開", "an old farmer in a vegetable garden under a rainbow with two white geese", "雨後的菜園上有一道彩虹，農夫阿公笑呵呵，旁邊兩隻白鵝", "codex:almanac")],
+   wishes=["禮拜天早安！祝您笑口常開。",
+           "早安，坐久了記得起來動一動、喝口水。",
+           "早安！雨後會有彩虹，祝您好心情。"]),
+  dict(id="d0104", h2="1月4日 星期一早安圖", intro="農曆十一月廿七。宜納財、安床、交易、理髮；忌安門、動土。元旦連假後第一個上班日，傳給要上班上學的家人。",
+   images=[("almanac-2027-01-04", "1月4日 早安 事事順利", "a young office worker at a desk by the window, a dove", "窗邊的書桌前，年輕上班族準備開始新的一天，窗台上停著一隻斑鳩", "codex:almanac")],
+   wishes=["早安！新年開工，祝您事事順利。",
+           "星期一早安，出門前看看鑰匙手機帶了沒。",
+           "早安！新的一年，工作順心、平安回家。"]),
+  dict(id="d0105", h2="1月5日 星期二早安圖", intro="農曆十一月廿八。宜嫁娶、開市、出行、入宅；忌安床、伐木、祈福。今天是二十四節氣的<b>小寒</b>。更多叮嚀保暖的圖，看<a href=\"../cold-weather/\">天冷早安圖</a>。",
+   images=[("almanac-2027-01-05", "1月5日 早安 小寒保暖", "grandma and granddaughter under a quilt on an old house veranda, white plum blossom, an orange cat", "老屋簷廊下，阿嬤和孫女蓋著棉被喝薑茶，院子裡開著白梅，橘貓窩在旁邊", "codex:almanac")],
+   wishes=["早安！今天小寒，脖子和腳都要顧暖。",
+           "小寒到了，喝杯熱薑茶，祝您身體安康。",
+           "小寒早安！天氣冷，心裡暖，多穿一件再出門。"]),
+  dict(id="any", h2="不寫日期的早安圖：哪一天都能傳", intro="圖上沒有日期，換成三條生活小提醒：保暖、喝水、起來走一走。今天的農民曆早安圖過了，就從這裡挑。",
+   images=[
+    ("almanac-any-01", "早安 天天開心", "a Taiwanese yellow dog with a sparrow on its back and a tabby cat in a courtyard", "清晨的三合院前，黃狗背上停著小麻雀，虎斑貓靠在旁邊曬太陽", "codex:almanac"),
+    ("almanac-any-02", "早安 知足常樂", "two old men drinking tea under a banyan tree", "大榕樹下，兩位阿公坐著泡茶聊天", "codex:almanac"),
+    ("almanac-any-03", "早安 心想事成", "a young woman with a bicycle on a riverbank of cosmos flowers", "開滿波斯菊的河堤上，年輕女生牽著腳踏車", "codex:almanac"),
+    ("almanac-any-04", "早安 好事連連", "a mother duck and ducklings on a lotus pond", "荷花池裡，鴨媽媽帶著一群小鴨游水", "codex:almanac"),
+    ("almanac-any-05", "早安 美好一天", "a florist holding sunflowers, a black shiba", "花店門口，老闆娘抱著一束向日葵，黑柴犬坐在旁邊", "codex:almanac"),
+    ("almanac-any-06", "早安 福氣安康", "two lambs on an alpine meadow", "高山草原上，兩隻小綿羊靠在一起", "codex:almanac"),
+   ],
+   wishes=["早安！早晚添件外套，記得多喝溫開水。",
+           "早安，坐久了起來走一走，祝您天天開心。",
+           "祝您知足常樂、好事連連，今天也是美好的一天。"]),
+ ],
+ faq=[
+  ("圖上的宜忌是怎麼來的？",
+   ["用農曆程式照當天的日子推算，不是我們自己編的。圖上放不下整串，所以宜最多挑 4 項、忌最多挑 3 項，優先放祭祀、出行、理髮這類看得懂的，並註明「節錄」。",
+    "喪葬類的項目不放在早安圖上。有些日子宜忌項目很少，或只剩喪葬類，我們就不列。農民曆是民俗參考，結婚、搬家、開市這類大事，請以您家裡信任的老師或農民曆為準。"]),
+  ("為什麼和我家的農民曆寫得不一樣？",
+   ["各家農民曆依據的版本和編法不同，同一天的宜忌本來就會有出入。國曆、農曆日期和節氣是固定的，不會因為版本不同而改變。"]),
+  ("圖上為什麼沒有天氣？",
+   ["天氣各地不同，也常常變，提早做好的圖寫了容易不準。所以圖上只放「早晚溫差大，多帶一件外套」這類生活提醒，當天的天氣請看氣象署的預報。"]),
+  ("日期過了怎麼辦？",
+   ["改傳<a href=\"#any\">不寫日期的早安圖</a>，哪一天都能用。想照星期幾傳，看<a href=\"../weekday/\">星期一到星期日早安圖</a>；想要花、風景、小動物，看<a href=\"../morning/\">早安圖</a>。"]),
+  ("可以加上名字嗎？",
+   ["這頁的農民曆早安圖是先做好的，日期和宜忌不能改。想要有名字的早安圖，加 LINE 好友「早安圖王」，點選單「早安」選風格，再打上「美華姐 早安」這樣的字，幾秒鐘就做好。加好友先送 5 張免費，不用綁卡。"]),
+ ],
+ related=["weekday", "morning", "cold-weather", "new-year"],
+),
+]
+
+TOPIC_BY_SLUG = {t["slug"]: t for t in TOPICS + SOLO_TOPICS}
 
 
 def iter_images(topic):

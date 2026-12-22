@@ -48,11 +48,12 @@ def page_chars(html_pages):
     return {c for c in chars if not c.isspace() or c == " "}
 
 
-def build(html_pages):
+def build(html_pages, used):
+    """回傳 @font-face CSS；用到的檔名加進 used（全部切完後交給 clean 刪掉沒用到的）。"""
     from fontTools import subset
     os.makedirs(OUT_DIR, exist_ok=True)
     text = "".join(sorted(page_chars(html_pages)))
-    css, keep = [], set()
+    css = []
     for family, weight, key, param in FACES:
         opts = subset.Options()
         opts.flavor = "woff2"
@@ -67,13 +68,16 @@ def build(html_pages):
         subset.save_font(font, buf, opts)
         data = buf.getvalue()
         fn = f"{key}.{hashlib.sha1(data).hexdigest()[:8]}.woff2"
-        keep.add(fn)
+        used.add(fn)
         path = os.path.join(OUT_DIR, fn)
         if not os.path.exists(path):
             open(path, "wb").write(data)
         css.append(f"@font-face{{font-family:\"{family}\";font-style:normal;font-weight:{weight};"
                    f"font-display:swap;src:url(fonts/{fn}) format(\"woff2\")}}")
-    for f in os.listdir(OUT_DIR):
-        if f.endswith(".woff2") and f not in keep:
-            os.remove(os.path.join(OUT_DIR, f))
     return "\n".join(css)
+
+
+def clean(used):
+    for f in os.listdir(OUT_DIR):
+        if f.endswith(".woff2") and f not in used:
+            os.remove(os.path.join(OUT_DIR, f))

@@ -257,12 +257,20 @@ def render(topic):
     mid = (f'<a href="{R}{par["slug"]}/">{esc(par["crumb"])}</a><span aria-hidden="true">›</span>' if par else "")
     back = (f'\n  <p class="back-hub">← 回到<a href="{R}{par["slug"]}/">{esc(par["short"])}</a>（過年每一天的祝福圖、日期一覽）</p>' if par else "")
     lead = "\n  ".join(f"<p>{p}</p>" for p in topic["lead"])
+    visual = topic.get("visual", {})
+    hero = (f'<div class="almanac-hero"><img src="{esc(visual["hero"])}" width="1536" height="512" '
+            'fetchpriority="high" decoding="async" alt="晨光中的水彩陽台花園，綠繡眼停在欄杆上，遠方是青山與村落">'
+            if visual.get("hero") else "")
+    hero_end = ('<svg class="morning-sun" aria-hidden="true" viewBox="0 0 80 80" fill="none">'
+                '<circle cx="40" cy="40" r="15" fill="#FFD36B"/>'
+                '<path d="M40 4v10m0 52v10M4 40h10m52 0h10M14 14l7 7m38 38 7 7M14 66l7-7m38-38 7-7" '
+                'stroke="#F4BB4F" stroke-width="5" stroke-linecap="round"/></svg></div>' if hero else "")
     out = [f'''<main id="main" class="subpage topic" data-slug="{topic["slug"]}">
 <div class="wrap">
   <nav class="crumbs" aria-label="麵包屑"><a href="{HOME}">早安圖王</a><span aria-hidden="true">›</span>{mid}<span aria-current="page">{esc(topic["crumb"])}</span></nav>
 </div>
 <div class="wrap page-head">
-  <h1>{topic.get("h1_html") or esc(topic["h1"])}</h1>
+  {hero}<h1>{topic.get("h1_html") or esc(topic["h1"])}</h1>{hero_end}
   {lead}
   <ul class="topic-jump">{jump}</ul>{back}
 </div>
@@ -274,7 +282,7 @@ def render(topic):
     out.append(info(topic))
     first = True
     for i, s in enumerate(secs):
-        pics = "\n      ".join(pic(topic, f, t, d, eager=(first and j == 0))
+        pics = "\n      ".join(pic(topic, f, t, d, eager=(first and j == 0 and not visual))
                                for j, (f, t, _, d, *_) in enumerate(x for x in s["images"] if has_img(topic, x[0])))
         first = False
         out.append(f'''  <section id="{s["id"]}">

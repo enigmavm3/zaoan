@@ -8,8 +8,9 @@ OG_IMAGE = BASE + "img/og-image.jpg"
 OG_ALT = "早安圖王：在 LINE 打上名字，AI 做好專屬早安圖、長輩圖、生日與節慶祝福圖"
 
 
-def head(title, desc, path, body_class="", jsonld="", preload="", root=""):
+def head(title, desc, path, body_class="", jsonld="", preload="", root="", stylesheet=""):
     """root：頁面到網站根目錄的相對路徑（主題頁在子資料夾，傳 "../"）。"""
+    extra_css = f'\n<link rel="stylesheet" href="{stylesheet}">' if stylesheet else ""
     url = BASE + path
     bc = f' class="{body_class}"' if body_class else ""
     return f'''<!doctype html>
@@ -41,7 +42,7 @@ def head(title, desc, path, body_class="", jsonld="", preload="", root=""):
 {preload}<style>
 __FONT_FACE__
 </style>
-<link rel="stylesheet" href="{root}style.css">
+<link rel="stylesheet" href="{root}style.css">{extra_css}
 {jsonld}
 <!-- Google Analytics -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-QWQ6SVBYF4"></script>

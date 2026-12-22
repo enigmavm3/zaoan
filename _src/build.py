@@ -4,7 +4,9 @@ os.chdir(os.path.dirname(os.path.abspath(__file__)))
 from parts import *
 import fonts
 import topic_page
-from topics import TOPICS, TOPIC_BY_SLUG
+from topics import TOPICS, SOLO_TOPICS, TOPIC_BY_SLUG
+
+ALL_TOPICS = TOPICS + SOLO_TOPICS
 
 OUT = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "")
 TODAY = datetime.date.today().isoformat()
@@ -128,10 +130,12 @@ for fn, title, desc, crumb, _ in pages:
     built[fn] = html
 
 # 主題頁（/zaoan/<slug>/index.html）
-for t in TOPICS:
+for t in ALL_TOPICS:
     fn = t["slug"] + "/index.html"
     body = topic_page.render(t)
-    built[fn] = (head(t["title"], t["desc"], t["slug"] + "/", "has-float", jsonld_topic(t, body), "", root="../")
+    visual = t.get("visual", {})
+    body_class = "has-float" + (" " + visual["body_class"] if visual.get("body_class") else "")
+    built[fn] = (head(t["title"], t["desc"], t["slug"] + "/", body_class, jsonld_topic(t, body), "", root="../", stylesheet=visual.get("stylesheet", ""))
                  + header(fn, root="../") + body
                  # 主題頁的浮動按鈕直接講加好友能做什麼（首頁維持原文案）
                  + footer(float_cta=True, root="../", float_text="打上名字・免費 5 張"))
@@ -139,7 +143,12 @@ for t in TOPICS:
 
 titles = [p[1] for p in pages]
 assert len(titles) == len(set(titles)), "title 重複"
-font_css = fonts.build(built.values())
+# 獨立頁的字型各自切一份：多用的字不會改變既有頁共用的字型檔（檔名含雜湊，會寫進每一頁的 <head>）
+used_fonts = set()
+solo = {t["slug"] + "/index.html" for t in SOLO_TOPICS}
+shared_css = fonts.build([h for f, h in built.items() if f not in solo], used_fonts)
+font_css = {f: fonts.build([h], used_fonts) if f in solo else shared_css for f, h in built.items()}
+fonts.clean(used_fonts)
 
 
 def content_part(s):
@@ -152,7 +161,7 @@ old_dates = dict(re.findall(r"<loc>([^<]+)</loc><lastmod>([^<]+)</lastmod>", old
 urls = []
 for fn, title, desc, crumb, prio in pages:
     root = "../" * fn.count("/")
-    html = built[fn].replace("__FONT_FACE__", font_css.replace("url(fonts/", f"url({root}fonts/"))
+    html = built[fn].replace("__FONT_FACE__", font_css[fn].replace("url(fonts/", f"url({root}fonts/"))
     loc = BASE + ("" if fn == "index.html" else fn.replace("index.html", ""))
     old = open(OUT + fn, encoding="utf8").read() if os.path.exists(OUT + fn) else ""
     head_old, head_new = old.split("<body", 1)[0], html.split("<body", 1)[0]
@@ -161,7 +170,7 @@ for fn, title, desc, crumb, prio in pages:
     lastmod = TODAY if changed or loc not in old_dates else old_dates[loc]
     imgs = ""
     if fn.endswith("/index.html"):
-        t = next(x for x in TOPICS if x["slug"] + "/index.html" == fn)
+        t = next(x for x in ALL_TOPICS if x["slug"] + "/index.html" == fn)
         imgs = "".join(f"<image:image><image:loc>{u}</image:loc></image:image>" for u in topic_page.image_urls(t, BASE))
     urls.append(f"  <url><loc>{loc}</loc><lastmod>{lastmod}</lastmod><priority>{prio}</priority>{imgs}</url>")
     os.makedirs(os.path.dirname(OUT + fn), exist_ok=True)
@@ -172,15 +181,15 @@ open(OUT + "sitemap.xml", "w", encoding="utf8", newline="\n").write(
     ' xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">\n'
     + "\n".join(urls) + "\n</urlset>\n")
 # 範例圖還沒生的頁面：頁面照樣產生（不放破圖），但要提醒上線前補圖
-for t in TOPICS:
+for t in ALL_TOPICS:
     miss = topic_page.missing_images(t)
     if miss:
         print(f"WARNING 缺範例圖 {t['slug']}：{len(miss)} 張（例：{miss[0]}.webp）")
 # 「加 LINE 就送你這張圖」：每張範例圖旁補同名 .jpg（LINE 機器人回圖用），再逐頁檢查領圖連結（line_claim.py）
 import line_claim
-n_jpg, jpg_bytes, made = line_claim.ensure_jpgs(TOPICS, OUT, topic_page.images_of)
+n_jpg, jpg_bytes, made = line_claim.ensure_jpgs(ALL_TOPICS, OUT, topic_page.images_of)
 print(f"領圖 JPG：{n_jpg} 張、共 {jpg_bytes / 1048576:.1f} MB（這次新產生 {made} 張）")
-probs = [p for t in TOPICS for p in line_claim.verify(t, built[t["slug"] + "/index.html"], OUT, topic_page.images_of)]
+probs = [p for t in ALL_TOPICS for p in line_claim.verify(t, built[t["slug"] + "/index.html"], OUT, topic_page.images_of)]
 for p in probs:
     print("ERROR 領圖連結", p)
 assert not probs, "領圖連結有問題"
