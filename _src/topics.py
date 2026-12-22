@@ -4,7 +4,7 @@
 - 圖上文字空白 = 換行（生圖時分兩行）
 - 圖檔在 <slug>/img/<檔名>.webp，由早安圖王同款 AI（gpt-image-2 low）產生，人工逐張檢查錯字；
   第四批（2026-12-22 起，第 5 欄寫 "codex:<畫風>"）改用 codex 內建生圖，不經 gen_topic_images.py，圖不見了要另外重做
-- 第 5 欄寫 "pillow:duguang"＝冬至賀卡「渡光」的原圖裁方形、Pillow 印字，重做跑 _src/make_duguang.py
+- 第 5 欄寫 "pillow:duguang"＝冬至賀卡「渡光」的方形版（只裁切、不加字），重做跑 _src/make_duguang.py
 - almanac（農民曆早安圖）放在檔尾 SOLO_TOPICS：插畫在 _src/almanac_art/，日期、農曆、宜忌、提醒由 _src/almanac.py 印上去；
   加新日期＝補插畫、almanac.py 的 DATED 加一行、那裡加一個 section（intro 的宜忌要和 almanac.py --list 一致）
 - 第 5 欄（選填）＝生圖 kind；寫 "tuwang:<模板 code>:<風格 key>" 時用 tuwang 新版 prompt 生圖（和 LINE 裡選那個風格出的圖一致），
@@ -117,7 +117,7 @@ dict(
     ("dongzhi-plum-02", "闔家平安", "ink wash painting of plum branches with a bowl of tangyuan, red seal stamp accent", "水墨梅枝與一碗湯圓"),
     ("dongzhi-elder-01", "冬至快樂 身體健康", "a bowl of red and white tangyuan in sweet soup beside blooming red peonies, festive warm golden light", "一碗湯圓與紅牡丹"),
     ("dongzhi-elder-02", "冬至平安 福氣滿滿", "a steaming bowl of tangyuan on a plain solid red tablecloth with no patterns, a branch of red plum blossoms, soft gold sparkles, auspicious red and gold tones", "紅桌巾上的熱湯圓與紅梅"),
-    ("dongzhi-duguang-01", "冬至快樂 日日添光 歲歲有暖", "a red-robed boatman punting a blue-and-white porcelain spoon that carries one glowing tangyuan across a night lake", "夜色湖面上，紅衣船夫撐著青花瓷勺，載著一顆發光的湯圓", "pillow:duguang"),
+    ("dongzhi-duguang-01", "冬至", "a red-robed boatman punting a blue-and-white porcelain spoon that carries one glowing tangyuan across a night lake", "夜色湖面上，紅衣船夫撐著青花瓷勺，載著一顆發光的湯圓", "pillow:duguang"),
    ],
    wishes=["冬至團圓，祝您闔家平安、幸福美滿。",
            "冬至吉祥，梅花迎冬，好運跟著來。",
