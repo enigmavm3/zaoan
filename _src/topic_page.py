@@ -262,7 +262,7 @@ def render(topic):
   <nav class="crumbs" aria-label="麵包屑"><a href="{HOME}">早安圖王</a><span aria-hidden="true">›</span>{mid}<span aria-current="page">{esc(topic["crumb"])}</span></nav>
 </div>
 <div class="wrap page-head">
-  <h1>{esc(topic["h1"])}</h1>
+  <h1>{topic.get("h1_html") or esc(topic["h1"])}</h1>
   {lead}
   <ul class="topic-jump">{jump}</ul>{back}
 </div>
@@ -393,7 +393,7 @@ def hot_topics():
     <div class="sec-head">
       <div class="sec-eyebrow">熱門主題</div>
       <h2 class="sec-title">冬至、聖誕、過年……<br><span class="red">當季祝福圖</span>先看看</h2>
-      <p class="sec-sub">每個主題都有十幾張範例圖和可以直接複製的祝福語；喜歡哪一張，加 LINE 好友就送你。</p>
+      <p class="sec-sub">節慶、早安、晚安、生日都有，每個主題十幾到三十張範例圖，還有可以直接複製的祝福語；喜歡哪一張，加 LINE 好友就送你。</p>
     </div>
     <div class="rel-grid hot">
       {cards}
