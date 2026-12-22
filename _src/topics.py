@@ -1,8 +1,9 @@
-"""SEO 主題頁內容（第一批 7 頁＋第二批 4 頁＋第三批 1 頁，依 SEO_RESEARCH.md 第 4 節）。
+"""SEO 主題頁內容（第一批 7 頁＋第二批 4 頁＋第三批 1 頁＋第四批既有頁加圖，依 SEO_RESEARCH.md 第 4 節）。
 
 每張範例圖：(檔名, 圖上文字, 英文場景描述（生圖用）, 中文畫面描述（alt 用）)
 - 圖上文字空白 = 換行（生圖時分兩行）
-- 圖檔在 <slug>/img/<檔名>.webp，由早安圖王同款 AI（gpt-image-2 low）產生，人工逐張檢查錯字
+- 圖檔在 <slug>/img/<檔名>.webp，由早安圖王同款 AI（gpt-image-2 low）產生，人工逐張檢查錯字；
+  第四批（2026-12-22 起，第 5 欄寫 "codex:<畫風>"）改用 codex 內建生圖，不經 gen_topic_images.py，圖不見了要另外重做
 - 第 5 欄（選填）＝生圖 kind；寫 "tuwang:<模板 code>:<風格 key>" 時用 tuwang 新版 prompt 生圖（和 LINE 裡選那個風格出的圖一致），
   英文場景欄不使用（留空）。這種區塊的 intro 要寫出 LINE 裡的模板名與風格名（和 tuwang seed_templates 的 name 逐字一致）
 - 每年更新：title／description／lead 的年份與日期（網址不帶年份）
@@ -280,10 +281,10 @@ dict(
 dict(
  slug="new-year", kind="newyear", crumb="元旦祝福圖", short="元旦祝福圖", emoji="🎆",
  title="2027 元旦祝福圖｜元旦圖片、新年快樂早安圖與祝福語｜早安圖王",
- desc="2027 元旦是 1 月 1 日（星期五）。20 張元旦祝福圖、2027 新年快樂圖片、101 跨年煙火圖、元旦早安圖與長輩圖，繁體中文，附可複製的元旦祝福語。加 LINE 好友就送你喜歡的那張，還能免費做 5 張打上名字的。",
+ desc="2027 元旦是 1 月 1 日（星期五）。30 張元旦祝福圖、2027 新年快樂圖片、101 跨年煙火圖、元旦早安圖與長輩圖，繁體中文，附可複製的元旦祝福語。加 LINE 好友就送你喜歡的那張，還能免費做 5 張打上名字的。",
  h1="元旦祝福圖",
  lead=["2027 年元旦是 <b>1 月 1 日（星期五）</b>，國曆新年的第一天。",
-       "這頁有 20 張 2027 新年快樂圖片、101 跨年煙火與牡丹元旦圖片、元旦早安圖和給長輩的元旦祝福圖，都附上可以直接複製的祝福語。喜歡哪一張，按圖下方的「加 LINE 好友，送你這張圖」，圖就會送到你的 LINE，跨年夜或元旦早上再傳給親友。"],
+       "這頁有 30 張 2027 新年快樂圖片、101 跨年煙火與牡丹元旦圖片、元旦早安圖和給長輩的元旦祝福圖，都附上可以直接複製的祝福語。喜歡哪一張，按圖下方的「加 LINE 好友，送你這張圖」，圖就會送到你的 LINE，跨年夜或元旦早上再傳給親友。"],
  sections=[
   dict(id="2027", h2="2027 新年快樂圖片", intro="煙火、金色亮片，圖上直接寫著 2027。",
    images=[
@@ -329,6 +330,28 @@ dict(
    ],
    wishes=["新的一年，祝爸媽身體健康、笑口常開。",
            "元旦快樂！祝您闔家平安、幸福美滿。"]),
+  dict(id="art", h2="2027 元旦賀圖：水彩、水墨、剪紙與刺繡", intro="看膩了煙火和紅燈籠，可以換這幾張。柿子是「事事如意」、喜鵲報喜、松樹和鶴代表長壽，送給喜歡書畫、花鳥的長輩很合適。",
+   images=[
+    ("newyear-art-01", "2027 平安順心", "a small wooden fishing boat resting in a calm harbour at dawn, pale blue and peach sky, distant green hills", "水彩畫的清晨漁港與小漁船", "codex:watercolor"),
+    ("newyear-art-02", "元旦快樂 事事如意", "a branch with plump orange persimmons and leaves, cut from red, orange and gold paper on a cream background", "剪紙風的紅葉與橘色柿子", "codex:papercut"),
+    ("newyear-art-03", "元旦安康", "misty mountains and an old pine, a pair of cranes flying, one small red rising sun as the only colour", "水墨畫的松樹、雲霧山景與兩隻飛鶴", "codex:ink"),
+    ("newyear-art-04", "新年吉祥", "two magpies on a flowering pink plum branch, on deep teal satin", "綠色緞面上刺繡的兩隻喜鵲與粉紅梅花", "codex:embroidery"),
+    ("newyear-art-05", "迎接 2027", "a plain blue train with no markings crossing a bridge over green rice fields toward a big orange rising sun and mountains", "復古海報風的藍色火車、稻田與日出", "codex:retro"),
+   ],
+   wishes=["元旦安康！祝您 2027 事事如意，日日平安。",
+           "喜鵲報喜，新年吉祥，祝您全家好消息不斷。",
+           "2027 出發囉！祝您一路平安、順心如意。"]),
+  dict(id="fun", h2="可愛元旦長輩圖與簡單大字圖", intro="台灣黑熊、小白兔、橘子和向日葵，顏色明亮、字也大，傳到家族群組或給朋友都輕鬆。",
+   images=[
+    ("newyear-fun-01", "元旦快樂 健康滿分", "a chubby Formosan black bear with a white V-shaped chest mark holding a bunch of colourful balloons, mint-green background", "拿著彩色氣球揮手的 Q 版台灣黑熊", "codex:cute"),
+    ("newyear-fun-02", "2027 好事連連", "one single simple red diamond-shaped kite with a long wavy tail flying diagonally, solid butter-yellow background, dark green lettering", "黃底大字配一只紅色風箏", "codex:minimal"),
+    ("newyear-fun-03", "新年快樂 笑口常開", "two small white felt rabbits wearing little party hats beside a tiny bouquet of flowers, lilac background", "戴派對帽的兩隻羊毛氈小白兔與花束", "codex:felt"),
+    ("newyear-fun-04", "新年快樂 大吉大利", "a pile of glossy clay tangerines with green leaves in a turquoise bowl, a few small gold clay stars, sky-blue background", "黏土做的一盤橘子與金色星星", "codex:clay"),
+    ("newyear-fun-05", "元旦早安 福氣滿滿", "a vase of yellow sunflowers and white daisies on a table by a bright window, deep blue and yellow palette", "油畫風的向日葵、小雛菊與青花瓷瓶", "codex:oil"),
+   ],
+   wishes=["元旦快樂！新的一年健康滿分，天天笑口常開。",
+           "送你一盤大橘子，祝 2027 大吉大利！",
+           "元旦早安！願你像向日葵一樣，每天都有好精神。"]),
  ],
  faq=[
   ("元旦和過年有什麼不一樣？",
@@ -347,10 +370,10 @@ dict(
 dict(
  slug="cold-weather", kind="cold", crumb="天冷早安圖", short="天冷早安圖", emoji="🧣",
  title="天冷早安圖 2026｜寒流來襲、注意保暖長輩圖與問候語｜早安圖王",
- desc="2026 冬天的天冷早安圖：寒流來襲、天冷保暖、早晚溫差大，14 張繁體中文早安圖，附可複製的天冷問候語。加 LINE 好友就送你喜歡的那張，還能免費做 5 張打上爸媽稱呼的。",
+ desc="2026 冬天的天冷早安圖：寒流來襲、天冷保暖、早晚溫差大，24 張繁體中文早安圖，附可複製的天冷問候語。加 LINE 好友就送你喜歡的那張，還能免費做 5 張打上爸媽稱呼的。",
  h1="天冷早安圖",
  lead=["天冷了、寒流來了，傳一張早安圖提醒親友<b>多穿一件、注意保暖</b>。",
-       "這頁有 14 張天冷早安圖、寒流早安圖，都附上可以直接複製的問候語。喜歡哪一張，按圖下方的「加 LINE 好友，送你這張圖」，圖就會送到你的 LINE，再傳給家人和朋友。"],
+       "這頁有 24 張天冷早安圖、寒流早安圖，都附上可以直接複製的問候語。喜歡哪一張，按圖下方的「加 LINE 好友，送你這張圖」，圖就會送到你的 LINE，再傳給家人和朋友。"],
  sections=[
   dict(id="warm", h2="天冷了，多穿一件", intro="熱茶、圍巾、暖暖的光，一看就覺得溫暖。",
    images=[
@@ -384,6 +407,28 @@ dict(
    wishes=["冬天的太陽暖暖的，祝您今天心情也暖暖的。",
            "媽，天冷多穿點，記得吃飽穿暖。",
            "冬日平安，祝您身體健康、天天開心。"]),
+  dict(id="winter-art", h2="冬天早安圖：天氣轉涼、冷氣團來了", intro="剛變涼、早晚溫差大，或是氣象說冷氣團要來了，挑一張對得上今天天氣的。有水彩、水墨、油畫和大字版，字都清楚好讀。",
+   images=[
+    ("cold-art-01", "天涼了 加件外套", "a camel-coloured coat and a blue scarf hanging on a wooden coat stand, a pair of boots below, pale blue-grey wall", "水彩畫的駝色大衣、藍圍巾與短靴", "codex:watercolor"),
+    ("cold-art-02", "熱湯暖胃 早安", "a big steaming bowl of Taiwanese fish ball soup with celery, teal and tomato-red colour blocks", "復古海報風的一碗熱魚丸湯與海邊山城", "codex:retro"),
+    ("cold-art-03", "冬日安好", "a small snow-covered cottage beside a bare tree and a frozen river, only the window glowing warm orange", "水墨畫的雪中小屋，窗裡亮著燈", "codex:ink"),
+    ("cold-art-04", "早晚溫差大 多保重", "a hillside of silvery miscanthus grass blowing in the wind under a violet and pink early-morning sky", "油畫風的芒草與紫色天空下的日出", "codex:oil"),
+    ("cold-art-05", "冷氣團來了 穿暖一點", "one pair of simple red mittens joined by a string, dark navy background, cream lettering", "深藍底大字配一雙紅色手套", "codex:minimal"),
+   ],
+   wishes=["天氣轉涼了，早上出門帶件外套，中午熱了再脫。",
+           "冷氣團來了，今天多加一件，熱湯多喝一碗。",
+           "早晚溫差大，早起運動等太陽出來再去，多保重。"]),
+  dict(id="cute", h2="可愛的天冷問候圖", intro="小動物和熱呼呼的烤地瓜，傳給孫子、姐妹淘或家族群組，提醒保暖也讓人會心一笑。",
+   images=[
+    ("cold-cute-01", "天冷 蓋好被子", "a little hedgehog sleeping snugly in a bed under a thick patchwork quilt, lavender background with small snowflakes", "蓋著拼布棉被睡覺的 Q 版小刺蝟", "codex:cute"),
+    ("cold-cute-02", "圍巾圍好 別著涼", "a round felt penguin wearing a long red knitted scarf, standing on white wool snow, icy-blue background", "圍紅圍巾的羊毛氈小企鵝", "codex:felt"),
+    ("cold-cute-03", "天冷 一起取暖", "a kitten and a puppy cuddled asleep together in a woven basket with a cream knitted blanket, soft window daylight", "籃子裡靠在一起睡覺的小貓和小狗", "codex:photo"),
+    ("cold-cute-04", "烤地瓜 暖呼呼", "roasted sweet potatoes, one split open showing golden steaming flesh, in a plain brown paper bag, mustard-yellow background", "紙袋裡熱騰騰的烤地瓜", "codex:clay"),
+    ("cold-cute-05", "平安過冬", "three plump sparrows huddled on a branch with red winter berries, on dark forest-green linen", "刺繡的三隻麻雀靠在積雪的紅果枝上", "codex:embroidery"),
+   ],
+   wishes=["天冷了，晚上被子蓋好，一覺到天亮。",
+           "今天很冷，買條烤地瓜暖暖手、暖暖胃吧！",
+           "天冷的時候，有你們在就很溫暖。大家都要平安過冬。"]),
  ],
  faq=[
   ("寒流來的時候，可以提醒長輩什麼？",

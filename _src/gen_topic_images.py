@@ -16,6 +16,8 @@
   cd C:\\Dev\\work\\tuwang
   railway run --service tuwang python C:\\Dev\\work\\zaoan\\_src\\gen_topic_images.py --slug christmas --max-calls 6
 tuwang 位置可用環境變數 TUWANG_ROOT 改。
+
+2026-12-22 起（第四批）：kind 寫成 "codex:<畫風>" 的圖是用 codex 內建生圖做的，這支腳本會跳過，不會呼叫 API。
 """
 import argparse, base64, datetime, io, os, sys
 from types import SimpleNamespace
@@ -93,6 +95,9 @@ def main():
     todo = []
     for sec, f, text, scene, desc, kind in iter_images(t):
         if only and f not in only:
+            continue
+        if kind.startswith("codex:"):
+            print(f"跳過 {f}：codex 內建生圖，不由這支腳本產生")
             continue
         if os.path.exists(os.path.join(out_dir, f + ".webp")) and not only:
             continue
