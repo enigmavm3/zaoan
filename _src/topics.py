@@ -180,7 +180,7 @@ dict(
    wishes=["媽媽早安！今天也要開開心心的。",
            "阿嬤早安，祝您身體健康、天天笑呵呵。",
            "王老師早安，謝謝您的照顧，祝您一切順心。"]),
-  dict(id="themes", h2="各種主題都能做", intro="早安、晚安、生日、新婚、添丁、康復、升官、神佛加持，點選單就有。先看範例圖：<a href=\"../morning/\">早安圖</a>、<a href=\"../weekday/\">星期一到星期日早安圖</a>、<a href=\"../good-night/\">晚安圖</a>；生日的範例圖和祝福語，請看<a href=\"../birthday/\">生日快樂早安圖</a>。",
+  dict(id="themes", h2="各種主題都能做", intro="早安、晚安、生日、新婚、添丁、康復、升官、神佛加持，點選單就有。先看範例圖：<a href=\"../morning/\">早安圖</a>、<a href=\"../weekday/\">星期一到星期日早安圖</a>、<a href=\"../almanac/\">農民曆早安圖</a>、<a href=\"../good-night/\">晚安圖</a>；生日的範例圖和祝福語，請看<a href=\"../birthday/\">生日快樂早安圖</a>。",
    images=[
     ("generator-morning-01", "早安 平安喜樂", "traditional Chinese ink wash painting of green bamboo and a gentle sunrise", "水墨竹子與日出", "morning"),
     ("generator-night-01", "晚安 好夢", "serene moonlit night with stars over a peaceful lake, deep blue sky", "月光與星空下的湖面", "generic"),
@@ -440,7 +440,7 @@ dict(
   ("怎麼做一張打上名字的天冷早安圖？",
    ["加 LINE 好友「早安圖王」，點選單「早安」或「自己打字」，輸入「媽媽早安，天冷多穿一件」，幾秒鐘就做好。加好友先送 5 張免費。"]),
  ],
- related=["morning", "weekday", "dongzhi", "generator"],
+ related=["morning", "weekday", "dongzhi", "generator"], more_extra=["almanac"],
 ),
 
 # ───────────────────────────── 6. 神明早安圖 ─────────────────────────────
@@ -1072,7 +1072,7 @@ dict(
   ("幾點傳早安圖比較好？",
    ["沒有一定，早上起床到九點左右都很自然。對方如果習慣睡晚一點，等他起床再傳，或晚一點傳到群組，比較不會吵到人。"]),
  ],
- related=["weekday", "good-night", "deity", "birthday"],
+ related=["weekday", "good-night", "deity", "birthday"], more_extra=["almanac"],
 ),
 
 # ───────────────────────────── 14. 星期一到星期日早安圖（一頁七個錨點） ─────────────────────────────
@@ -1161,7 +1161,7 @@ dict(
   ("這 21 張圖可以存下來轉傳嗎？",
    ["可以，都是早安圖王用 AI 做的。按圖下方的「加 LINE 好友，送你這張圖」，在 LINE 按一下送出就會收到；或長按圖片存到手機，再傳給親友和群組。"]),
  ],
- related=["morning", "good-night", "cold-weather", "generator"],
+ related=["morning", "good-night", "cold-weather", "generator"], more_extra=["almanac"],
 ),
 
 # ───────────────────────────── 15. 晚安圖（常青） ─────────────────────────────

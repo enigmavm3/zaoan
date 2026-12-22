@@ -138,7 +138,8 @@ def rel_card(t, prefix):
 
 def related(topic):
     cards = "\n      ".join(rel_card(TOPIC_BY_SLUG[s], R) for s in topic["related"])
-    others = [t for t in TOPICS if t["slug"] not in topic["related"] and t["slug"] != topic["slug"]]
+    others = [TOPIC_BY_SLUG[s] for s in topic.get("more_extra", [])]  # 獨立頁（SOLO_TOPICS）不會自動列出，要列的主題頁自己指定
+    others += [t for t in TOPICS if t["slug"] not in topic["related"] and t["slug"] != topic["slug"]]
     more = "、".join(f'<a href="{R}{t["slug"]}/">{esc(t["short"])}</a>' for t in others)
     return f'''  <section id="related">
     <h2>相關主題</h2>
