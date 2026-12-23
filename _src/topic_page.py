@@ -395,14 +395,18 @@ document.addEventListener('click', function (e) {
     return "".join(out)
 
 
+HOT_FIRST = ["christmas"]  # 首頁主打：排在「熱門主題」最前面（節日過了就換），其餘照 topics.py 的順序
+
+
 def hot_topics():
     """首頁「熱門主題」區塊：只放主頁；過年子頁（有 parent）由過年頁連出，不上首頁。"""
-    cards = "\n      ".join(rel_card(t, "") for t in TOPICS if not t.get("parent"))
+    tops = [TOPIC_BY_SLUG[s] for s in HOT_FIRST] + [t for t in TOPICS if not t.get("parent") and t["slug"] not in HOT_FIRST]
+    cards = "\n      ".join(rel_card(t, "") for t in tops)
     return f'''  <section class="sec" id="topics">
     <div class="sec-head">
       <div class="sec-eyebrow">熱門主題</div>
-      <h2 class="sec-title">冬至、聖誕、過年……<br><span class="red">當季祝福圖</span>先看看</h2>
-      <p class="sec-sub">節慶、早安、晚安、生日都有，每個主題十幾到三十張範例圖，還有可以直接複製的祝福語；喜歡哪一張，加 LINE 好友就送你。</p>
+      <h2 class="sec-title">聖誕、冬至、過年……<br><span class="red">當季祝福圖</span>先看看</h2>
+      <p class="sec-sub">節慶、早安、晚安、生日都有，每個主題十幾到三十多張範例圖，還有可以直接複製的祝福語；喜歡哪一張，加 LINE 好友就送你。</p>
     </div>
     <div class="rel-grid hot">
       {cards}
