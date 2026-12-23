@@ -1,0 +1,222 @@
+/* 只有聖誕桌布頁（body.xmas-wall）載入；共用的 style.css 不動。
+   版面＝滿版色帶：夜空（.xw-phone／plain／eve／desk、#cta-top）和奶油紙（其他）輪流，交界是紙剪雪丘（--snow）與松林（--pine）。 */
+.xmas-wall {
+  --night: #042a31; --cream: #f7eedd;
+  --ink: #17363b; --ink-soft: #4b5f60; --red: #a3262a; --red-deep: #85191f;
+  --card: #fffaf0; --rule: #d9c7a4; --gold: #e6c27a; --gold-ink: #7d5715; --gold-soft: #dcc08a; --paper-2: #efe2cb;
+  --pad: max(16px, calc(50% - 600px));
+  --snow: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='1440' height='170' viewBox='0 0 1440 170'%3E%3Cfilter id='s' x='-5%' y='-20%' width='110%' height='140%'%3E%3CfeDropShadow dx='0' dy='-2' stdDeviation='4' flood-color='%2300161b' flood-opacity='.38'/%3E%3C/filter%3E%3Cg filter='url(%23s)'%3E%3Cpath fill='%234a2f1e' d='M187.8 110.0h4.4v10.4h-4.4z'/%3E%3Cpath fill='%23135a57' d='M190.0 80.4Q196.0 100.6 207.0 111.5Q190.0 115.2 173.0 111.5Q184.0 100.6 190.0 80.4ZM190.0 65.6Q194.5 83.9 202.9 93.8Q190.0 97.5 177.1 93.8Q185.5 83.9 190.0 65.6ZM190.0 43.4Q193.1 64.6 198.9 76.0Q190.0 79.7 181.1 76.0Q186.9 64.6 190.0 43.4Z'/%3E%3Cpath fill='%23efe2cb' d='M190.0 80.4Q195.1 99.1 200.6 106.2Q193.4 102.8 189.1 105.3Q184.9 102.2 180.6 107.5Q184.9 99.1 190.0 80.4ZM190.0 65.6Q193.9 82.5 198.0 89.0Q192.6 85.9 189.4 88.1Q186.1 85.3 182.9 90.1Q186.1 82.5 190.0 65.6ZM190.0 43.4Q192.7 63.0 195.5 70.5Q191.8 66.9 189.6 69.5Q187.3 66.2 185.1 71.8Q187.3 63.0 190.0 43.4Z'/%3E%3Cpath fill='%234a2f1e' d='M234.3 109.7h3.4v7.8h-3.4z'/%3E%3Cpath fill='%23135a57' d='M236.0 87.3Q240.5 102.6 248.9 110.8Q236.0 113.6 223.1 110.8Q231.5 102.6 236.0 87.3ZM236.0 76.1Q239.4 89.9 245.8 97.4Q236.0 100.2 226.2 97.4Q232.6 89.9 236.0 76.1ZM236.0 59.3Q238.3 75.3 242.7 83.9Q236.0 86.7 229.3 83.9Q233.7 75.3 236.0 59.3Z'/%3E%3Cpath fill='%23efe2cb' d='M236.0 87.3Q239.9 101.4 244.0 106.8Q238.6 104.2 235.4 106.1Q232.1 103.7 228.9 107.7Q232.1 101.4 236.0 87.3ZM236.0 76.1Q238.9 88.8 242.1 93.7Q238.0 91.4 235.5 93.1Q233.1 91.0 230.6 94.6Q233.1 88.8 236.0 76.1ZM236.0 59.3Q238.0 74.1 240.2 79.7Q237.3 77.0 235.7 79.0Q234.0 76.5 232.3 80.7Q234.0 74.1 236.0 59.3Z'/%3E%3Cpath fill='%234a2f1e' d='M266.8 110.0h2.4v5.6h-2.4z'/%3E%3Cpath fill='%23135a57' d='M268.0 94.0Q271.2 104.9 277.2 110.8Q268.0 112.8 258.8 110.8Q264.8 104.9 268.0 94.0ZM268.0 86.0Q270.4 95.9 275.0 101.2Q268.0 103.2 261.0 101.2Q265.6 95.9 268.0 86.0ZM268.0 74.0Q269.7 85.4 272.8 91.6Q268.0 93.6 263.2 91.6Q266.3 85.4 268.0 74.0Z'/%3E%3Cpath fill='%23efe2cb' d='M268.0 94.0Q270.8 104.1 273.7 107.9Q269.8 106.1 267.5 107.4Q265.2 105.8 262.9 108.6Q265.2 104.1 268.0 94.0ZM268.0 86.0Q270.1 95.1 272.3 98.6Q269.4 96.9 267.7 98.2Q265.9 96.6 264.2 99.2Q265.9 95.1 268.0 86.0ZM268.0 74.0Q269.4 84.6 271.0 88.6Q269.0 86.7 267.8 88.1Q266.6 86.3 265.4 89.3Q266.6 84.6 268.0 74.0Z'/%3E%3Cpath fill='%234a2f1e' d='M703.5 104.6h3.0v7.0h-3.0z'/%3E%3Cpath fill='%23135a57' d='M705.0 84.6Q709.0 98.2 716.5 105.6Q705.0 108.1 693.5 105.6Q701.0 98.2 705.0 84.6ZM705.0 74.6Q708.1 86.9 713.7 93.6Q705.0 96.1 696.3 93.6Q701.9 86.9 705.0 74.6ZM705.0 59.6Q707.1 73.9 711.0 81.6Q705.0 84.1 699.0 81.6Q702.9 73.9 705.0 59.6Z'/%3E%3Cpath fill='%23efe2cb' d='M705.0 84.6Q708.5 97.2 712.1 102.0Q707.3 99.7 704.4 101.4Q701.5 99.3 698.7 102.8Q701.5 97.2 705.0 84.6ZM705.0 74.6Q707.6 86.0 710.4 90.3Q706.7 88.3 704.6 89.8Q702.4 87.9 700.2 91.1Q702.4 86.0 705.0 74.6ZM705.0 59.6Q706.8 72.8 708.7 77.8Q706.2 75.4 704.7 77.2Q703.2 75.0 701.7 78.7Q703.2 72.8 705.0 59.6Z'/%3E%3Cpath fill='%234a2f1e' d='M739.9 99.2h4.2v9.8h-4.2z'/%3E%3Cpath fill='%23135a57' d='M742.0 71.2Q747.6 90.3 758.1 100.6Q742.0 104.1 725.9 100.6Q736.4 90.3 742.0 71.2ZM742.0 57.2Q746.3 74.5 754.2 83.8Q742.0 87.3 729.8 83.8Q737.7 74.5 742.0 57.2ZM742.0 36.2Q744.9 56.2 750.4 67.0Q742.0 70.5 733.6 67.0Q739.1 56.2 742.0 36.2Z'/%3E%3Cpath fill='%23efe2cb' d='M742.0 71.2Q746.8 88.8 752.0 95.6Q745.2 92.4 741.2 94.7Q737.2 91.8 733.1 96.8Q737.2 88.8 742.0 71.2ZM742.0 57.2Q745.7 73.2 749.6 79.3Q744.4 76.3 741.4 78.5Q738.3 75.8 735.3 80.3Q738.3 73.2 742.0 57.2ZM742.0 36.2Q744.5 54.7 747.2 61.8Q743.7 58.4 741.6 60.8Q739.5 57.8 737.4 63.0Q739.5 54.7 742.0 36.2Z'/%3E%3Cpath fill='%234a2f1e' d='M1127.5 78.3h4.9v11.5h-4.9z'/%3E%3Cpath fill='%23135a57' d='M1130.0 45.5Q1136.6 67.9 1148.9 79.9Q1130.0 84.0 1111.1 79.9Q1123.4 67.9 1130.0 45.5ZM1130.0 29.1Q1135.0 49.3 1144.3 60.2Q1130.0 64.3 1115.7 60.2Q1125.0 49.3 1130.0 29.1ZM1130.0 4.5Q1133.4 27.9 1139.8 40.6Q1130.0 44.7 1120.2 40.6Q1126.6 27.9 1130.0 4.5Z'/%3E%3Cpath fill='%23efe2cb' d='M1130.0 45.5Q1135.7 66.1 1141.7 74.1Q1133.8 70.3 1129.1 73.0Q1124.3 69.6 1119.6 75.4Q1124.3 66.1 1130.0 45.5ZM1130.0 29.1Q1134.3 47.8 1138.9 54.9Q1132.9 51.5 1129.3 54.0Q1125.7 50.9 1122.1 56.2Q1125.7 47.8 1130.0 29.1ZM1130.0 4.5Q1132.9 26.1 1136.1 34.4Q1132.0 30.4 1129.5 33.3Q1127.1 29.7 1124.6 35.9Q1127.1 26.1 1130.0 4.5Z'/%3E%3Cpath fill='%234a2f1e' d='M1182.2 86.5h3.6v8.4h-3.6z'/%3E%3Cpath fill='%23135a57' d='M1184.0 62.5Q1188.8 78.9 1197.8 87.7Q1184.0 90.7 1170.2 87.7Q1179.2 78.9 1184.0 62.5ZM1184.0 50.5Q1187.7 65.4 1194.5 73.3Q1184.0 76.3 1173.5 73.3Q1180.3 65.4 1184.0 50.5ZM1184.0 32.5Q1186.5 49.7 1191.2 58.9Q1184.0 61.9 1176.8 58.9Q1181.5 49.7 1184.0 32.5Z'/%3E%3Cpath fill='%23efe2cb' d='M1184.0 62.5Q1188.1 77.7 1192.6 83.5Q1186.8 80.7 1183.3 82.7Q1179.9 80.2 1176.4 84.5Q1179.9 77.7 1184.0 62.5ZM1184.0 50.5Q1187.1 64.2 1190.5 69.5Q1186.1 67.0 1183.5 68.8Q1180.9 66.5 1178.2 70.4Q1180.9 64.2 1184.0 50.5ZM1184.0 32.5Q1186.2 48.4 1188.4 54.4Q1185.4 51.5 1183.6 53.7Q1181.8 51.0 1180.1 55.5Q1181.8 48.4 1184.0 32.5Z'/%3E%3Cpath fill='%234a2f1e' d='M1220.7 93.2h2.6v6.2h-2.6z'/%3E%3Cpath fill='%23135a57' d='M1222.0 75.6Q1225.5 87.6 1232.1 94.1Q1222.0 96.3 1211.9 94.1Q1218.5 87.6 1222.0 75.6ZM1222.0 66.8Q1224.7 77.7 1229.7 83.5Q1222.0 85.7 1214.3 83.5Q1219.3 77.7 1222.0 66.8ZM1222.0 53.6Q1223.8 66.2 1227.3 73.0Q1222.0 75.2 1216.7 73.0Q1220.2 66.2 1222.0 53.6Z'/%3E%3Cpath fill='%23efe2cb' d='M1222.0 75.6Q1225.0 86.7 1228.3 90.9Q1224.0 88.9 1221.5 90.4Q1219.0 88.5 1216.4 91.7Q1219.0 86.7 1222.0 75.6ZM1222.0 66.8Q1224.3 76.8 1226.8 80.7Q1223.5 78.8 1221.6 80.2Q1219.7 78.5 1217.8 81.3Q1219.7 76.8 1222.0 66.8ZM1222.0 53.6Q1223.6 65.2 1225.3 69.7Q1223.1 67.5 1221.7 69.1Q1220.4 67.2 1219.1 70.4Q1220.4 65.2 1222.0 53.6Z'/%3E%3C/g%3E%3Cpath filter='url(%23s)' fill='%23e2d0b4' d='M0 170L0 110.7L36 111.7L72 111.7L108 110.9L144 109.6L180 107.9L216 106.2L252 104.6L288 103.3L324 102.5L360 102.2L396 102.4L432 102.9L468 103.6L504 104.4L540 104.9L576 105.0L612 104.5L648 103.2L684 101.2L720 98.3L756 94.7L792 90.7L828 86.4L864 82.2L900 78.3L936 75.0L972 72.7L1008 71.5L1044 71.5L1080 72.7L1116 75.2L1152 78.7L1188 83.0L1224 87.9L1260 92.9L1296 97.8L1332 102.2L1368 106.0L1404 108.8L1440 110.7L1440 170Z'/%3E%3Cpath filter='url(%23s)' fill='%23f7eedd' d='M0 170L0 133.2L36 133.8L72 133.0L108 130.6L144 126.8L180 122.2L216 117.6L252 113.8L288 111.5L324 111.1L360 112.8L396 116.3L432 120.8L468 125.7L504 130.1L540 133.3L576 135.0L612 135.1L648 134.0L684 132.3L720 130.8L756 130.2L792 131.0L828 133.4L864 137.2L900 141.8L936 146.4L972 150.2L1008 152.5L1044 152.9L1080 151.2L1116 147.7L1152 143.2L1188 138.3L1224 133.9L1260 130.7L1296 129.0L1332 128.9L1368 130.0L1404 131.7L1440 133.2L1440 170Z'/%3E%3C/svg%3E");
+  --pine: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='1200' height='170' viewBox='0 0 1200 170'%3E%3Cfilter id='s' x='-5%' y='-20%' width='110%' height='140%'%3E%3CfeDropShadow dx='0' dy='-2' stdDeviation='4' flood-color='%2300161b' flood-opacity='.28'/%3E%3C/filter%3E%3Cg filter='url(%23s)'%3E%3Cpath fill='%232c6f6b' d='M31.1 85.2Q41.6 120.6 60.9 139.6Q31.1 146.1 1.3 139.6Q20.7 120.6 31.1 85.2ZM31.1 59.2Q39.1 91.3 53.8 108.5Q31.1 115.0 8.5 108.5Q23.2 91.3 31.1 59.2ZM31.1 20.3Q36.5 57.4 46.6 77.4Q31.1 83.9 15.6 77.4Q25.7 57.4 31.1 20.3Z'/%3E%3Cpath fill='%232c6f6b' d='M80.6 93.2Q89.7 124.2 106.7 140.9Q80.6 146.6 54.4 140.9Q71.4 124.2 80.6 93.2ZM80.6 70.4Q87.5 98.5 100.5 113.6Q80.6 119.3 60.7 113.6Q73.6 98.5 80.6 70.4ZM80.6 36.3Q85.3 68.8 94.2 86.3Q80.6 92.0 67.0 86.3Q75.8 68.8 80.6 36.3Z'/%3E%3Cpath fill='%232c6f6b' d='M142.2 107.3Q149.0 130.6 161.8 143.2Q142.2 147.4 122.5 143.2Q135.3 130.6 142.2 107.3ZM142.2 90.3Q147.4 111.3 157.1 122.7Q142.2 127.0 127.3 122.7Q137.0 111.3 142.2 90.3ZM142.2 64.7Q145.7 89.1 152.4 102.2Q142.2 106.5 132.0 102.2Q138.6 89.1 142.2 64.7Z'/%3E%3Cpath fill='%232c6f6b' d='M240.0 108.5Q246.6 131.2 259.1 143.4Q240.0 147.5 220.9 143.4Q233.3 131.2 240.0 108.5ZM240.0 91.9Q245.0 112.4 254.5 123.4Q240.0 127.6 225.5 123.4Q234.9 112.4 240.0 91.9ZM240.0 67.0Q243.4 90.8 249.9 103.5Q240.0 107.7 230.0 103.5Q236.5 90.8 240.0 67.0Z'/%3E%3Cpath fill='%232c6f6b' d='M289.6 100.8Q297.5 127.6 312.2 142.1Q289.6 147.0 266.9 142.1Q281.7 127.6 289.6 100.8ZM289.6 81.1Q295.6 105.4 306.8 118.5Q289.6 123.4 272.4 118.5Q283.6 105.4 289.6 81.1ZM289.6 51.5Q293.7 79.7 301.4 94.9Q289.6 99.8 277.8 94.9Q285.5 79.7 289.6 51.5Z'/%3E%3Cpath fill='%232c6f6b' d='M345.6 99.7Q353.7 127.1 368.8 141.9Q345.6 147.0 322.4 141.9Q337.5 127.1 345.6 99.7ZM345.6 79.5Q351.8 104.4 363.2 117.8Q345.6 122.8 328.0 117.8Q339.4 104.4 345.6 79.5ZM345.6 49.3Q349.8 78.1 357.6 93.6Q345.6 98.6 333.5 93.6Q341.4 78.1 345.6 49.3Z'/%3E%3Cpath fill='%232c6f6b' d='M398.9 89.3Q408.6 122.4 426.8 140.3Q398.9 146.4 370.9 140.3Q389.1 122.4 398.9 89.3ZM398.9 65.0Q406.3 95.0 420.1 111.1Q398.9 117.2 377.6 111.1Q391.4 95.0 398.9 65.0ZM398.9 28.5Q403.9 63.3 413.4 82.0Q398.9 88.0 384.3 82.0Q393.8 63.3 398.9 28.5Z'/%3E%3Cpath fill='%232c6f6b' d='M458.1 107.7Q464.9 130.8 477.6 143.2Q458.1 147.5 438.7 143.2Q451.3 130.8 458.1 107.7ZM458.1 90.8Q463.3 111.7 472.9 123.0Q458.1 127.2 443.4 123.0Q453.0 111.7 458.1 90.8ZM458.1 65.5Q461.7 89.7 468.2 102.7Q458.1 106.9 448.0 102.7Q454.6 89.7 458.1 65.5Z'/%3E%3Cpath fill='%232c6f6b' d='M518.7 106.7Q525.6 130.4 538.6 143.1Q518.7 147.4 498.7 143.1Q511.7 130.4 518.7 106.7ZM518.7 89.4Q523.9 110.8 533.8 122.3Q518.7 126.6 503.5 122.3Q513.4 110.8 518.7 89.4ZM518.7 63.5Q522.3 88.2 529.0 101.5Q518.7 105.9 508.3 101.5Q515.0 88.2 518.7 63.5Z'/%3E%3Cpath fill='%232c6f6b' d='M596.5 87.0Q606.6 121.4 625.5 139.9Q596.5 146.2 567.5 139.9Q586.4 121.4 596.5 87.0ZM596.5 61.9Q604.2 93.0 618.5 109.7Q596.5 116.0 574.5 109.7Q588.8 93.0 596.5 61.9ZM596.5 24.1Q601.8 60.1 611.6 79.5Q596.5 85.8 581.4 79.5Q591.2 60.1 596.5 24.1Z'/%3E%3Cpath fill='%232c6f6b' d='M658.6 111.5Q664.8 132.5 676.3 143.8Q658.6 147.7 640.9 143.8Q652.4 132.5 658.6 111.5ZM658.6 96.1Q663.3 115.1 672.0 125.3Q658.6 129.2 645.1 125.3Q653.9 115.1 658.6 96.1ZM658.6 72.9Q661.8 95.0 667.8 106.9Q658.6 110.7 649.4 106.9Q655.4 95.0 658.6 72.9Z'/%3E%3Cpath fill='%232c6f6b' d='M717.2 84.3Q727.7 120.2 747.4 139.5Q717.2 146.1 686.9 139.5Q706.6 120.2 717.2 84.3ZM717.2 58.0Q725.2 90.4 740.1 107.9Q717.2 114.5 694.2 107.9Q709.1 90.4 717.2 58.0ZM717.2 18.5Q722.7 56.1 732.9 76.4Q717.2 82.9 701.4 76.4Q711.7 56.1 717.2 18.5Z'/%3E%3Cpath fill='%232c6f6b' d='M772.9 95.8Q781.6 125.4 797.9 141.3Q772.9 146.7 748.0 141.3Q764.2 125.4 772.9 95.8ZM772.9 74.1Q779.6 100.9 791.9 115.3Q772.9 120.7 754.0 115.3Q766.3 100.9 772.9 74.1ZM772.9 41.5Q777.5 72.6 785.9 89.3Q772.9 94.7 759.9 89.3Q768.4 72.6 772.9 41.5Z'/%3E%3Cpath fill='%232c6f6b' d='M848.0 94.5Q856.9 124.8 873.5 141.1Q848.0 146.7 822.5 141.1Q839.0 124.8 848.0 94.5ZM848.0 72.3Q854.8 99.7 867.4 114.5Q848.0 120.0 828.6 114.5Q841.2 99.7 848.0 72.3ZM848.0 39.0Q852.6 70.8 861.3 87.9Q848.0 93.4 834.7 87.9Q843.3 70.8 848.0 39.0Z'/%3E%3Cpath fill='%232c6f6b' d='M909.7 93.6Q918.8 124.4 935.6 141.0Q909.7 146.6 883.7 141.0Q900.6 124.4 909.7 93.6ZM909.7 71.0Q916.6 98.9 929.4 113.9Q909.7 119.5 889.9 113.9Q902.8 98.9 909.7 71.0ZM909.7 37.1Q914.4 69.4 923.2 86.8Q909.7 92.4 896.2 86.8Q904.9 69.4 909.7 37.1Z'/%3E%3Cpath fill='%232c6f6b' d='M978.9 94.9Q987.7 125.0 1004.2 141.2Q978.9 146.7 953.5 141.2Q970.0 125.0 978.9 94.9ZM978.9 72.8Q985.6 100.0 998.1 114.7Q978.9 120.2 959.6 114.7Q972.1 100.0 978.9 72.8ZM978.9 39.7Q983.5 71.3 992.0 88.2Q978.9 93.8 965.7 88.2Q974.2 71.3 978.9 39.7Z'/%3E%3Cpath fill='%232c6f6b' d='M1057.3 97.0Q1065.9 125.9 1081.7 141.5Q1057.3 146.8 1032.9 141.5Q1048.8 125.9 1057.3 97.0ZM1057.3 75.8Q1063.8 102.0 1075.9 116.1Q1057.3 121.4 1038.8 116.1Q1050.8 102.0 1057.3 75.8ZM1057.3 43.9Q1061.8 74.3 1070.0 90.6Q1057.3 95.9 1044.6 90.6Q1052.9 74.3 1057.3 43.9Z'/%3E%3Cpath fill='%232c6f6b' d='M1091.7 113.0Q1097.7 133.2 1108.7 144.1Q1091.7 147.8 1074.7 144.1Q1085.7 133.2 1091.7 113.0ZM1091.7 98.2Q1096.2 116.5 1104.6 126.3Q1091.7 130.0 1078.8 126.3Q1087.2 116.5 1091.7 98.2ZM1091.7 76.0Q1094.8 97.2 1100.6 108.6Q1091.7 112.3 1082.9 108.6Q1088.6 97.2 1091.7 76.0Z'/%3E%3Cpath fill='%232c6f6b' d='M1175.9 99.9Q1184.0 127.2 1199.0 142.0Q1175.9 147.0 1152.9 142.0Q1167.9 127.2 1175.9 99.9ZM1175.9 79.8Q1182.1 104.6 1193.5 117.9Q1175.9 122.9 1158.4 117.9Q1169.8 104.6 1175.9 79.8ZM1175.9 49.7Q1180.1 78.4 1187.9 93.8Q1175.9 98.8 1163.9 93.8Q1171.7 78.4 1175.9 49.7Z'/%3E%3Cpath fill='%232c6f6b' d='M0 140H1200V170H0Z'/%3E%3C/g%3E%3Cg filter='url(%23s)'%3E%3Cpath fill='%23042a31' d='M21.5 119.3Q28.7 143.7 42.0 156.8Q21.5 161.3 0.9 156.8Q14.3 143.7 21.5 119.3ZM21.5 101.4Q26.9 123.5 37.1 135.4Q21.5 139.9 5.8 135.4Q16.0 123.5 21.5 101.4ZM21.5 74.6Q25.2 100.2 32.2 113.9Q21.5 118.4 10.8 113.9Q17.7 100.2 21.5 74.6Z'/%3E%3Cpath fill='%23042a31' d='M80.7 124.5Q87.1 146.1 98.9 157.7Q80.7 161.6 62.6 157.7Q74.4 146.1 80.7 124.5ZM80.7 108.7Q85.6 128.2 94.5 138.7Q80.7 142.7 66.9 138.7Q75.9 128.2 80.7 108.7ZM80.7 85.0Q84.0 107.6 90.2 119.8Q80.7 123.7 71.3 119.8Q77.4 107.6 80.7 85.0Z'/%3E%3Cpath fill='%23042a31' d='M142.4 135.1Q147.0 150.9 155.6 159.4Q142.4 162.3 129.1 159.4Q137.7 150.9 142.4 135.1ZM142.4 123.6Q145.9 137.9 152.4 145.5Q142.4 148.4 132.3 145.5Q138.8 137.9 142.4 123.6ZM142.4 106.3Q144.8 122.8 149.3 131.7Q142.4 134.6 135.5 131.7Q139.9 122.8 142.4 106.3Z'/%3E%3Cpath fill='%23042a31' d='M178.1 120.9Q185.1 144.4 197.9 157.1Q178.1 161.4 158.3 157.1Q171.2 144.4 178.1 120.9ZM178.1 103.7Q183.4 125.0 193.2 136.4Q178.1 140.7 163.1 136.4Q172.9 125.0 178.1 103.7ZM178.1 77.9Q181.7 102.5 188.4 115.8Q178.1 120.1 167.8 115.8Q174.5 102.5 178.1 77.9Z'/%3E%3Cpath fill='%23042a31' d='M223.4 123.7Q229.9 145.7 241.9 157.5Q223.4 161.6 204.8 157.5Q216.9 145.7 223.4 123.7ZM223.4 107.5Q228.3 127.4 237.5 138.2Q223.4 142.2 209.3 138.2Q218.4 127.4 223.4 107.5ZM223.4 83.3Q226.7 106.4 233.0 118.8Q223.4 122.9 213.7 118.8Q220.0 106.4 223.4 83.3Z'/%3E%3Cpath fill='%23042a31' d='M274.4 125.4Q280.6 146.5 292.1 157.8Q274.4 161.7 256.6 157.8Q268.2 146.5 274.4 125.4ZM274.4 110.0Q279.1 129.1 287.8 139.3Q274.4 143.2 260.9 139.3Q269.6 129.1 274.4 110.0ZM274.4 86.9Q277.6 108.9 283.6 120.8Q274.4 124.7 265.1 120.8Q271.1 108.9 274.4 86.9Z'/%3E%3Cpath fill='%23042a31' d='M345.5 119.2Q352.7 143.7 366.1 156.8Q345.5 161.3 324.9 156.8Q338.2 143.7 345.5 119.2ZM345.5 101.3Q350.9 123.4 361.1 135.3Q345.5 139.8 329.8 135.3Q340.0 123.4 345.5 101.3ZM345.5 74.4Q349.2 100.0 356.2 113.8Q345.5 118.3 334.7 113.8Q341.7 100.0 345.5 74.4Z'/%3E%3Cpath fill='%23042a31' d='M402.1 129.9Q407.5 148.5 417.7 158.5Q402.1 162.0 386.4 158.5Q396.6 148.5 402.1 129.9ZM402.1 116.3Q406.2 133.1 414.0 142.2Q402.1 145.6 390.1 142.2Q397.9 133.1 402.1 116.3ZM402.1 95.8Q404.9 115.3 410.2 125.8Q402.1 129.2 393.9 125.8Q399.2 115.3 402.1 95.8Z'/%3E%3Cpath fill='%23042a31' d='M434.0 138.4Q438.1 152.4 445.8 159.9Q434.0 162.5 422.2 159.9Q429.9 152.4 434.0 138.4ZM434.0 128.2Q437.1 140.8 443.0 147.6Q434.0 150.2 425.1 147.6Q430.9 140.8 434.0 128.2ZM434.0 112.8Q436.2 127.4 440.1 135.3Q434.0 137.9 427.9 135.3Q431.9 127.4 434.0 112.8Z'/%3E%3Cpath fill='%23042a31' d='M496.6 129.8Q502.1 148.5 512.3 158.5Q496.6 161.9 480.8 158.5Q491.0 148.5 496.6 129.8ZM496.6 116.1Q500.7 133.0 508.5 142.1Q496.6 145.5 484.6 142.1Q492.4 133.0 496.6 116.1ZM496.6 95.5Q499.4 115.1 504.7 125.7Q496.6 129.1 488.4 125.7Q493.7 115.1 496.6 95.5Z'/%3E%3Cpath fill='%23042a31' d='M534.4 120.3Q541.4 144.2 554.5 157.0Q534.4 161.4 514.3 157.0Q527.4 144.2 534.4 120.3ZM534.4 102.9Q539.8 124.4 549.7 136.0Q534.4 140.4 519.1 136.0Q529.1 124.4 534.4 102.9ZM534.4 76.6Q538.1 101.6 544.9 115.1Q534.4 119.4 524.0 115.1Q530.8 101.6 534.4 76.6Z'/%3E%3Cpath fill='%23042a31' d='M600.2 125.2Q606.5 146.4 618.1 157.8Q600.2 161.7 582.4 157.8Q594.0 146.4 600.2 125.2ZM600.2 109.6Q605.0 128.8 613.8 139.1Q600.2 143.0 586.7 139.1Q595.5 128.8 600.2 109.6ZM600.2 86.3Q603.5 108.5 609.5 120.5Q600.2 124.4 590.9 120.5Q597.0 108.5 600.2 86.3Z'/%3E%3Cpath fill='%23042a31' d='M643.4 136.1Q647.9 151.4 656.2 159.5Q643.4 162.3 630.6 159.5Q638.9 151.4 643.4 136.1ZM643.4 125.0Q646.8 138.8 653.1 146.2Q643.4 149.0 633.7 146.2Q640.0 138.8 643.4 125.0ZM643.4 108.3Q645.7 124.2 650.1 132.8Q643.4 135.6 636.7 132.8Q641.1 124.2 643.4 108.3Z'/%3E%3Cpath fill='%23042a31' d='M689.1 133.8Q693.9 150.3 703.0 159.2Q689.1 162.2 675.2 159.2Q684.2 150.3 689.1 133.8ZM689.1 121.7Q692.8 136.6 699.6 144.6Q689.1 147.7 678.5 144.6Q685.4 136.6 689.1 121.7ZM689.1 103.5Q691.6 120.8 696.3 130.1Q689.1 133.2 681.8 130.1Q686.5 120.8 689.1 103.5Z'/%3E%3Cpath fill='%23042a31' d='M749.2 131.8Q754.4 149.4 764.0 158.9Q749.2 162.1 734.4 158.9Q744.0 149.4 749.2 131.8ZM749.2 119.0Q753.2 134.9 760.5 143.4Q749.2 146.6 738.0 143.4Q745.3 134.9 749.2 119.0ZM749.2 99.7Q751.9 118.1 756.9 128.0Q749.2 131.2 741.5 128.0Q746.5 118.1 749.2 99.7Z'/%3E%3Cpath fill='%23042a31' d='M804.8 122.0Q811.6 144.9 824.2 157.3Q804.8 161.5 785.5 157.3Q798.1 144.9 804.8 122.0ZM804.8 105.2Q810.0 125.9 819.5 137.1Q804.8 141.3 790.2 137.1Q799.7 125.9 804.8 105.2ZM804.8 80.0Q808.4 104.0 814.9 116.9Q804.8 121.1 794.8 116.9Q801.3 104.0 804.8 80.0Z'/%3E%3Cpath fill='%23042a31' d='M873.1 137.8Q877.3 152.1 885.2 159.8Q873.1 162.4 861.1 159.8Q868.9 152.1 873.1 137.8ZM873.1 127.3Q876.3 140.3 882.3 147.2Q873.1 149.8 864.0 147.2Q869.9 140.3 873.1 127.3ZM873.1 111.6Q875.3 126.6 879.4 134.6Q873.1 137.3 866.9 134.6Q870.9 126.6 873.1 111.6Z'/%3E%3Cpath fill='%23042a31' d='M909.8 138.0Q914.0 152.2 921.8 159.8Q909.8 162.4 897.8 159.8Q905.6 152.2 909.8 138.0ZM909.8 127.6Q913.0 140.5 918.9 147.4Q909.8 150.0 900.7 147.4Q906.6 140.5 909.8 127.6ZM909.8 112.0Q912.0 126.9 916.0 134.9Q909.8 137.5 903.6 134.9Q907.6 126.9 909.8 112.0Z'/%3E%3Cpath fill='%23042a31' d='M970.3 118.6Q977.6 143.4 991.2 156.7Q970.3 161.3 949.4 156.7Q963.0 143.4 970.3 118.6ZM970.3 100.4Q975.9 122.9 986.2 134.9Q970.3 139.5 954.5 134.9Q964.8 122.9 970.3 100.4ZM970.3 73.2Q974.1 99.2 981.2 113.2Q970.3 117.7 959.5 113.2Q966.5 99.2 970.3 73.2Z'/%3E%3Cpath fill='%23042a31' d='M1008.1 123.6Q1014.6 145.7 1026.6 157.5Q1008.1 161.6 989.5 157.5Q1001.6 145.7 1008.1 123.6ZM1008.1 107.4Q1013.0 127.4 1022.2 138.1Q1008.1 142.2 993.9 138.1Q1003.1 127.4 1008.1 107.4ZM1008.1 83.2Q1011.4 106.3 1017.7 118.8Q1008.1 122.8 998.4 118.8Q1004.7 106.3 1008.1 83.2Z'/%3E%3Cpath fill='%23042a31' d='M1063.3 141.7Q1066.9 153.9 1073.6 160.4Q1063.3 162.7 1053.0 160.4Q1059.7 153.9 1063.3 141.7ZM1063.3 132.8Q1066.0 143.8 1071.1 149.7Q1063.3 151.9 1055.5 149.7Q1060.6 143.8 1063.3 132.8ZM1063.3 119.4Q1065.2 132.1 1068.6 139.0Q1063.3 141.2 1058.0 139.0Q1061.4 132.1 1063.3 119.4Z'/%3E%3Cpath fill='%23042a31' d='M1130.0 133.8Q1134.9 150.3 1143.9 159.2Q1130.0 162.2 1116.1 159.2Q1125.2 150.3 1130.0 133.8ZM1130.0 121.7Q1133.7 136.6 1140.6 144.7Q1130.0 147.7 1119.5 144.7Q1126.3 136.6 1130.0 121.7ZM1130.0 103.6Q1132.5 120.9 1137.2 130.2Q1130.0 133.2 1122.8 130.2Q1127.5 120.9 1130.0 103.6Z'/%3E%3Cpath fill='%23042a31' d='M1163.6 131.5Q1168.8 149.3 1178.5 158.8Q1163.6 162.1 1148.7 158.8Q1158.4 149.3 1163.6 131.5ZM1163.6 118.6Q1167.6 134.6 1174.9 143.2Q1163.6 146.5 1152.2 143.2Q1159.6 134.6 1163.6 118.6ZM1163.6 99.1Q1166.3 117.7 1171.4 127.7Q1163.6 130.9 1155.8 127.7Q1160.9 117.7 1163.6 99.1Z'/%3E%3Cpath fill='%23042a31' d='M0 156H1200V170H0Z'/%3E%3C/g%3E%3C/svg%3E");
+  --stars: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='1400' height='820' viewBox='0 0 1400 820'%3E%3Cpath fill='%23e6c27a' fill-opacity='0.9' d='M44 111Q45.44 118.56 53 120Q45.44 121.44 44 129Q42.56 121.44 35 120Q42.56 118.56 44 111Z'/%3E%3Cpath fill='%23e6c27a' fill-opacity='0.7' d='M1362 224Q1362.96 229.04 1368 230Q1362.96 230.96 1362 236Q1361.04 230.96 1356 230Q1361.04 229.04 1362 224Z'/%3E%3Cpath fill='%23e6c27a' fill-opacity='0.7' d='M26 415Q26.8 419.2 31 420Q26.8 420.8 26 425Q25.2 420.8 21 420Q25.2 419.2 26 415Z'/%3E%3Cpath fill='%23e6c27a' fill-opacity='0.85' d='M1350 550Q1351.6 558.4 1360 560Q1351.6 561.6 1350 570Q1348.4 561.6 1340 560Q1348.4 558.4 1350 550Z'/%3E%3Cpath fill='%23e6c27a' fill-opacity='0.6' d='M52 695Q52.8 699.2 57 700Q52.8 700.8 52 705Q51.2 700.8 47 700Q51.2 699.2 52 695Z'/%3E%3C/svg%3E");
+  --stars-top: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='1400' height='240' viewBox='0 0 1400 240'%3E%3Cpath fill='%23e6c27a' fill-opacity='0.9' d='M150 60Q151.6 68.4 160 70Q151.6 71.6 150 80Q148.4 71.6 140 70Q148.4 68.4 150 60Z'/%3E%3Cpath fill='%23e6c27a' fill-opacity='0.7' d='M262 145Q262.8 149.2 267 150Q262.8 150.8 262 155Q261.2 150.8 257 150Q261.2 149.2 262 145Z'/%3E%3Cpath fill='%23e6c27a' fill-opacity='0.7' d='M1130 43Q1130.8 47.2 1135 48Q1130.8 48.8 1130 53Q1129.2 48.8 1125 48Q1129.2 47.2 1130 43Z'/%3E%3Cpath fill='%23e6c27a' fill-opacity='0.9' d='M1246 118Q1247.6 126.4 1256 128Q1247.6 129.6 1246 138Q1244.4 129.6 1236 128Q1244.4 126.4 1246 118Z'/%3E%3Cpath fill='%23e6c27a' fill-opacity='0.6' d='M1180 196Q1180.64 199.36 1184 200Q1180.64 200.64 1180 204Q1179.36 200.64 1176 200Q1179.36 199.36 1180 196Z'/%3E%3C/svg%3E");
+  --orn: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='150' height='20' viewBox='0 0 150 20'%3E%3Cpath stroke='%23b98a3e' stroke-width='1.5' d='M0 10H58M92 10H150'/%3E%3Cpath fill='%23b98a3e' fill-opacity='1' d='M75 1Q76.44 8.56 84 10Q76.44 11.44 75 19Q73.56 11.44 66 10Q73.56 8.56 75 1Z'/%3E%3C/svg%3E");
+  background: var(--night); color: var(--ink); font-size: 18px; line-height: 1.8;
+}
+.xmas-wall::before { display: none; }
+
+/* 頁首：接在 hero 的夜空上 */
+.xmas-wall .topbar { background: #02262c; border-bottom: 1px solid #c9a35a66; box-shadow: none; }
+.xmas-wall .brand-name { color: #fff6e3; }
+.xmas-wall .brand-sub { color: #e2cfa6; letter-spacing: .03em; }
+.xmas-wall .seal { background: var(--gold); color: #02262c; }
+.xmas-wall .nav a { color: #fbf0da; }
+.xmas-wall .nav a:hover { background: #0f454c; color: #fff; }
+@media (max-width: 860px) { .xmas-wall .nav a { background: none; border-color: transparent; } }
+.xmas-wall .topic { background: #02262c; }
+.xmas-wall .topic > .wrap { max-width: none; }
+.xmas-wall .crumbs { padding: 14px max(16px, calc(50% - 600px)); color: #e6d9bd; font-size: 16px; }
+.xmas-wall .crumbs a { color: #e6d9bd; }
+.xmas-wall .topic > .wrap:first-child { padding: 0; }
+
+/* hero */
+.xmas-wall .topic .page-head { padding: 0 0 190px; background: var(--cream); }
+.xw-hero { position: relative; margin: 0; overflow: hidden; background: #022c32; }
+.xw-hero img { display: block; width: 100%; height: clamp(380px, 33.4vw, 640px); object-fit: cover; object-position: 50% 100%; }
+.xw-hero::after { content: ""; position: absolute; left: 0; right: 0; bottom: -2px; height: 70px; background: var(--snow) 50% 100% / 1440px 170px repeat-x; }
+.hero-words { position: absolute; left: 0; right: 0; top: 17%; text-align: center; }
+.xmas-wall .hero-words .hero-en { margin: 0 0 6px; max-width: none; text-align: center; font-family: "Snell Roundhand", "Palatino Linotype", Palatino, Georgia, serif; font-style: italic; font-size: clamp(24px, 2.6vw, 38px); line-height: 1.3; color: var(--gold); }
+.xmas-wall .page-head h1 { margin: 0; font-family: var(--serif); font-size: clamp(38px, 4.6vw, 66px); font-weight: 900; line-height: 1.3; letter-spacing: .05em; color: #fff6e3; text-shadow: 0 2px 0 #011a1f, 0 4px 14px #011a1f99; }
+.xmas-wall .page-head h1::after { width: 150px; height: 20px; margin: 16px auto 0; border-radius: 0; background: var(--orn) center / contain no-repeat; filter: brightness(1.45); }
+.xmas-wall .page-head > p { max-width: 792px; margin: 0 auto; padding: 0 16px; text-align: center; text-wrap: balance; color: var(--ink); font-size: 19px; }
+.xmas-wall .page-head > .xw-hero + p { margin-top: 34px; }
+.xmas-wall .page-head p + p { margin-top: 10px; }
+.xmas-wall .page-head a { color: var(--red); }
+.xmas-wall .topic-jump { max-width: 972px; margin-top: 26px; padding: 0 16px; gap: 10px; }
+.xmas-wall .topic-jump a { display: inline-block; padding: 8px 18px; min-height: 44px; border: 1px solid #c9ab6d; border-radius: 6px; background: var(--card); color: var(--ink); font-size: 17px; box-shadow: 0 2px 0 #d9c7a4; }
+.xmas-wall .topic-jump a:hover { color: var(--red); border-color: var(--red); }
+
+/* 色帶 */
+.xmas-wall .doc.wide { max-width: none; padding: 0; background: var(--cream); }
+.xmas-wall .doc.wide > * { max-width: none; }
+.xmas-wall .doc > section { position: relative; margin: 0; padding: 56px var(--pad); scroll-margin-top: 90px; }
+.xmas-wall .doc > .xw-phone, .xmas-wall .doc > .xw-plain, .xmas-wall .doc > .xw-eve, .xmas-wall .doc > .xw-desk, .xmas-wall #cta-top { background: var(--stars-top) 50% 0 no-repeat, var(--stars) 50% 200px repeat-y var(--night); color: #f6ead2; }
+.xmas-wall .xw-phone::before, .xmas-wall .xw-desk::before, .xmas-wall .site-footer::before,
+.xmas-wall .xw-taiwan::before, .xmas-wall #english::before { content: ""; position: absolute; left: 0; right: 0; bottom: calc(100% - 1px); height: 170px; pointer-events: none; }
+.xmas-wall .xw-phone::before, .xmas-wall .xw-desk::before, .xmas-wall .site-footer::before { background: var(--pine) 50% 100% / 1200px 170px repeat-x; }
+.xmas-wall .xw-taiwan::before, .xmas-wall #english::before { background: var(--snow) 50% 100% / 1440px 170px repeat-x; }
+.xmas-wall .doc > .xw-phone { padding-top: 34px; }
+.xmas-wall .doc > .xw-eve, .xmas-wall .doc > .xw-desk { padding-bottom: 230px; }
+.xmas-wall .doc > .xw-cards { padding-bottom: 230px; }
+.xmas-wall .doc > .xw-taiwan, .xmas-wall .doc > #english, .xmas-wall .doc > .xw-desk { padding-top: 30px; }
+
+.xmas-wall .doc h2 { display: block; margin: 0 0 12px; padding: 0; border: 0; background: none; text-align: center; font-family: var(--serif); font-size: 34px; line-height: 1.4; letter-spacing: .04em; color: var(--ink); }
+.xmas-wall .doc h2::after { content: ""; display: block; width: 120px; height: 16px; margin: 10px auto 0; background: var(--orn) center / contain no-repeat; }
+.xmas-wall .xw-phone h2, .xmas-wall .xw-plain h2, .xmas-wall .xw-eve h2, .xmas-wall .xw-desk h2 { color: #f0d194; }
+.xmas-wall .doc > section > p { max-width: 720px; margin: 0 auto; text-align: center; text-wrap: balance; }
+.xmas-wall .doc p a, .xmas-wall .doc .ans a { color: var(--red); }
+.xmas-wall .doc .btn-line { color: #fff; }
+
+/* 圖 */
+.xmas-wall .pic-grid { display: flex; flex-wrap: wrap; justify-content: center; gap: 44px 56px; margin: 34px 0 0; }
+.xmas-wall .pic { flex: 0 0 auto; width: 300px; padding: 0; border: 0; border-radius: 0; background: none; box-shadow: none; }
+.xmas-wall .pic img { width: 100%; height: auto; aspect-ratio: auto; object-fit: contain; filter: none; }
+.xmas-wall .xw-phone .pic img, .xmas-wall .xw-plain .pic img, .xmas-wall .xw-eve .pic img { border: 5px solid #011a1f; border-radius: 30px; box-shadow: 0 0 0 1.5px #c9a35a, 0 18px 34px #00121699; background: #011a1f; }
+.xmas-wall .pic figcaption { padding: 14px 0 10px; text-align: center; font-family: var(--serif); font-size: 19px; line-height: 1.4; color: inherit; }
+.xmas-wall .xw-plain .pic-grid { gap: 40px 36px; }
+.xmas-wall .xw-plain .pic { width: 270px; }
+.xmas-wall .xw-taiwan .pic-grid, .xmas-wall .xw-cards .pic-grid { gap: 36px 30px; }
+.xmas-wall .xw-taiwan .pic, .xmas-wall .xw-cards .pic { width: 380px; padding: 12px 12px 14px; background: var(--card); border: 1px solid #e3d2b0; border-radius: 6px; box-shadow: 0 2px 0 #e0cfad, 0 14px 26px #5a45201f; }
+.xmas-wall .xw-taiwan .pic img, .xmas-wall .xw-cards .pic img { border-radius: 3px; }
+.xmas-wall .xw-desk .pic-grid { gap: 40px 32px; }
+.xmas-wall .xw-desk .pic { width: calc(50% - 16px); }
+.xmas-wall .xw-desk .pic:first-child { width: 100%; }
+.xmas-wall .xw-desk .pic img { border: 5px solid #011a1f; border-radius: 12px; box-shadow: 0 0 0 1.5px #c9a35a, 0 18px 34px #00121699; }
+.xmas-wall .xw-desk .pic-line { max-width: 380px; margin-inline: auto; }
+.xmas-wall .pic-line { display: block; width: 100%; padding: 10px 8px; min-height: 48px; border: 1px solid #c9a35a; border-radius: 999px; background: #fff6e3; color: #0b3f35; font-size: 17px; line-height: 1.5; text-align: center; text-decoration: none; }
+.xmas-wall .doc .pic-line, .xmas-wall .doc .pic-line b { color: #0b4a3a; }
+.xmas-wall .pic-line span { text-decoration: none; }
+.xmas-wall .pic-line:hover { background: var(--gold); }
+.xmas-wall .pic-grid > .tl-grid, .xmas-wall .pic-grid > .after-save { flex: 0 0 100%; width: 100%; }
+
+/* 平安夜：左邊文字、右邊兩支手機 */
+@media (min-width: 1000px) {
+  .xmas-wall .xw-eve { display: grid; grid-template-columns: 1fr 700px; column-gap: 40px; }
+  .xmas-wall .xw-eve h2 { align-self: end; text-align: left; font-size: 44px; }
+  .xmas-wall .xw-eve h2::after { margin-left: 0; background-position: 0 50%; }
+  .xmas-wall .doc > .xw-eve > p { align-self: start; margin: 0; text-align: left; font-size: 19px; }
+  .xmas-wall .xw-eve .pic-grid { grid-column: 2; grid-row: 1 / 3; margin: 0; flex-wrap: wrap; }
+}
+
+/* 提示、信任小字、存圖後的提示 */
+.xmas-wall .doc > section > .save-hint { max-width: 760px; margin: 22px auto 0; padding: 14px 22px; border: 1px solid #c9a35a; border-radius: 6px; background: #0b3a42; box-shadow: none; color: #f6ead2; font-size: 17px; }
+.xmas-wall .save-hint b { color: #f0d194; }
+.xmas-wall .trust-line { color: var(--ink-soft); font-size: 16px; }
+.xmas-wall .xw-phone .trust-line { color: #e6d9bd; }
+.xmas-wall .xw-phone .trust-line .tl-ok { color: #8fd8ae; }
+.xmas-wall .after-save { width: auto; margin: 0 var(--pad); border: 1px solid #c9a35a; border-radius: 8px; background: var(--card); color: var(--ink); }
+.xmas-wall .pic-grid .after-save { margin: 0; }
+.xmas-wall .after-save .as-thumb { width: 96px; height: 128px; aspect-ratio: auto; }
+
+/* 加好友卡片 */
+.xmas-wall .topic-cta { position: relative; margin: 0; padding: 64px calc(var(--pad) + 24px); border: 0; border-radius: 0; background: none; box-shadow: none; text-align: center; }
+.xmas-wall .topic-cta::before { content: ""; position: absolute; inset: 24px var(--pad); border: 1px solid #c9a35a; border-radius: 8px; background: var(--card); box-shadow: inset 0 0 0 6px var(--card), inset 0 0 0 7px #dfc690, 0 12px 28px #00121633; }
+.xmas-wall .topic-cta > * { position: relative; }
+.xmas-wall .topic-cta, .xmas-wall .topic-cta p { color: var(--ink); }
+.xmas-wall .topic-cta .cta-title { color: var(--ink); font-size: 28px; }
+
+/* 英文寫法、卡片短句 */
+.xmas-wall .xw-terms { display: grid; grid-template-columns: 1fr 1fr; gap: 0 48px; margin: 30px 0 0; }
+.xmas-wall .xw-terms > div { padding: 18px 0; border-top: 1px solid #cfb581; }
+.xmas-wall .xw-terms dt { font-family: Georgia, "Palatino Linotype", serif; font-style: italic; font-weight: 700; font-size: 25px; line-height: 1.4; color: var(--red-deep); }
+.xmas-wall .xw-terms dd { margin: 4px 0 0; }
+.xmas-wall .wish-box { margin: 26px 0 0; padding: 22px 26px; border: 1px solid #dcc79c; border-radius: 6px; background: var(--card); box-shadow: 0 2px 0 #e0cfad; }
+.xmas-wall .doc .wish-box h3 { margin: 0 0 6px; font-family: var(--serif); font-size: 22px; color: var(--ink); }
+.xmas-wall .doc .wish-list li { gap: 16px; padding: 14px 0; border-color: #e3d2b0; }
+.xmas-wall .wish-en { display: block; font-family: Georgia, "Palatino Linotype", serif; font-weight: 400; font-size: 19px; line-height: 1.5; color: var(--ink); }
+.xmas-wall .wish-zh { display: block; font-family: var(--sans, inherit); font-weight: 400; font-size: 17px; line-height: 1.6; color: var(--ink-soft); }
+.xmas-wall .copy-btn { flex: none; align-self: center; min-height: 44px; border: 1px solid #7d5715; border-radius: 999px; background: transparent; color: #6b4a10; }
+.xmas-wall .copy-btn:hover { background: var(--red); border-color: var(--red); color: #fff; }
+.xmas-wall .copy-btn.ok { background: #1d5b46; border-color: #1d5b46; color: #fff; }
+.xmas-wall .doc > #english, .xmas-wall .doc > #card-words { padding-bottom: 24px; }
+.xmas-wall #card-words { columns: 1; }
+
+/* 設桌布 */
+.xmas-wall .xw-steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 40px; margin-top: 26px; }
+.xmas-wall .xw-steps h3 { margin: 0 0 6px; font-family: var(--serif); font-size: 23px; color: var(--red-deep); }
+.xmas-wall .flow { margin: 0; gap: 0; }
+.xmas-wall .flow li { background: none; border: 0; border-top: 1px solid #d8c08e; border-radius: 0; box-shadow: none; padding-top: 14px; padding-bottom: 14px; padding-left: 58px; padding-right: 0; font-size: 18px; text-wrap: pretty; }
+.xmas-wall .flow li::before { left: 0; background: var(--red); color: #fff; }
+
+/* 常見問題、相關、頁尾 */
+.xmas-wall .faq { max-width: 860px; margin: 24px auto 0; }
+.xmas-wall .faq details { border: 1px solid #dcc79c; border-radius: 6px; background: var(--card); box-shadow: none; }
+.xmas-wall .faq summary { color: var(--ink); font-size: 19px; }
+.xmas-wall .faq .ans { color: var(--ink); font-size: 18px; }
+.xmas-wall .rel-grid { margin-top: 26px; }
+.xmas-wall .doc > #related > .rel-more { margin-top: 26px; }
+.xmas-wall .rel-card { border: 1px solid #dcc79c; border-radius: 6px; background: var(--card); color: var(--ink); }
+.xmas-wall .doc > #related { padding-bottom: 210px; }
+.xmas-wall .site-footer { background: var(--night); border-top: 0; margin-top: 0; color: #efe2c6; }
+.xmas-wall .site-footer .wrap { max-width: 1280px; }
+.xmas-wall .site-footer a, .xmas-wall .foot-brand b { color: #f0d194; }
+.xmas-wall .site-footer .qr-desk p { color: #efe2c6; }
+.xmas-wall :focus-visible { outline: 3px solid #c98a1b; outline-offset: 3px; }
+
+@media (min-width: 900px) {
+  .xmas-wall #card-words { display: grid; grid-template-columns: 1fr 1fr; gap: 0 28px; }
+  .xmas-wall #card-words > h2, .xmas-wall #card-words > p { grid-column: 1 / -1; }
+  .xmas-wall #card-words .wish-box:last-child { grid-column: 1 / -1; }
+}
+@media (max-width: 1240px) and (min-width: 721px) {
+  .xmas-wall { --pad: 28px; }
+  .xmas-wall .crumbs { padding-inline: 28px; }
+  .xmas-wall .pic-grid { gap: 36px 28px; }
+  .xmas-wall .pic { width: calc(33.33% - 19px); max-width: 300px; }
+  .xmas-wall .xw-taiwan .pic, .xmas-wall .xw-cards .pic { width: calc(33.33% - 20px); }
+  .xmas-wall .xw-plain .pic { width: calc(25% - 27px); }
+}
+@media (max-width: 999px) and (min-width: 721px) {
+  .xmas-wall .xw-plain .pic { width: calc(50% - 18px); }
+  .xmas-wall .xw-steps { grid-template-columns: 1fr; gap: 24px; }
+}
+@media (max-width: 720px) {
+  .xmas-wall { --pad: 16px; }
+  .xmas-wall .topbar-in { gap: 10px 8px; }
+  .xmas-wall .brand { gap: 8px; }
+  .xmas-wall .brand-name { font-size: 21px; }
+  .xmas-wall .brand-sub { font-size: 16px; letter-spacing: 0; }
+  .xmas-wall .seal { width: 38px; height: 44px; }
+  .xmas-wall .top-cta { font-size: 16px; padding: 8px 12px; }
+  .xmas-wall .nav { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0; }
+  .xmas-wall .nav a { font-size: 16px; padding: 4px 5px; background: none; border: 0; }
+  .xmas-wall .crumbs { padding: 10px 16px; }
+  .xw-hero img { height: auto; aspect-ratio: 800 / 1000; }
+  .xw-hero::after { height: 34px; background-size: 720px 85px; }
+  .hero-words { top: 6%; }
+  .xmas-wall .page-head h1 { font-size: 36px; letter-spacing: .02em; }
+  .xmas-wall .page-head h1::after { margin-top: 12px; }
+  .xmas-wall .topic .page-head { padding-bottom: 116px; }
+  .xmas-wall .page-head > p { font-size: 18px; text-align: left; text-wrap: pretty; }
+  .xmas-wall .page-head > .xw-hero + p { margin-top: 24px; }
+  .xmas-wall .topic-jump { gap: 8px; }
+  .xmas-wall .topic-jump a { font-size: 16px; padding: 8px 12px; }
+  .xmas-wall .doc > section { padding-top: 40px; padding-bottom: 40px; scroll-margin-top: 12px; }
+  .xmas-wall .xw-phone::before, .xmas-wall .xw-desk::before, .xmas-wall .site-footer::before { height: 100px; background-size: 706px 100px; }
+  .xmas-wall .xw-taiwan::before, .xmas-wall #english::before { height: 100px; background-size: 847px 100px; }
+  .xmas-wall .doc > .xw-phone, .xmas-wall .doc > .xw-taiwan, .xmas-wall .doc > #english, .xmas-wall .doc > .xw-desk { padding-top: 20px; }
+  .xmas-wall .doc > .xw-eve, .xmas-wall .doc > .xw-desk, .xmas-wall .doc > .xw-cards, .xmas-wall .doc > #related { padding-bottom: 136px; }
+  .xmas-wall .doc h2 { font-size: 26px; letter-spacing: .01em; text-wrap: balance; word-break: keep-all; overflow-wrap: anywhere; }
+  .xmas-wall .doc > section > p { text-align: left; text-wrap: pretty; }
+  .xmas-wall .doc > section > .save-hint { padding: 14px 16px; }
+  .xmas-wall .pic-grid, .xmas-wall .xw-plain .pic-grid, .xmas-wall .xw-taiwan .pic-grid, .xmas-wall .xw-cards .pic-grid { gap: 26px 14px; margin-top: 24px; }
+  .xmas-wall .pic, .xmas-wall .xw-plain .pic, .xmas-wall .xw-taiwan .pic, .xmas-wall .xw-cards .pic { width: calc(50% - 7px); }
+  .xmas-wall .xw-phone .pic img, .xmas-wall .xw-plain .pic img, .xmas-wall .xw-eve .pic img { border-width: 3px; border-radius: 20px; }
+  .xmas-wall .xw-taiwan .pic, .xmas-wall .xw-cards .pic { padding: 6px 6px 8px; }
+  .xmas-wall .pic figcaption { font-size: 17px; padding: 10px 0 8px; }
+  .xmas-wall .pic-line { font-size: 16px; padding: 7px 4px; border-radius: 14px; }
+  .xmas-wall .xw-desk .pic, .xmas-wall .xw-desk .pic:first-child { width: 100%; }
+  .xmas-wall .xw-desk .pic-line i { display: inline; }
+  .xmas-wall .xw-desk .pic img { border-width: 3px; border-radius: 8px; }
+  .xmas-wall .topic-cta { padding: 52px 34px; }
+  .xmas-wall .topic-cta::before { inset: 20px 16px; }
+  .xmas-wall .topic-cta .cta-title { font-size: 21px; word-break: keep-all; overflow-wrap: anywhere; }
+  .xmas-wall .xw-terms { grid-template-columns: 1fr; margin-top: 22px; }
+  .xmas-wall .wish-box { margin-top: 18px; padding: 18px 16px; }
+  .xmas-wall .doc .wish-list li { flex-direction: row; align-items: center; gap: 12px; }
+  .xmas-wall .xw-steps { grid-template-columns: 1fr; gap: 24px; }
+  .xmas-wall .float-cta { left: 14px; right: 14px; bottom: max(12px, env(safe-area-inset-bottom)); }
+  .xmas-wall .float-cta a { width: 100%; justify-content: center; min-height: 56px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .xmas-wall *, .xmas-wall *::before, .xmas-wall *::after { animation: none !important; transition: none !important; }
+}

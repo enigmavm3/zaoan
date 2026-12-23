@@ -132,6 +132,7 @@ for fn, title, desc, crumb, _ in pages:
 # 主題頁（/zaoan/<slug>/index.html）
 for t in ALL_TOPICS:
     fn = t["slug"] + "/index.html"
+    topic_page.ensure_thumbs(t)
     body = topic_page.render(t)
     visual = t.get("visual", {})
     body_class = "has-float" + (" " + visual["body_class"] if visual.get("body_class") else "")

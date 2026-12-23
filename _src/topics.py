@@ -7,6 +7,8 @@
 - 第 5 欄寫 "pillow:duguang"＝冬至賀卡「渡光」的方形版（只裁切、不加字），重做跑 _src/make_duguang.py
 - almanac（農民曆早安圖）放在檔尾 SOLO_TOPICS：插畫在 _src/almanac_art/，日期、農曆、宜忌、提醒由 _src/almanac.py 印上去；
   加新日期＝補插畫、almanac.py 的 DATED 加一行、那裡加一個 section（intro 的宜忌要和 almanac.py --list 一致）
+- christmas-wallpaper（聖誕桌布與聖誕卡片）也在 SOLO_TOPICS：圖不是方形、對象是找桌布的年輕人，文案和版面用 topic_page.py 檔頭列的選填欄位換掉；
+  沒有字的圖要列進 no_text，領圖文字寫「聖誕桌布 ○○」這種標籤；換圖時 thumb/ 的同名縮圖要刪掉，build 會重做
 - 第 5 欄（選填）＝生圖 kind；寫 "tuwang:<模板 code>:<風格 key>" 時用 tuwang 新版 prompt 生圖（和 LINE 裡選那個風格出的圖一致），
   英文場景欄不使用（留空）。這種區塊的 intro 要寫出 LINE 裡的模板名與風格名（和 tuwang seed_templates 的 name 逐字一致）
 - 每年更新：title／description／lead 的年份與日期（網址不帶年份）
@@ -339,6 +341,7 @@ dict(
    ["用中文、講平安和健康最得體，例如「聖誕快樂！祝您平安喜樂、天天開心。」平安夜可以說「祝您平平安安、一夜好眠」。"]),
  ],
  related=["dongzhi", "new-year", "cold-weather", "generator"],
+ more_extra=["christmas-wallpaper"],
 ),
 
 # ───────────────────────────── 4. 元旦 ─────────────────────────────
@@ -1417,6 +1420,174 @@ dict(
    ["這頁的農民曆早安圖是先做好的，日期和宜忌不能改。想要有名字的早安圖，加 LINE 好友「早安圖王」，點選單「早安」選風格，再打上「美華姐 早安」這樣的字，幾秒鐘就做好。加好友先送 5 張免費，不用綁卡。"]),
  ],
  related=["weekday", "morning", "cold-weather", "new-year"],
+),
+# ───────────────────────────── 17. 聖誕桌布與聖誕卡片（年輕人找手機桌布、英文聖誕卡） ─────────────────────────────
+dict(
+ visual=dict(body_class="xmas-wall", stylesheet="christmas-wallpaper.css", any_size=True,
+             hero="hero.webp", hero_size=(2172, 724), hero_mobile=("hero-m.webp", 800, 1024), hero_class="xw-hero",
+             hero_alt="紙雕風格的聖誕雪夜：亮著燈的紅色小屋、紅色信箱和遠方的小村莊",
+             hero_sub='<p class="hero-en" lang="en">Merry Christmas</p>'),
+ slug="christmas-wallpaper", kind="festive", crumb="聖誕桌布與聖誕卡片", short="聖誕桌布", emoji="🎄",
+ title="聖誕桌布與聖誕卡片圖片｜Merry Christmas 手機、電腦桌布免費下載｜早安圖王",
+ desc="29 張紙雕風聖誕桌布與聖誕卡片圖片，免費下載：手機桌布 1080×2340、電腦桌布 1920×1080，有 Merry Christmas 英文字和沒有字的，還有台灣山城、黑熊的聖誕夜；附聖誕卡片英文祝福語與中文意思，可直接複製。",
+ h1="聖誕桌布與聖誕卡片",
+ lead=["一座下雪的紙雕小鎮，做成 <b>29 張聖誕桌布和聖誕卡片圖片</b>。手機、電腦都有，想要乾淨一點的，也有沒有字的版本。",
+       "喜歡哪一張，按圖下方的「加 LINE 好友，送你這張圖」，原尺寸的圖就送到你的 LINE，免費。要寫卡片的話，下面有<a href=\"#card-words\">英文祝福語和中文意思</a>，可以直接複製。"],
+ no_text={"plain-tree", "plain-village", "plain-ornaments", "plain-globe", "desk-village", "desk-window"},
+ captions={
+  "wall-post": "聖誕郵局", "wall-valley": "雪谷村莊", "wall-cat": "窗邊的橘貓", "wall-town": "雪夜老街", "wall-deer": "湖邊的馴鹿",
+  "wall-puppy": "壁爐前的小狗", "wall-balloon": "載禮物的熱氣球", "wall-train": "過橋的蒸汽火車", "wall-owl": "月光下的貓頭鷹",
+  "plain-tree": "森林裡的聖誕樹", "plain-village": "雪夜村莊", "plain-ornaments": "松枝與吊飾", "plain-globe": "雪花球",
+  "eve-church": "Silent Night 小教堂", "eve-candle": "平安夜的燭光",
+  "taiwan-forest-train": "林鐵與燈光聖誕樹", "taiwan-street": "山城石階", "taiwan-lake": "山中湖畔", "taiwan-arcade": "紅磚老街",
+  "taiwan-bear": "提燈籠的台灣黑熊", "taiwan-harbor": "漁港與燈塔",
+  "card-popup": "立體雪村卡片", "card-wreath": "紙玫瑰花圈", "card-seasons": "裝滿信的信箱", "card-joy": "白鴿與小屋", "card-cocoa": "熱可可與薑餅",
+  "desk-village": "湖邊雪村", "desk-train": "雪谷火車", "desk-window": "窗邊閱讀角落"},
+ sections=[
+  dict(id="phone", cls="xw-phone", noun="聖誕手機桌布", sizes="(max-width: 720px) 46vw, 300px",
+   h2="聖誕手機桌布（Merry Christmas）", intro="1080×2340 的直式聖誕桌布，iPhone 和 Android 手機都能用。每一張都有 Merry Christmas 字樣。",
+   images=[
+    ("wall-post", "Merry Christmas", "a red post office cabin in the snow with a white rabbit", "積雪的紅色聖誕郵局，門上掛著花圈，紅郵筒旁有一隻圍紅圍巾的白兔", "codex:xmas-wall"),
+    ("wall-valley", "Merry Christmas", "a snowy valley village with a frozen river and stone bridge", "彎月下的雪谷村莊，結冰的河、石橋和鐘樓", "codex:xmas-wall"),
+    ("wall-cat", "Merry Christmas", "an arched window with a christmas tree and a sleeping orange cat", "拱窗裡有聖誕樹、禮物和檯燈，橘貓在旁邊睡著了", "codex:xmas-wall"),
+    ("wall-town", "Merry Christmas", "an old snowy street with lit wooden shops", "下雪的老街，兩旁木造小店亮著燈，街尾有一棵聖誕樹", "codex:xmas-wall"),
+    ("wall-deer", "Merry Christmas", "a reindeer with string lights on its antlers by a lake", "角上纏著小燈的馴鹿站在湖邊，對岸有一間紅色小木屋", "codex:xmas-wall"),
+    ("wall-puppy", "Merry Christmas", "a golden puppy sleeping by the fireplace", "壁爐前的地毯上睡著一隻金毛小狗，旁邊有聖誕襪和小聖誕樹", "codex:xmas-wall"),
+    ("wall-balloon", "Merry Christmas", "a red and gold hot air balloon carrying gifts over snowy mountains", "紅金色熱氣球載著禮物，飛過雪山和亮燈的小村", "codex:xmas-wall"),
+    ("wall-train", "Merry Christmas", "a red steam train crossing a stone arch bridge", "彎月下，紅色蒸汽火車開過石拱橋，遠方是村莊", "codex:xmas-wall"),
+    ("wall-owl", "Merry Christmas", "a white owl with a red scarf on a snowy pine branch, full moon", "滿月下，圍紅圍巾的白色貓頭鷹停在積雪的松枝上", "codex:xmas-wall"),
+   ]),
+  dict(id="plain", cls="xw-plain", noun="沒有字的聖誕手機桌布", sizes="(max-width: 720px) 46vw, 270px",
+   h2="沒有字的聖誕桌布", intro="想讓時鐘和小工具清楚一點，選這幾張，畫面上沒有字。拿來當聖誕背景圖、自己加字也可以。",
+   images=[
+    ("plain-tree", "聖誕桌布 森林裡的聖誕樹", "a big lit christmas tree in a snowy forest with a fox", "雪地森林裡亮著燈的大聖誕樹，一隻狐狸坐著抬頭看", "codex:xmas-wall"),
+    ("plain-village", "聖誕桌布 雪夜村莊", "a hillside village at night with a winding lit path", "雪夜的山坡村莊，亮著燈的小路彎彎往上", "codex:xmas-wall"),
+    ("plain-ornaments", "聖誕桌布 松枝與吊飾", "red, cream and gold ornaments on snowy pine branches", "積雪的松枝垂下紅色、米色和金色吊飾，還有松果和小燈籠", "codex:xmas-wall"),
+    ("plain-globe", "聖誕桌布 雪花球", "a snow globe with a red house and pines", "木座雪花球，裡面是紅色小屋和松樹", "codex:xmas-wall"),
+   ]),
+  dict(id="eve", cls="xw-eve", noun="平安夜手機桌布", sizes="(max-width: 720px) 46vw, 290px",
+   h2="平安夜桌布", intro="12 月 24 日晚上換這兩張：一張寫 Silent Night，一張寫中文「平安夜」。",
+   images=[
+    ("eve-church", "Silent Night", "a small white church on a snowy hill under a bright star", "雪丘上亮著燈的白色小教堂，天上一顆亮星", "codex:xmas-wall"),
+    ("eve-candle", "平安夜", "three candles on a windowsill with holly and a small white angel", "窗台上三根點亮的蠟燭、冬青和白色小天使，窗外是雪村", "codex:xmas-wall"),
+   ]),
+  dict(id="taiwan", cls="xw-taiwan", noun="台灣聖誕圖片", sizes="(max-width: 720px) 46vw, 380px",
+   h2="台灣的聖誕夜", intro="如果紙雕小鎮搬到台灣：山裡的林鐵、山城的石階、漁港的燈塔，還有一隻提燈籠的黑熊。圖上寫的是「聖誕快樂」。",
+   images=[
+    ("taiwan-forest-train", "聖誕快樂", "a red forest railway train in Taiwanese mountains, road lights forming a christmas tree", "台灣山林裡，山路的燈光排成一棵聖誕樹，紅色林鐵小火車正過彎橋", "codex:xmas-wall"),
+    ("taiwan-street", "聖誕快樂", "stone steps of a Taiwanese hill town with red lanterns", "山城老街的石階掛滿紅燈籠和串燈，遠方看得到海", "codex:xmas-wall"),
+    ("taiwan-lake", "聖誕快樂", "a mountain lake with a lit boat and tree-shaped light reflections", "山中湖泊的對岸燈光排成聖誕樹，倒映在水面，岸邊停著掛燈的小船", "codex:xmas-wall"),
+    ("taiwan-arcade", "聖誕快樂", "a red brick arcade street with an old bicycle carrying gifts", "紅磚拱廊老街，載著禮物的老腳踏車停在聖誕紅旁", "codex:xmas-wall"),
+    ("taiwan-bear", "聖誕快樂", "a Formosan black bear with a red scarf holding a lantern", "圍紅圍巾的台灣黑熊提著燈籠，坐在霧中的巨木旁", "codex:xmas-wall"),
+    ("taiwan-harbor", "聖誕快樂", "a fishing harbor with boats strung with lights and a white lighthouse", "漁港裡，漁船的串燈排成聖誕樹，岬角上有白色燈塔", "codex:xmas-wall"),
+   ]),
+  dict(id="cards", cls="xw-cards", noun="聖誕卡片圖案", sizes="(max-width: 720px) 46vw, 380px",
+   h2="聖誕卡片圖案", intro="1120×1400 的直式卡片圖，可以在 LINE 傳出去當電子聖誕卡，再配一句<a href=\"#card-words\">自己挑的祝福語</a>。",
+   images=[
+    ("card-popup", "Merry Christmas", "an open pop-up card with a paper-cut snowy village", "打開的立體卡片，裡面是紙雕雪村和紅頂教堂", "codex:xmas-wall"),
+    ("card-wreath", "Merry Christmas & Happy New Year", "a pine wreath with paper roses, red ribbon and bells", "松枝花圈配上米白色紙玫瑰、紅緞帶和鈴鐺", "codex:xmas-wall"),
+    ("card-seasons", "Season's Greetings", "a red mailbox full of letters with two birds on a fence", "裝滿信的紅色信箱，圍欄上停著兩隻小鳥", "codex:xmas-wall"),
+    ("card-joy", "Peace Love Joy", "a white dove with holly over three lit houses", "銜著冬青的白鴿，飛過三間亮燈的小屋", "codex:xmas-wall"),
+    ("card-cocoa", "Warmest Wishes", "hot cocoa with marshmallows, gingerbread stars and a sealed envelope", "熱可可、薑餅星星和封蠟的信封，窗邊放著提燈", "codex:xmas-wall"),
+   ]),
+  dict(id="desktop", cls="xw-desk", noun="聖誕電腦桌布", sizes="(max-width: 1240px) 92vw, 1200px",
+   h2="聖誕電腦桌布", intro="1920×1080 的橫式桌布，也可以當視訊會議的聖誕背景圖。前後兩張沒有字，中間那張有 Merry Christmas。",
+   images=[
+    ("desk-village", "聖誕電腦桌布 湖邊雪村", "a snowy lakeside village at night with reflections", "彎月下的湖邊雪村，燈光倒映在湖面", "codex:xmas-wall"),
+    ("desk-train", "Merry Christmas", "a red train crossing a wooden trestle bridge in a snowy valley", "紅色火車開過雪谷的高架木橋，左邊有一間紅屋", "codex:xmas-wall"),
+    ("desk-window", "聖誕電腦桌布 窗邊閱讀角落", "a reading nook by the window with a sleeping cat and a small tree", "窗邊的閱讀角落，貓在睡覺，旁邊有檯燈、書和小聖誕樹", "codex:xmas-wall"),
+   ]),
+ ],
+ wish_groups=[
+  dict(id="english", h2="聖誕快樂英文怎麼寫",
+   intro="最常用的是 Merry Christmas。不確定對方過不過聖誕節，或是寫給客戶，用 Happy Holidays 比較周到。",
+   how="""    <dl class="xw-terms">
+      <div><dt lang="en">Merry Christmas</dt><dd>聖誕快樂。朋友、家人、同事都能用，兩個字的開頭都要大寫。</dd></div>
+      <div><dt lang="en">Happy Holidays</dt><dd>佳節愉快。把聖誕和新年一起祝福，不限定宗教，工作信件也適合。</dd></div>
+      <div><dt lang="en">Season's Greetings</dt><dd>佳節問候。比較正式，常印在公司賀卡的封面。</dd></div>
+      <div><dt lang="en">Xmas</dt><dd>Christmas 的縮寫，X 來自希臘文「基督」的第一個字母。傳訊息、寫標題可以用，正式卡片建議寫完整的 Christmas。</dd></div>
+    </dl>
+""",
+   groups=[("直接複製這幾句", [
+    ("Merry Christmas!", "聖誕快樂！"),
+    ("Merry Christmas and a Happy New Year!", "聖誕快樂，也祝新年快樂！"),
+    ("Happy Holidays!", "佳節愉快！"),
+    ("Season's Greetings and best wishes for the New Year.", "佳節問候，並祝新的一年一切順利。"),
+    ("Have a peaceful Christmas Eve.", "祝你有個平靜安穩的平安夜。")])]),
+  dict(id="card-words", h2="聖誕卡片怎麼寫：英文祝福語與中文意思",
+   intro="照這個順序寫就很完整：<b>稱呼 → 一句祝福 → 一件你們之間具體的事 → 署名</b>。中間那件事最重要，寫今年一起吃過的飯、去過的地方都好。按「複製」會複製英文那句。",
+   groups=[
+    ("寫給朋友", [
+     ("Merry Christmas! So glad we're friends.", "聖誕快樂！很高興有你這個朋友。"),
+     ("Thanks for all the laughs this year. Here's to many more!", "謝謝你今年帶給我這麼多歡笑，明年也要繼續！"),
+     ("Stay warm, eat well, and let's catch up soon.", "穿暖、吃好，找一天出來聚聚。")]),
+    ("寫給另一半", [
+     ("You are the best part of my year. Merry Christmas, my love.", "這一年最美好的就是有你。親愛的，聖誕快樂。"),
+     ("Every Christmas is better with you.", "有你在，每個聖誕節都更好。"),
+     ("All I want this Christmas is more time with you.", "今年聖誕，我只想多一點時間和你在一起。")]),
+    ("寫給同事、客戶", [
+     ("Happy Holidays! It has been a pleasure working with you this year.", "佳節愉快！今年很高興和你共事。"),
+     ("Thank you for your support this year. Wishing you a wonderful holiday season.", "感謝您今年的支持，祝您佳節愉快。"),
+     ("Wishing you and your team a joyful holiday and a successful New Year.", "祝您和團隊佳節愉快，新年事事順利。")]),
+    ("寫給家人", [
+     ("Merry Christmas to the people I love most.", "祝我最愛的家人聖誕快樂。"),
+     ("No matter where I am, home is where Christmas is.", "不管我在哪裡，有家的地方就是聖誕節。"),
+     ("Thank you for always being there for me. Merry Christmas!", "謝謝你們一直都在，聖誕快樂！")]),
+    ("寫給老師", [
+     ("Thank you for your patience and kindness. Merry Christmas!", "謝謝您的耐心與照顧，聖誕快樂！"),
+     ("I have learned so much in your class. Happy Holidays!", "在您的課上我學到很多，祝您佳節愉快！"),
+     ("Wishing you a restful holiday and a happy New Year.", "祝您假期好好休息，新年快樂。")]),
+   ]),
+ ],
+ copy=dict(
+  cta_title="想把朋友的名字打在聖誕圖上？加 LINE 免費做 5 張",
+  cta_text="在 LINE 點「節慶圖」選聖誕、打上名字，幾秒鐘就做好。加好友先送 5 張，不用綁卡、不用下載 App。",
+  cta_more="",
+  save_hint="""    <p class="save-hint" data-ga-loc="save-hint"><b>想要哪一張？</b>按圖下方的「加 LINE 好友，送你這張圖」，在 LINE 按一下送出，原尺寸的圖就傳給你。<br>
+      一次送一張，喜歡幾張就按幾次，不用付費。</p>
+""",
+  after_save="直接存到的可能是縮小的預覽圖。加 LINE 好友、按一下送出，這張的原尺寸圖就送到你的 LINE，不用付費，也不用綁卡。"),
+ save_html="""  <section id="save">
+    <h2>怎麼設成手機、電腦桌布</h2>
+    <div class="xw-steps">
+      <div><h3>iPhone</h3>
+        <ol class="flow">
+          <li>在 LINE 點開收到的圖，存到手機。</li>
+          <li>打開「照片」找到那張圖，按分享。</li>
+          <li>在選單裡往下找設成桌布或背景圖片的選項，調好位置就完成。</li>
+        </ol></div>
+      <div><h3>Android</h3>
+        <ol class="flow">
+          <li>在 LINE 點開收到的圖，存到手機。</li>
+          <li>打開相簿找到那張圖，點開選單。</li>
+          <li>找設成桌布的選項，再選主畫面或鎖定畫面。各廠牌的名稱會有一點不同。</li>
+        </ol></div>
+      <div><h3>電腦</h3>
+        <ol class="flow">
+          <li>打開電腦版 LINE，把收到的圖另存到電腦。</li>
+          <li>Windows：在圖片檔上按右鍵，找設成桌面背景的選項。</li>
+          <li>Mac：到系統設定的背景圖片，加入這張圖。</li>
+        </ol></div>
+    </div>
+  </section>
+""",
+ faq=[
+  ("這些聖誕桌布是免費的嗎？",
+   ["免費。按圖下方的「加 LINE 好友，送你這張圖」，在 LINE 按一下送出就收到。一次送一張，不會用掉加好友送的 5 張免費做圖。"]),
+  ("桌布的尺寸是多少？",
+   ["手機桌布是 1080×2340，電腦桌布是 1920×1080，聖誕卡片和台灣系列是 1120×1400（單位都是像素）。",
+    "每支手機的螢幕比例不太一樣，設定桌布時可以用手指縮放、移動，把想看的地方放在中間。"]),
+  ("台灣系列和卡片圖也能當手機桌布嗎？",
+   ["可以，不過它們比手機螢幕寬，設定時左右會被裁掉一些。想要整張剛好的，選上面的<a href=\"#phone\">聖誕手機桌布</a>。"]),
+  ("可以傳給朋友，或當成電子聖誕卡嗎？",
+   ["可以，自己用、傳給親友都歡迎。圖片提供個人、非商業的祝福與分享使用，詳細說明在<a href=\"../terms.html\">服務條款</a>。"]),
+  ("這些圖是怎麼做的？",
+   ["這頁的圖都是早安圖王用 AI 做的，紙雕的質感也是畫出來的，不是照片。"]),
+  ("可以在聖誕圖上加名字嗎？",
+   ["這頁的圖是先做好的。想要有名字的，加 LINE 好友「早安圖王」，點「節慶圖」選聖誕，再打上名字，幾秒鐘就做好，加好友先送 5 張免費。想看中文祝福語的款式，請到<a href=\"../christmas/\">聖誕節祝福圖片</a>。"]),
+ ],
+ related=["christmas", "new-year", "dongzhi", "morning"],
+ more_only=["chinese-new-year", "birthday", "good-night", "weekday", "almanac"],
 ),
 ]
 

@@ -1,6 +1,18 @@
-"""把 topics.py 的資料組成主題頁 <main> 內容（SEO 第一批、第二批）。"""
+"""把 topics.py 的資料組成主題頁 <main> 內容（SEO 第一批、第二批）。
+
+獨立頁可以用選填欄位換掉預設寫法；沒寫這些欄位的頁，輸出和以前完全相同：
+- visual：hero_size／hero_alt／hero_mobile（檔名, 寬, 高）／hero_sub＝自己的 hero（沒寫 hero_size 就用農民曆那張的寫法）；
+  any_size=True＝圖不是 800×800，寬高直接讀檔、輸出 thumb/ 縮圖的 srcset（build.py 補縮圖），信任小字只放第一區
+- no_text（圖檔名集合）＝圖上沒有字，alt 和圖說不寫「寫著…」；captions＝{圖檔名: 圖說}
+- copy＝這頁自己的 cta_title／cta_text／cta_more／save_hint／after_save；save_html＝整段取代「怎麼存圖」；more_only＝「更多」只列這幾頁
+- sections 的 noun（alt 開頭）、cls（class）、sizes（srcset 用）；wishes 可省略
+- wish_groups 可以是 list（好幾段）；句子寫成 (英文, 中文) 時只複製英文；how＝句子前面的 HTML
+"""
+import functools
 import html as h
 import os
+
+from PIL import Image
 
 from line_claim import claim_url
 from parts import HOME, LINE_ICON, LINE_URL, line_btn, qr_desk, trust_line
@@ -28,7 +40,34 @@ def esc(s):
     return h.escape(s, quote=True)
 
 
-def alt_of(topic, desc, text):
+@functools.lru_cache(None)
+def size_of(slug, f, folder="img"):
+    with Image.open(os.path.join(SITE_DIR, slug, folder, f + ".webp")) as im:
+        return im.size
+
+
+def any_size(topic):
+    return bool(topic.get("visual", {}).get("any_size"))
+
+
+def ensure_thumbs(topic):
+    """any_size 的頁：每張圖補一張頁面顯示用的縮圖 thumb/<檔名>.webp（直式 600 寬、橫式 1200 寬）；已經有就不重做。"""
+    if not any_size(topic):
+        return
+    d = os.path.join(SITE_DIR, topic["slug"])
+    os.makedirs(os.path.join(d, "thumb"), exist_ok=True)
+    for _, f, *_ in images_of(topic):
+        out = os.path.join(d, "thumb", f + ".webp")
+        if os.path.exists(out):
+            continue
+        with Image.open(os.path.join(d, "img", f + ".webp")) as im:
+            w = 1200 if im.width > im.height else 600
+            im.convert("RGB").resize((w, round(im.height * w / im.width)), Image.LANCZOS).save(out, "WEBP", quality=80, method=6)
+
+
+def alt_of(topic, desc, text, f=None, noun=None):
+    if noun:
+        return f"{noun}：{desc}" + ("" if f in topic.get("no_text", ()) else f"，圖上寫著「{text}」")
     return f"{topic['crumb']}範例：{desc}，寫著「{text.replace(' ', '　')}」"
 
 
@@ -51,7 +90,14 @@ def pic_line(topic, f, t):
             f'<span>加 LINE 好友<i>，</i></span><span><b>送你這張圖</b></span></a>')
 
 
-def pic(topic, f, t, d, eager=False):
+def pic(topic, f, t, d, eager=False, sec=None):
+    if any_size(topic):
+        w, ht = size_of(topic["slug"], f)
+        tw = size_of(topic["slug"], f, "thumb")[0]
+        cap = topic.get("captions", {}).get(f, t)
+        return (f'<div class="pic"><figure><img src="img/{f}.webp" srcset="thumb/{f}.webp {tw}w, img/{f}.webp {w}w" sizes="{sec["sizes"]}" '
+                f'width="{w}" height="{ht}" loading="lazy" decoding="async" alt="{esc(alt_of(topic, d, t, f, sec["noun"]))}">'
+                f'<figcaption>{esc(cap)}</figcaption></figure>{pic_line(topic, f, t)}</div>')
     load = 'fetchpriority="high"' if eager else 'loading="lazy"'
     return (f'<div class="pic"><figure><img src="img/{f}.webp" width="800" height="800" {load} decoding="async" '
             f'alt="{esc(alt_of(topic, d, t))}"><figcaption>「{esc(t.replace(" ", "　"))}」</figcaption></figure>'
@@ -59,10 +105,16 @@ def pic(topic, f, t, d, eager=False):
 
 
 def wishes(lines, h3="可以複製的祝福語"):
-    lis = "\n".join(
-        f'        <li><span class="wish-text">{esc(w)}</span>'
-        f'<button type="button" class="copy-btn" data-copy="{esc(w)}" aria-label="複製這句：{esc(w)}">複製</button></li>'
-        for w in lines)
+    if isinstance(lines[0], tuple):  # (英文, 中文意思)：只複製英文
+        lis = "\n".join(
+            f'        <li><span class="wish-text"><span class="wish-en" lang="en">{esc(en)}</span> <span class="wish-zh">{esc(zh)}</span></span>'
+            f'<button type="button" class="copy-btn" data-copy="{esc(en)}" aria-label="複製這句：{esc(en)}">複製</button></li>'
+            for en, zh in lines)
+    else:
+        lis = "\n".join(
+            f'        <li><span class="wish-text">{esc(w)}</span>'
+            f'<button type="button" class="copy-btn" data-copy="{esc(w)}" aria-label="複製這句：{esc(w)}">複製</button></li>'
+            for w in lines)
     return f'''    <div class="wish-box">
       <h3>{esc(h3)}</h3>
       <ul class="wish-list">
@@ -71,27 +123,36 @@ def wishes(lines, h3="可以複製的祝福語"):
     </div>'''
 
 
+def wish_groups_of(topic):
+    w = topic.get("wish_groups") or []
+    return w if isinstance(w, list) else [w]
+
+
 def wish_section(topic):
     """純文字祝福語段落（第三批）：wish_groups＝dict(id, h2, intro, groups=[(對象, [句子…])])，放在圖區之後。"""
-    w = topic.get("wish_groups")
-    if not w:
-        return ""
-    boxes = "\n".join(wishes(lines, h3) for h3, lines in w["groups"])
-    return f'''  <section id="{w["id"]}">
+    out = ""
+    for w in wish_groups_of(topic):
+        boxes = "\n".join(wishes(lines, h3) for h3, lines in w["groups"])
+        out += f'''  <section id="{w["id"]}">
     <h2>{esc(w["h2"])}</h2>
     <p>{w["intro"]}</p>
-{boxes}
+{w.get("how", "")}{boxes}
   </section>
 '''
+    return out
 
 
 def cta(topic, where):
     more = ("" if topic["slug"] == "generator" else
             f'\n    <p class="cta-more"><a href="{R}generator/">長輩圖產生器：怎麼做一張打上名字的圖 →</a></p>')
+    c = topic.get("copy", {})
+    if "cta_more" in c:
+        more = f'\n    <p class="cta-more">{c["cta_more"]}</p>' if c["cta_more"] else ""
+    text = c.get("cta_text", "在 LINE 點選單、打上「阿嬤」「美華姊」這樣的稱呼，幾秒鐘就做好。加好友先送 5 張，不用綁卡、不用下載 App。")
     # data-ga-loc → add_friend_click 的 location（cta-top／cta-bottom；頁面由 page 參數區分）
     return f'''  <div class="topic-cta" data-ga-loc="cta-{where}" id="cta-{where}">
-    <p class="cta-title">{LINE_CTA}</p>
-    <p>在 LINE 點選單、打上「阿嬤」「美華姊」這樣的稱呼，幾秒鐘就做好。加好友先送 5 張，不用綁卡、不用下載 App。</p>
+    <p class="cta-title">{c.get("cta_title", LINE_CTA)}</p>
+    <p>{text}</p>
     <div class="cta-act">{line_btn("加好友・免費做 5 張", "xl")}{qr_desk(R)}</div>
     {trust_line()}{more}
   </div>
@@ -111,11 +172,15 @@ def after_save(topic):
     imgs = images_of(topic)
     if not imgs:
         return ""
-    _, f, t, _, d, _ = imgs[0]
+    sec, f, t, _, d, _ = imgs[0]
+    folder, (w, ht), alt = "img", (800, 800), alt_of(topic, d, t)
+    if any_size(topic):
+        folder, (w, ht), alt = "thumb", size_of(topic["slug"], f, "thumb"), "你選的那張圖"
+    text = topic.get("copy", {}).get("after_save", "加 LINE 好友、按一下送出，這張圖就直接送到你的 LINE，還能免費做 5 張寫上家人名字的。不用綁卡。")
     return f'''  <div class="after-save" id="after-save" data-ga-loc="after-save" hidden>
-    <img class="as-thumb" src="img/{f}.webp" width="800" height="800" loading="lazy" decoding="async" alt="{esc(alt_of(topic, d, t))}">
+    <img class="as-thumb" src="{folder}/{f}.webp" width="{w}" height="{ht}" loading="lazy" decoding="async" alt="{esc(alt)}">
     <p class="as-title">這張圖送你</p>
-    <p>加 LINE 好友、按一下送出，這張圖就直接送到你的 LINE，還能免費做 5 張寫上家人名字的。不用綁卡。</p>
+    <p>{text}</p>
     <a class="btn-line" href="{claim_url(topic["slug"], f, t)}" rel="noopener" data-img="{f}">{LINE_ICON}<span>加 LINE 領這張圖</span></a>
   </div>
 '''
@@ -132,14 +197,21 @@ def faq(topic):
 
 def rel_card(t, prefix):
     src_slug, f, txt, d = first_image(t)
-    return (f'<a class="rel-card" href="{prefix}{t["slug"]}/"><img src="{prefix}{src_slug}/img/{f}.webp" width="800" height="800" '
+    folder, size = "img", 'width="800" height="800"'
+    if any_size(t):  # 直式圖：用縮圖、裁成方形卡片
+        folder, (w, ht) = "thumb", size_of(src_slug, f, "thumb")
+        size = f'width="{w}" height="{ht}" style="object-fit:cover"'
+    return (f'<a class="rel-card" href="{prefix}{t["slug"]}/"><img src="{prefix}{src_slug}/{folder}/{f}.webp" {size} '
             f'loading="lazy" decoding="async" alt="{esc(t["short"])}範例圖"><span>{t["emoji"]} {esc(t["short"])}</span></a>')
 
 
 def related(topic):
     cards = "\n      ".join(rel_card(TOPIC_BY_SLUG[s], R) for s in topic["related"])
     others = [TOPIC_BY_SLUG[s] for s in topic.get("more_extra", [])]  # 獨立頁（SOLO_TOPICS）不會自動列出，要列的主題頁自己指定
-    others += [t for t in TOPICS if t["slug"] not in topic["related"] and t["slug"] != topic["slug"]]
+    if topic.get("more_only"):
+        others = [TOPIC_BY_SLUG[s] for s in topic["more_only"]]
+    else:
+        others += [t for t in TOPICS if t["slug"] not in topic["related"] and t["slug"] != topic["slug"]]
     more = "、".join(f'<a href="{R}{t["slug"]}/">{esc(t["short"])}</a>' for t in others)
     return f'''  <section id="related">
     <h2>相關主題</h2>
@@ -253,7 +325,7 @@ def extra_cny(topic):
 def render(topic):
     secs = topic["sections"]
     jump = "".join(f'<li><a href="#{s["id"]}">{esc(s["h2"])}</a></li>'
-                   for s in topic.get("info", []) + secs + ([topic["wish_groups"]] if topic.get("wish_groups") else []))
+                   for s in topic.get("info", []) + secs + wish_groups_of(topic))
     par = TOPIC_BY_SLUG.get(topic.get("parent"))
     mid = (f'<a href="{R}{par["slug"]}/">{esc(par["crumb"])}</a><span aria-hidden="true">›</span>' if par else "")
     back = (f'\n  <p class="back-hub">← 回到<a href="{R}{par["slug"]}/">{esc(par["short"])}</a>（過年每一天的祝福圖、日期一覽）</p>' if par else "")
@@ -262,10 +334,19 @@ def render(topic):
     hero = (f'<div class="almanac-hero"><img src="{esc(visual["hero"])}" width="1536" height="512" '
             'fetchpriority="high" decoding="async" alt="晨光中的水彩陽台花園，綠繡眼停在欄杆上，遠方是青山與村落">'
             if visual.get("hero") else "")
+    if visual.get("hero_size"):  # 自己的 hero：<picture> 手機換另一張裁切
+        mf, mw, mh = visual["hero_mobile"]
+        w, ht = visual["hero_size"]
+        hero = (f'<div class="{visual["hero_class"]}"><picture><source media="(max-width: 720px)" srcset="{mf}" width="{mw}" height="{mh}">'
+                f'<img src="{visual["hero"]}" width="{w}" height="{ht}" fetchpriority="high" decoding="async" alt="{esc(visual["hero_alt"])}"></picture>'
+                f'<div class="hero-words">{visual.get("hero_sub", "")}')
     hero_end = ('<svg class="morning-sun" aria-hidden="true" viewBox="0 0 80 80" fill="none">'
                 '<circle cx="40" cy="40" r="15" fill="#FFD36B"/>'
                 '<path d="M40 4v10m0 52v10M4 40h10m52 0h10M14 14l7 7m38 38 7 7M14 66l7-7m38-38 7-7" '
                 'stroke="#F4BB4F" stroke-width="5" stroke-linecap="round"/></svg></div>' if hero else "")
+    if visual.get("hero_size"):
+        hero_end = "</div></div>"
+    hint = topic.get("copy", {}).get("save_hint", SAVE_HINT)
     out = [f'''<main id="main" class="subpage topic" data-slug="{topic["slug"]}">
 <div class="wrap">
   <nav class="crumbs" aria-label="麵包屑"><a href="{HOME}">早安圖王</a><span aria-hidden="true">›</span>{mid}<span aria-current="page">{esc(topic["crumb"])}</span></nav>
@@ -283,18 +364,19 @@ def render(topic):
     out.append(info(topic))
     first = True
     for i, s in enumerate(secs):
-        pics = "\n      ".join(pic(topic, f, t, d, eager=(first and j == 0 and not visual))
+        pics = "\n      ".join(pic(topic, f, t, d, eager=(first and j == 0 and not visual), sec=s)
                                for j, (f, t, _, d, *_) in enumerate(x for x in s["images"] if has_img(topic, x[0])))
         first = False
-        out.append(f'''  <section id="{s["id"]}">
+        cls = f' class="{s["cls"]}"' if s.get("cls") else ""
+        trust = "" if any_size(topic) and i else "\n      " + trust_line("tl-grid")
+        box = wishes(s["wishes"]) + "\n" if s.get("wishes") else ""
+        out.append(f'''  <section id="{s["id"]}"{cls}>
     <h2>{esc(s["h2"])}</h2>
     <p>{s["intro"]}</p>
-{SAVE_HINT if i == 0 else ""}    <div class="pic-grid">
-      {pics}
-      {trust_line("tl-grid")}
+{hint if i == 0 else ""}    <div class="pic-grid">
+      {pics}{trust}
     </div>
-{wishes(s["wishes"])}
-  </section>
+{box}  </section>
 ''')
         if i == 0:
             out.append(cta(topic, "top"))
@@ -302,7 +384,7 @@ def render(topic):
     out.append(after_save(topic))
     if topic["slug"] == "generator":
         out.append(extra_generator())
-    out.append(SAVE)
+    out.append(topic.get("save_html", SAVE))
     out.append(cta(topic, "bottom"))
     out.append(faq(topic))
     out.append(related(topic))

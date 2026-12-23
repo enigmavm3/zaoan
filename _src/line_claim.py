@@ -5,7 +5,8 @@
   還不是好友的人，LINE 會先請他加好友，加完進聊天室、輸入框已帶好預填文字，按送出 → 機器人回那張圖
 - 預填文字：領圖：{圖上的字}（{slug}/{name}）——全形冒號與括號；圖上的字＝topics.py 原文（空白是半形）；
   slug＝主題頁資料夾名，name＝圖檔主檔名，兩者只有小寫英數與連字號
-- 每張 {slug}/img/{name}.webp 旁要有同名 {name}.jpg（JPEG、800×800、品質 88、RGB；LINE 圖片訊息只收 JPEG／PNG），
+- 每張 {slug}/img/{name}.webp 旁要有同名 {name}.jpg（JPEG、800×800、品質 88、RGB；LINE 圖片訊息只收 JPEG／PNG；
+  visual 有寫 any_size 的頁（聖誕桌布）不限方形，尺寸和 .webp 一樣），
   線上網址 https://triplehai.com/zaoan/{slug}/img/{name}.jpg
 """
 import html as htmlmod
@@ -41,7 +42,7 @@ def ensure_jpgs(topics, site_dir, images_of):
             webp, jpg = os.path.join(d, f + ".webp"), os.path.join(d, f + ".jpg")
             if not (os.path.exists(jpg) and os.path.getmtime(jpg) >= os.path.getmtime(webp)):
                 with Image.open(webp) as im:
-                    assert im.size == (SIZE, SIZE), (webp, im.size)
+                    assert t.get("visual", {}).get("any_size") or im.size == (SIZE, SIZE), (webp, im.size)
                     im.convert("RGB").save(jpg, "JPEG", quality=QUALITY, optimize=True)  # baseline，不用 progressive
                 made += 1
             count += 1
