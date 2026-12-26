@@ -477,7 +477,7 @@ document.addEventListener('click', function (e) {
     return "".join(out)
 
 
-HOT_FIRST = ["christmas"]  # 首頁主打：排在「熱門主題」最前面（節日過了就換），其餘照 topics.py 的順序
+HOT_FIRST = ["new-year", "chinese-new-year", "christmas"]  # 首頁主打：排在「熱門主題」最前面（節日過了就換），其餘照 topics.py 的順序
 
 
 def hot_topics():
@@ -487,7 +487,7 @@ def hot_topics():
     return f'''  <section class="sec" id="topics">
     <div class="sec-head">
       <div class="sec-eyebrow">熱門主題</div>
-      <h2 class="sec-title">聖誕、冬至、過年……<br><span class="red">當季祝福圖</span>先看看</h2>
+      <h2 class="sec-title">元旦、過年、生日……<br><span class="red">當季祝福圖</span>先看看</h2>
       <p class="sec-sub">節慶、早安、晚安、生日都有，每個主題十幾到五十多張範例圖，還有可以直接複製的祝福語；喜歡哪一張，加 LINE 好友就送你。</p>
     </div>
     <div class="rel-grid hot">
