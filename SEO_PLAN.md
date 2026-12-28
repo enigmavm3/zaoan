@@ -97,6 +97,13 @@
   - 頁面放 `SOLO_TOPICS`，樣式在 `christmas-wallpaper/christmas-wallpaper.css`；圖不是 800×800，`thumb/` 是頁面顯示用的縮圖，領圖送的是 `img/` 原尺寸 JPG
   - 入口：首頁熱門主題下方文字連結、christmas 頁「更多」、llms.txt、sitemap
 
+## 觀微閣導流測試（2026-12-29，分支 `guanwei-cross-link`，未上線）
+
+- 元旦與過年六頁（new-year、chinese-new-year、cny-eve、cny-day1、caishen、kaigong）在頁尾加好友 CTA 之後多一塊「2027 感情運勢，想看看嗎？」，直接連到觀微閣的 LINE；`_src/topic_page.py` 的 `guanwei()`
+- 上線前要填 `GUANWEI_LINE`：觀微閣 LINE 後台為早安圖王新建的加好友追蹤網址。空字串時整塊不輸出
+- 看數字：看到與點擊＝GA4 `cross_promo_view`、`cross_promo_click`（`promo`＝guanwei，`page`＝哪一頁）；新好友＝觀微閣 LINE 後台「分析 › 好友 › 加入管道」。`add_friend_click` 不含這些點擊
+- 撤下：`GUANWEI_LINE` 改回空字串再 build
+
 ## 頁面清單
 
 | # | 網址 | 主關鍵字 | title 年份 | 範例圖 | 狀態 |

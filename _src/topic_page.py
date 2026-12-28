@@ -186,6 +186,44 @@ def after_save(topic):
 '''
 
 
+# 觀微閣導流測試（2026-12-29，負責人同意）：只放元旦與過年六頁，放在頁尾加好友 CTA 之後，不搶早安圖王自己的按鈕。
+# GUANWEI_LINE＝LINE 後台（觀微閣帳號）為「早安圖王」建的加好友追蹤網址，後台才分得出從這裡來的新好友；
+# 空字串＝整塊不輸出。不要填官網那條 lin.ee/ueernl6，會和官網來的人混在一起。
+GUANWEI_LINE = os.environ.get("GUANWEI_LINE", "")
+GUANWEI_SLUGS = ("new-year", "chinese-new-year", "cny-eve", "cny-day1", "caishen", "kaigong")
+
+
+def guanwei(topic):
+    """GA4：cross_promo_view（區塊過半進入畫面，每次開頁記一次）、cross_promo_click；都帶 promo 與 page。
+    lin.ee 不在 add_friend_click 的選擇器內，早安圖王自己的加好友數字不受影響。"""
+    if not GUANWEI_LINE or topic["slug"] not in GUANWEI_SLUGS:
+        return ""
+    return f'''  <aside class="guanwei" id="guanwei" aria-labelledby="guanwei-title">
+    <p class="gw-tag">同公司的另一個服務：觀微閣</p>
+    <h2 id="guanwei-title"><span>2027 感情運勢，</span><span>想看看嗎？</span></h2>
+    <p>觀微閣的「北辰老師」是 AI 命理師，不是真人。加 LINE 好友、填好生日，再打「<b>我 2027 年的感情運勢</b>」就能問。新朋友免費問 5 次，不用綁卡。</p>
+    <a class="gw-btn" href="{esc(GUANWEI_LINE)}" rel="noopener">加觀微閣 LINE，免費問</a>
+    <p class="gw-note">這是另一個 LINE 帳號，和早安圖王的點數分開。命理內容僅供參考。</p>
+  </aside>
+  <script>
+  (function () {{
+    var box = document.getElementById('guanwei');
+    function send(name) {{
+      if (window.gtag) gtag('event', name, {{promo: 'guanwei', page: location.pathname, transport_type: 'beacon'}});
+    }}
+    box.querySelector('.gw-btn').addEventListener('click', function () {{ send('cross_promo_click'); }});
+    if (!window.IntersectionObserver) return;
+    var io = new IntersectionObserver(function (es) {{
+      if (!es.some(function (e) {{ return e.isIntersecting; }})) return;
+      io.disconnect();
+      send('cross_promo_view');
+    }}, {{threshold: 0.5}});
+    io.observe(box);
+  }})();
+  </script>
+'''
+
+
 def faq(topic):
     items = []
     for i, (q, ans) in enumerate(topic["faq"]):
@@ -386,6 +424,7 @@ def render(topic):
         out.append(extra_generator())
     out.append(topic.get("save_html", SAVE))
     out.append(cta(topic, "bottom"))
+    out.append(guanwei(topic))
     out.append(faq(topic))
     out.append(related(topic))
     out.append('''</div>

@@ -725,6 +725,16 @@ td.num { font-family: var(--serif); font-weight: 900; font-size: 22px; color: va
 .topic-cta p { margin: 0 0 16px; }
 .topic-cta .cta-more { margin: 16px 0 0; font-size: 18px; }
 .note-free { margin-top: 12px; }
+/* 觀微閣導流區塊：紫色細框，和早安圖王的紅框、綠按鈕分開，避免被當成同一個帳號 */
+.guanwei { margin: 0 auto 44px; padding: 26px 24px; border-radius: 20px; text-align: center; background: var(--card); box-shadow: inset 0 0 0 2px #6b4a8c; }
+.guanwei .gw-tag { margin: 0 0 6px; font-size: 17px; font-weight: 700; color: #5a3a7a; }
+.doc .guanwei h2 { display: block; margin: 0 0 10px; padding: 0; border: 0; font-size: 25px; line-height: 1.4; text-wrap: balance; }
+.guanwei h2 span { display: inline-block; }
+.guanwei p { margin: 0 0 16px; text-wrap: pretty; }
+.gw-btn { display: inline-flex; align-items: center; justify-content: center; min-height: 54px; padding: 10px 28px; border-radius: 999px; background: #5a3a7a; color: #fff; font-size: 20px; font-weight: 700; text-decoration: none; }
+.gw-btn:hover { background: #472c63; color: #fff; }
+.gw-btn:focus-visible { outline: 3px solid var(--gold-bright); outline-offset: 3px; }
+.guanwei .gw-note { margin: 14px 0 0; font-size: 17px; color: var(--ink-soft); }
 /* 主題頁：第一個圖區上方的存圖小提示、長按存圖後才出現的加好友提示 */
 .save-hint {
   margin: 14px 0 0; padding: 12px 18px; border-radius: 14px; line-height: 1.7;
