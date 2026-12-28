@@ -189,7 +189,7 @@ def after_save(topic):
 # 觀微閣導流測試（2026-12-29，負責人同意）：只放元旦與過年六頁，放在頁尾加好友 CTA 之後，不搶早安圖王自己的按鈕。
 # GUANWEI_LINE＝LINE 後台（觀微閣帳號）為「早安圖王」建的加好友追蹤網址，後台才分得出從這裡來的新好友；
 # 空字串＝整塊不輸出。不要填官網那條 lin.ee/ueernl6，會和官網來的人混在一起。
-GUANWEI_LINE = os.environ.get("GUANWEI_LINE", "")
+GUANWEI_LINE = "https://lin.ee/U6znl52"
 GUANWEI_SLUGS = ("new-year", "chinese-new-year", "cny-eve", "cny-day1", "caishen", "kaigong")
 
 
