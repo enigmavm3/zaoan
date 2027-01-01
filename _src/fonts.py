@@ -48,13 +48,17 @@ def page_chars(html_pages):
     return {c for c in chars if not c.isspace() or c == " "}
 
 
-def build(html_pages, used):
-    """回傳 @font-face CSS；用到的檔名加進 used（全部切完後交給 clean 刪掉沒用到的）。"""
+def build(html_pages, used, skip="", only=""):
+    """回傳 @font-face CSS；用到的檔名加進 used（全部切完後交給 clean 刪掉沒用到的）。
+    skip：這幾個字不切進去。only：只切這幾個字，並用 unicode-range 疊在原本的字型上面（既有頁後來多了新字時用，原本的字型檔名才不會變）。"""
     from fontTools import subset
     os.makedirs(OUT_DIR, exist_ok=True)
-    text = "".join(sorted(page_chars(html_pages)))
+    text = only or "".join(sorted(page_chars(html_pages) - set(skip)))
+    urange = ";unicode-range:" + ",".join(f"U+{ord(c):X}" for c in sorted(only)) if only else ""
     css = []
     for family, weight, key, param in FACES:
+        if only and key.startswith("brush"):
+            continue
         opts = subset.Options()
         opts.flavor = "woff2"
         opts.layout_features = ["*"]
@@ -73,7 +77,7 @@ def build(html_pages, used):
         if not os.path.exists(path):
             open(path, "wb").write(data)
         css.append(f"@font-face{{font-family:\"{family}\";font-style:normal;font-weight:{weight};"
-                   f"font-display:swap;src:url(fonts/{fn}) format(\"woff2\")}}")
+                   f"font-display:swap;src:url(fonts/{fn}) format(\"woff2\"){urange}}}")
     return "\n".join(css)
 
 

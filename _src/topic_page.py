@@ -8,6 +8,7 @@
   kicker＝h1 下面的小字、nav_title＝選單標題、lead_after＝選單後面的段落；圖仍是 800×800，同時寫 any_size=True 用它的縮圖
 - copy＝這頁自己的 cta_title／cta_text／cta_more／save_hint／after_save；save_html＝整段取代「怎麼存圖」；more_only＝「更多」只列這幾頁
 - sections 的 noun（alt 開頭）、cls（class）、sizes（srcset 用）、lead_sizes（這區第一張特別大時用）；wishes 可省略
+- poems＝圖上詩句的出處表（放在 wish_groups 前面）；alt_tail＝alt 的句尾，{} 換成圖上的字
 - wish_groups 可以是 list（好幾段）；句子寫成 (英文, 中文) 時只複製英文；how＝句子前面的 HTML
 """
 import functools
@@ -80,6 +81,8 @@ def ensure_thumbs(topic):
 
 
 def alt_of(topic, desc, text, f=None, noun=None):
+    if topic.get("alt_tail"):  # 這頁自己的 alt 句尾，{}＝圖上的字（第一個空白換成逗號）
+        return f"{noun}：{desc}" + topic["alt_tail"].format(text.replace(" ", "，", 1))
     if noun:
         return f"{noun}：{desc}" + ("" if f in topic.get("no_text", ()) else f"，圖上寫著「{text}」")
     return f"{topic['crumb']}範例：{desc}，寫著「{text.replace(' ', '　')}」"
@@ -114,7 +117,8 @@ def pic(topic, f, t, d, eager=False, sec=None, lead=False):
         tg = f' <span class="pic-tag {tg[0]}">{esc(tg[1])}</span>' if tg else ""
         if topic.get("tip", {}).get(f):  # 選填：淺色桌布的提醒，連到下面改時鐘顏色的說明
             tg += f' <a class="pic-tip" href="#clock">{esc(topic["tip"][f])}</a>'
-        return (f'<div class="pic"><figure><img src="img/{f}.webp" srcset="thumb/{f}.webp {tw}w, img/{f}.webp {w}w" sizes="{sizes}" '
+        pid = f' id="pic-{f}"' if topic.get("poems") else ""  # 詩句出處那一區點了會跳到圖
+        return (f'<div class="pic"{pid}><figure><img src="img/{f}.webp" srcset="thumb/{f}.webp {tw}w, img/{f}.webp {w}w" sizes="{sizes}" '
                 f'width="{w}" height="{ht}" loading="lazy" decoding="async" alt="{esc(alt_of(topic, d, t, f, sec["noun"]))}">'
                 f'<figcaption>{esc(cap)}{tg}</figcaption></figure>{pic_line(topic, f, t)}</div>')
     load = 'fetchpriority="high"' if eager else 'loading="lazy"'
@@ -159,6 +163,22 @@ def wish_section(topic):
   </section>
 '''
     return out
+
+
+def poems(topic):
+    """圖上的詩句出自哪裡（質感早安圖）：poems＝dict(id, h2, intro, rows=[(圖檔名, 詩句, 出處)])；點詩句跳到那張圖。沒有就不輸出。"""
+    z = topic.get("poems")
+    if not z:
+        return ""
+    lis = "\n".join(f'      <li><a href="#pic-{f}">{esc(line)}</a><span>{esc(src)}</span></li>' for f, line, src in z["rows"])
+    return f'''  <section id="{z["id"]}">
+    <h2>{esc(z["h2"])}</h2>
+    <p>{z["intro"]}</p>
+    <ul class="poem-list">
+{lis}
+    </ul>
+  </section>
+'''
 
 
 def cta(topic, where):
@@ -387,10 +407,14 @@ def h2_html(topic, h2):
 
 def og_of(topic, base):
     """分享預覽圖：有 visual.hero_pic 的頁用自己那張（800×800 的 jpg），其他頁回 None＝全站共用那張。"""
-    f = topic.get("visual", {}).get("hero_pic")
+    v = topic.get("visual", {})
+    own = v.get("og")  # (檔名, 寬, 高, 圖檔名)：另外做好的 1200×630，alt 用那張圖的
+    f = own[3] if own else v.get("hero_pic")
     if not f or not has_img(topic, f):
         return None
     s, (_, t, _, d, *_) = next((s, x) for s in topic["sections"] for x in s["images"] if x[0] == f)
+    if own:
+        return f'{base}{topic["slug"]}/{own[0]}', own[1], own[2], esc(alt_of(topic, d, t, f, s["noun"]))
     return f'{base}{topic["slug"]}/img/{f}.jpg', 800, 800, esc(alt_of(topic, d, t, f, s["noun"]))
 
 
@@ -410,6 +434,12 @@ def room_head(topic):
         s, (f, t, _, d, *_) = next((s, x) for s in topic["sections"] for x in s["images"] if x[0] == v["hero_pic"])
         hero = (f'\n  <a class="hall-hero" href="#{s["id"]}"><img src="img/{f}.webp" srcset="thumb/{f}.webp {size_of(topic["slug"], f, "thumb")[0]}w, img/{f}.webp {size_of(topic["slug"], f)[0]}w" '
                 f'sizes="(max-width: 860px) 88vw, 480px" width="800" height="800" fetchpriority="high" decoding="async" alt="{esc(alt_of(topic, d, t, f, s["noun"]))}"></a>')
+    if v.get("hero_pics"):  # 封面放好幾張（質感早安圖），每張跳到自己那一區
+        cells4 = []
+        for f4 in v["hero_pics"]:
+            s, (f, t, _, d, *_) = next((s, x) for s in topic["sections"] for x in s["images"] if x[0] == f4)
+            cells4.append(f'<a href="#{s["id"]}"><img src="thumb/{f}.webp" width="600" height="600" fetchpriority="high" decoding="async" alt="{esc(alt_of(topic, d, t, f, s["noun"]))}"></a>')
+        hero = '\n  <div class="cover-pics">' + "".join(cells4) + "</div>"
     return (f'<h1>{topic.get("h1_html") or esc(topic["h1"])}</h1>\n  <p class="kicker">{esc(v["kicker"])}</p>{hero}\n  '
             + "\n  ".join(f'<p class="lead">{p}</p>' for p in topic["lead"])
             + f'\n  <nav class="hall-plan" aria-labelledby="plan-title">\n    <p id="plan-title">{esc(v["nav_title"])}</p>\n    <ul>\n'
@@ -510,6 +540,7 @@ def render(topic):
         if i == 0:
             out.append(cta(topic, "top"))
     out.append(biz(topic))
+    out.append(poems(topic))
     out.append(wish_section(topic))
     out.append(after_save(topic))
     if topic["slug"] == "generator":
@@ -609,7 +640,7 @@ document.addEventListener('click', function (e) {
     return "".join(out)
 
 
-HOT_FIRST = ["new-year", "chinese-new-year", "cny-art", "christmas"]  # 首頁主打：排在「熱門主題」最前面（節日過了就換），其餘照 topics.py 的順序
+HOT_FIRST = ["new-year", "chinese-new-year", "cny-art", "morning-art", "christmas"]  # 首頁主打：排在「熱門主題」最前面（節日過了就換），其餘照 topics.py 的順序
 
 
 def hot_topics():

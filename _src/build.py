@@ -151,8 +151,12 @@ used_fonts = set()
 solo = {t["slug"] + "/index.html" for t in SOLO_TOPICS}
 # 既有頁後來補上、用到新字的段落標 class="own-font"：共用那份不算這一段，只有這一頁自己切一份（2027-01-01 服務條款補一條；其他頁的字型檔名才不會跟著換）
 no_own = lambda h: re.sub(r'<(\w+) class="own-font">[\s\S]*?</\1>', "", h)
-shared_css = fonts.build([no_own(h) for f, h in built.items() if f not in solo], used_fonts)
-font_css = {f: fonts.build([h], used_fonts) if f in solo or no_own(h) != h else shared_css for f, h in built.items()}
+# 既有頁多出來的新字（「質」＝質感早安圖的連結）：不放進共用那份，只有用到的頁多載一個幾百位元組的小字型檔
+LATE = "質"
+shared_css = fonts.build([no_own(h) for f, h in built.items() if f not in solo], used_fonts, skip=LATE)
+late_css = "\n" + fonts.build([], used_fonts, only=LATE)
+has_late = lambda h: bool(set(LATE) & fonts.page_chars([h]))
+font_css = {f: fonts.build([h], used_fonts) if f in solo or no_own(h) != h else shared_css + (late_css if has_late(h) else "") for f, h in built.items()}
 fonts.clean(used_fonts)
 
 
