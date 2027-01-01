@@ -636,7 +636,7 @@ dict(
            "恭賀新禧，祝您新的一年吉祥如意、心想事成。"]),
   dict(id="eve", h2="除夕圍爐圖", intro="除夕（2 月 5 日）晚上圍爐，祝福全家團圓、年年有餘。更多請看<a href=\"../cny-eve/\">除夕早安圖</a>。",
    images=[
-    ("cny-eve-01", "除夕快樂 闔家團圓", "a round table full of Chinese New Year dishes with a hot pot in the center, red lanterns, no people", "擺滿年菜與火鍋的圓桌"),
+    ("cny-eve-01", "除夕快樂 全家團圓", "a round table full of Chinese New Year dishes with a hot pot in the center, red lanterns, no people", "擺滿年菜與火鍋的圓桌"),
     ("cny-eve-02", "圍爐團圓", "a steaming hot pot surrounded by plates of food on a red tablecloth, warm festive light", "熱騰騰的圍爐火鍋"),
     ("cny-eve-03", "年年有餘", "a whole steamed fish on a festive plate with red decorations and gold coins", "一整條蒸魚象徵年年有餘"),
     ("cny-eve-04", "除夕平安", "red lanterns glowing at night over a traditional Taiwanese courtyard house, festive", "夜裡紅燈籠高掛的三合院"),
