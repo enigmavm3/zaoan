@@ -2,6 +2,7 @@ import datetime, html as htmlmod, json, os, re, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 os.chdir(os.path.dirname(os.path.abspath(__file__)))
 from parts import *
+import ab_mark
 import fonts
 import topic_page
 from topics import TOPICS, SOLO_TOPICS, TOPIC_BY_SLUG
@@ -153,7 +154,7 @@ fonts.clean(used_fonts)
 
 
 def content_part(s):
-    return s.split("<body", 1)[-1] if s else ""
+    return ab_mark.strip(s).split("<body", 1)[-1] if s else ""  # 開關 A/B 測試不算內容改變
 
 
 # sitemap lastmod：只有 <body> 內容真的變了才更新日期
@@ -194,4 +195,11 @@ probs = [p for t in ALL_TOPICS for p in line_claim.verify(t, built[t["slug"] + "
 for p in probs:
     print("ERROR 領圖連結", p)
 assert not probs, "領圖連結有問題"
+# 圖右下角小字的 A/B 測試：補印字版 img-m/（ab_mark.py；AB_MARK_PAGES 清空就整個關掉）
+n_mark, mark_bytes, made, skips = ab_mark.ensure_marked(ALL_TOPICS, OUT, topic_page.images_of)
+print(f"A/B 印字版：{n_mark} 張、共 {mark_bytes / 1048576:.1f} MB（這次新產生 {made} 張；排除 {len(skips)} 張 {' '.join(skips)}）")
+probs = [p for t in ALL_TOPICS for p in ab_mark.verify(t, built[t["slug"] + "/index.html"], OUT, topic_page.images_of)]
+for p in probs:
+    print("ERROR A/B 印字版", p)
+assert not probs, "A/B 印字版有問題"
 print('ok')
