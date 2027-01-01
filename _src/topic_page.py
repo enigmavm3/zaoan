@@ -170,7 +170,8 @@ def poems(topic):
     z = topic.get("poems")
     if not z:
         return ""
-    lis = "\n".join(f'      <li{chr(32) + chr(99) + "lass=" + chr(34) + "has-note" + chr(34) if note else ""}><a href="#pic-{f}">{esc(line)}</a><span>{esc(src)}{"<br>" + esc(note[0]) if note else ""}</span></li>' for f, line, src, *note in z["rows"])
+    wide = ' class="has-note"'  # 有補充說明的那格放寬（天冷質感圖的「狸奴」）
+    lis = "\n".join(f'      <li{wide if note else ''}><a href="#pic-{f}">{esc(line)}</a><span>{esc(src)}{"<br>" + esc(note[0]) if note else ""}</span></li>' for f, line, src, *note in z["rows"])
     return f'''  <section id="{z["id"]}">
     <h2>{esc(z["h2"])}</h2>
     <p>{z["intro"]}</p>
