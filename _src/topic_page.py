@@ -351,6 +351,7 @@ def extra_cny(topic):
       </table>
     </div>
     <p>初五迎財神可以傳<a href="{R}caishen/">初五迎財神圖片</a>，或<a href="{R}deity/#caishen">財神早安圖</a>。實際放假日以行政院人事行政總處公告為準。</p>
+    <p>2 月 20 日（星期六）是元宵節，要找圖請看<a href="{R}yuanxiao/">元宵節祝福圖</a>。</p>
   </section>
 
   <section id="days">
