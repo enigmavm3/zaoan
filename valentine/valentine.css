@@ -1,0 +1,139 @@
+/* 只有「情人節圖片」頁（body.love-page）載入；共用的 style.css 不動。
+   版面＝一封信和一本集郵冊：每一區是一個打開的信封（上面米色信紙寫著要傳給誰，下面是信封的顏色），圖做成有齒孔的郵票。
+   顏色只有信紙米色、酒紅、金，加上四個信封色；張數變多也排得滿（la／lb／lc＝張數除以三的餘數，page.py 算好）。 */
+.love-page {
+  --paper: #fbf3e5; --ink: #33121c; --ink-soft: #62424a; --wine: #6d1330; --gold: #c8953a; --rule: #e0cfb6; --card: #fffaf0; --red: #6d1330; --red-deep: #4d0b21;
+  --pad: max(28px, calc(50% - 590px)); --stripe: repeating-linear-gradient(-45deg, var(--wine) 0 18px, var(--paper) 18px 30px, var(--gold) 30px 48px, var(--paper) 48px 60px);
+  /* 郵票齒孔：四邊各一排半圓，孔距 24、孔徑 12 */
+  --stamp: linear-gradient(#000 0 0) center / calc(100% - 12px) calc(100% - 12px) no-repeat,
+    radial-gradient(circle at 50% 0, #0000 5.6px, #000 6.2px) top / 24px 6.5px round no-repeat, radial-gradient(circle at 50% 100%, #0000 5.6px, #000 6.2px) bottom / 24px 6.5px round no-repeat,
+    radial-gradient(circle at 0 50%, #0000 5.6px, #000 6.2px) left / 6.5px 24px no-repeat round, radial-gradient(circle at 100% 50%, #0000 5.6px, #000 6.2px) right / 6.5px 24px no-repeat round;
+  background: var(--paper); color: var(--ink); font-size: 19px; line-height: 1.85;
+}
+.love-page::before { display: none; }
+.love-page .to-couple { --env: #6d1330; } .love-page .to-love { --env: #17463b; } .love-page .to-friends { --env: #b23f2c; } .love-page .to-family { --env: #4b2748; }
+.love-page .topbar { background: var(--paper); border-bottom: 0; backdrop-filter: none; }
+.love-page .seal { box-shadow: none; }
+.love-page .topic > .wrap { max-width: none; padding-inline: var(--pad); }
+.love-page .crumbs { padding-top: 12px; }
+
+/* 頁首：信封正面。左邊寫字，右上角貼一張大郵票、蓋郵戳 */
+.love-page .topic .page-head { position: relative; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 470px); grid-template-rows: auto auto auto 1fr auto; column-gap: 84px; padding-top: 40px; padding-bottom: 0; text-align: left; }
+.love-page .page-head > * { grid-column: 1; }
+.love-page .page-head h1 { margin: 18px 0 0; font-size: clamp(60px, 10.4vw, 150px); line-height: 1.08; letter-spacing: .01em; color: var(--wine); }
+.love-page .page-head h1 span { display: block; white-space: nowrap; }
+.love-page .page-head h1::after { display: none; }
+.love-page .page-head p { max-width: 28em; margin: 0; font-size: 19px; color: var(--ink); }
+.love-page .page-head .kicker { margin: 22px 0 24px; font-family: var(--serif); font-weight: 700; font-size: 25px; line-height: 1.5; color: var(--wine); }
+.love-page .page-head .lead-after { margin-top: 14px; }
+.love-page .page-head .hall-hero { position: relative; grid-column: 2; grid-row: 1 / 5; align-self: start; display: block; filter: drop-shadow(0 2px 2px rgba(51, 18, 28, .25)) drop-shadow(0 16px 24px rgba(51, 18, 28, .22)); transform: rotate(2deg); }
+.hall-hero img, .love-page .pic img, .love-page .hall-plan img { display: block; width: 100%; height: auto; aspect-ratio: 1; padding: 18px; border-radius: 0; background: #fffdf8; -webkit-mask: var(--stamp); mask: var(--stamp); }
+/* 郵戳：只有圈和波浪線，不寫字 */
+.love-page .hall-hero::after { content: ""; position: absolute; left: -124px; bottom: 34px; width: 210px; height: 104px; opacity: .72; transform: rotate(-9deg); background:
+  radial-gradient(circle at 52px 52px, #0000 31px, var(--wine) 31.6px 33.4px, #0000 34px 45px, var(--wine) 45.6px 48.4px, #0000 49px) no-repeat,
+  url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='104' height='104' fill='none' stroke='%236d1330' stroke-width='2.6'%3E%3Cpath d='M0 28q13-9 26 0t26 0 26 0 26 0M0 44q13-9 26 0t26 0 26 0 26 0M0 60q13-9 26 0t26 0 26 0 26 0M0 76q13-9 26 0t26 0 26 0 26 0'/%3E%3C/svg%3E") 106px 0 no-repeat; }
+.hall-hero:focus-visible { outline: 4px solid var(--gold); outline-offset: 6px; border-radius: 0; }
+
+/* 選單：四張小郵票 */
+.love-page .page-head .hall-plan { grid-column: 1 / -1; grid-row: 5; margin-top: 52px; padding: 30px 0 46px; border-top: 2px solid var(--wine); }
+.love-page .page-head .hall-plan p { max-width: none; margin: 0 0 16px; font-family: var(--serif); font-weight: 900; font-size: 24px; color: var(--wine); }
+.hall-plan ul { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; }
+.hall-plan a { display: flex; align-items: center; gap: 18px; height: 100%; padding: 14px 16px; background: var(--env); color: #fff; text-decoration: none; }
+.love-page .hall-plan img { flex: none; width: 96px; height: 96px; padding: 9px; }
+.hall-plan b { font-family: var(--serif); font-weight: 900; font-size: 22px; line-height: 1.35; }
+.hall-plan b span { display: inline-block; }
+.hall-plan a:hover { color: #fff; } .hall-plan a:hover b { text-decoration: underline; text-decoration-color: var(--gold); text-decoration-thickness: 4px; text-underline-offset: 6px; }
+.hall-plan a:focus-visible { outline: 4px solid var(--gold); outline-offset: 3px; border-radius: 0; }
+
+/* 每一區：上面信紙、下面打開的信封 */
+.love-page .doc.wide { max-width: none; padding: 0; }
+.love-page .doc.wide > * { max-width: none; }
+.love-page .doc > section { margin: 0; padding: 80px var(--pad); scroll-margin-top: 66px; background: var(--paper); }
+.love-page .doc h2 { display: block; margin: 0; padding: 0; border: 0; font-size: 34px; line-height: 1.4; letter-spacing: 0; color: var(--wine); text-wrap: balance; word-break: keep-all; overflow-wrap: anywhere; }
+.love-page .doc > .letter { display: grid; grid-template-columns: minmax(0, 6fr) minmax(0, 5fr); column-gap: 64px; padding-top: 76px; padding-bottom: 20px; }
+.love-page .doc > .letter h2 { font-size: 46px; line-height: 1.25; color: var(--env); }
+.love-page .doc > .letter > p { align-self: end; margin: 0 0 4px; color: var(--ink-soft); text-wrap: pretty; }
+.love-page .doc > .letter > .save-hint { grid-column: 1 / -1; max-width: none; margin: 30px 0 0; padding: 18px 0 0; border: 0; border-top: 1px solid var(--rule); border-radius: 0; background: none; box-shadow: none; color: var(--ink); }
+.love-page .letter .pic-grid { --flap: clamp(44px, 6.4vw, 104px); position: relative; grid-column: 1 / -1; display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 44px 34px; margin: 34px -28px 0; padding: calc(var(--flap) + 48px) 46px 64px; background: var(--env); color: #fff; }
+.love-page .letter .pic-grid::before { content: ""; position: absolute; inset: -1px 0 auto; height: var(--flap); background: var(--paper); clip-path: polygon(0 0, 100% 0, 50% 100%); }
+.love-page .pic { grid-column: span 2; min-width: 0; padding: 0; border: 0; border-radius: 0; background: none; }
+.love-page .pic figure { margin: 0; }
+.love-page .pic figcaption { margin-top: 14px; padding: 0; background: none; color: #fff; font-size: 22px; line-height: 1.45; text-align: left; word-break: keep-all; text-wrap: balance; }
+.love-page .pic-line { display: flex; flex-wrap: wrap; align-items: center; justify-content: flex-start; min-height: 48px; margin: 0; padding: 6px 0; border: 0; font-size: 18px; letter-spacing: 0; text-align: left; color: #fbeedb; }
+.love-page .pic-line b { color: #ffdf9a; } .love-page .pic-line span { text-decoration-color: rgba(255, 223, 154, .55); } .love-page .pic-line:hover { color: #fff; }
+.love-page .pic-line:focus-visible { outline: 3px solid #ffdf9a; outline-offset: 2px; }
+.love-page .pic[id] { scroll-margin-top: 90px; }
+@media (min-width: 861px) {
+  /* 前三張寫死位置：長按跳出的送圖提示插進來時，旁邊兩張才不會被擠走 */
+  .love-page .pic:first-child { grid-column: 1 / 5; grid-row: 1 / 3; }
+  .love-page .pic:nth-child(2 of .pic) { grid-column: 5 / 7; grid-row: 1; } .love-page .pic:nth-child(3 of .pic) { grid-column: 5 / 7; grid-row: 2; }
+  .love-page .pic:first-child img { padding: 24px; }
+  .love-page .pic:first-child figcaption { font-size: 32px; }
+  .love-page .letter:nth-of-type(2n) .pic:first-child { grid-column: 3 / 7; }
+  .love-page .letter:nth-of-type(2n) .pic:nth-child(2 of .pic), .love-page .letter:nth-of-type(2n) .pic:nth-child(3 of .pic) { grid-column: 1 / 3; }
+  .love-page .la .pic:nth-last-child(-n+4 of .pic), .love-page .lb .pic:nth-last-child(-n+2 of .pic) { grid-column: span 3; }
+}
+.love-page .tl-grid { grid-column: 1 / -1; margin: 0; text-align: left; color: #fbeedb; } .love-page .tl-grid * { color: #fbeedb; }
+.love-page .after-save { grid-column: 1 / -1; border-radius: 0; box-shadow: none; background: var(--paper); color: var(--ink); }
+.love-page .after-save .as-thumb { border-radius: 0; box-shadow: none; }
+
+/* 加好友：斜紋邊的信封 */
+.love-page .topic-cta { margin: 48px 0 0; padding: 60px var(--pad); border-radius: 0; box-shadow: none; background: var(--paper); border: 16px solid; border-image: var(--stripe) 16; border-width: 16px 0; }
+.love-page .topic-cta .cta-title { font-size: 32px; color: var(--wine); }
+.love-page .topic-cta p { max-width: 36em; margin-inline: auto; }
+
+/* 圖上的詩句出自哪裡：像信末的附註 */
+.love-page #poems { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 7fr); column-gap: 72px; align-content: start; }
+.love-page #poems > h2, .love-page #poems > p { grid-column: 1; } .love-page #poems > p { margin: 14px 0 0; color: var(--ink-soft); }
+.love-page .poem-list { grid-column: 2; grid-row: 1 / 4; list-style: none; margin: 0; padding: 0; }
+.love-page .poem-list li { display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 22px; margin: 0; padding: 14px 0; border-bottom: 1px dashed var(--gold); font-size: 18px; line-height: 1.6; color: var(--ink-soft); }
+.love-page .poem-list a { display: inline-flex; align-items: center; min-height: 44px; font-family: var(--serif); font-weight: 900; font-size: 23px; color: var(--wine); text-decoration: none; }
+.love-page .poem-list a:hover { text-decoration: underline; text-decoration-color: var(--gold); text-decoration-thickness: 4px; text-underline-offset: 6px; }
+.love-page .poem-list a:focus-visible { outline: 3px solid var(--wine); outline-offset: 2px; }
+
+/* 祝福語：橫格信紙 */
+.love-page #wishes { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 40px; background: #f0dcc6; }
+.love-page #wishes > h2, .love-page #wishes > p { grid-column: 1 / -1; margin: 0; } .love-page #wishes > p { max-width: 38em; margin-top: -28px; }
+.love-page .wish-box { margin: 0; padding: 30px 32px 22px; border-radius: 0; background: #fffdf8; box-shadow: inset 0 6px 0 var(--wine); }
+.love-page .wish-box:nth-of-type(2) { box-shadow: inset 0 6px 0 #17463b; } .love-page .wish-box:nth-of-type(3) { box-shadow: inset 0 6px 0 #b23f2c; } .love-page .wish-box:nth-of-type(4) { box-shadow: inset 0 6px 0 #4b2748; }
+.love-page .wish-box h3 { margin: 0 0 6px; font-size: 24px; color: var(--ink); }
+.love-page .doc .wish-list li { padding: 14px 0; border-top: 0; border-bottom: 1px solid #e6c9b8; }
+.love-page .copy-btn { border: 1px solid var(--wine); border-radius: 0; background: #fff; color: var(--wine); } .love-page .copy-btn.ok { background: var(--wine); border-color: var(--wine); color: #fff; }
+.love-page #save h2, .love-page #related h2 { margin-bottom: 20px; }
+.love-page .flow li { border-radius: 0; box-shadow: none; border-color: var(--rule); } .love-page .flow li::before { background: var(--wine); }
+.love-page #faq h2, .love-page #faq .faq { max-width: 860px; margin-inline: auto; } .love-page #faq h2 { margin-bottom: 20px; }
+.love-page .faq details { border-radius: 0; border-width: 0 0 1px; border-color: var(--rule); box-shadow: none; background: none; } .love-page .faq .ans { color: var(--ink); }
+.love-page #related { padding-top: 0; } .love-page .rel-card, .love-page .rel-card img { border-radius: 0; } .love-page .rel-card { box-shadow: none; } .love-page .rel-more { margin-top: 24px; }
+.love-page .site-footer { background: #f0dcc6; border-top: 0; }
+
+@media (max-width: 1100px) {
+  .love-page .topic .page-head { column-gap: 40px; } .love-page .letter .pic-grid { gap: 36px 22px; }
+  .love-page .hall-hero::after { left: -40px; bottom: -40px; } .hall-plan ul { grid-template-columns: repeat(2, 1fr); }
+}
+@media (max-width: 860px) {
+  .love-page { --pad: 20px; font-size: 18px; }
+  .love-page .nav a { border-radius: 0; background: #fff; }
+  .love-page .topic .page-head { display: flex; flex-direction: column; padding-top: 4px; }
+  .love-page .page-head h1 { margin-top: 8px; font-size: clamp(58px, 18.5vw, 120px); }
+  .love-page .page-head p { max-width: none; font-size: 18px; } .love-page .page-head .kicker { margin: 12px 0 4px; font-size: 21px; }
+  .love-page .page-head .hall-hero { align-self: center; width: 88%; max-width: 440px; margin: 20px 0 40px; }
+  .love-page .hall-hero::after { left: -18px; bottom: -34px; }
+  .love-page .page-head .hall-plan { align-self: stretch; margin-top: 28px; padding: 22px 0 26px; } .love-page .page-head .hall-plan p { margin-bottom: 12px; font-size: 22px; }
+  .hall-plan ul { gap: 10px; } .hall-plan a { gap: 10px; padding: 9px 8px; } .love-page .hall-plan img { width: 68px; height: 68px; padding: 7px; } .hall-plan b { font-size: 19px; }
+  .love-page .page-head .lead-after { margin: 0; }
+  .love-page .doc > section { padding-top: 52px; padding-bottom: 52px; scroll-margin-top: 0; }
+  .love-page .doc h2 { font-size: 28px; }
+  .love-page .doc > .letter { display: block; padding-top: 52px; padding-bottom: 8px; } .love-page .doc > .letter h2 { font-size: 34px; } .love-page .doc > .letter > p { margin-top: 12px; }
+  .love-page .doc > .letter > .save-hint { margin-top: 20px; padding-top: 16px; }
+  .love-page .letter .pic-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 28px 14px; margin: 24px calc(-1 * var(--pad)) 0; padding: calc(var(--flap) + 24px) var(--pad) 46px; }
+  .love-page .pic { grid-column: auto; } .love-page .pic:first-child { grid-column: 1 / -1; }
+  .love-page .pic:nth-last-child(1 of .pic):nth-child(even of .pic) { grid-column: 1 / -1; }   /* 剩一張就放大，不留空格 */
+  .love-page .pic img { padding: 11px; } .love-page .pic:first-child img { padding: 17px; }
+  .love-page .pic figcaption { margin-top: 10px; font-size: 19px; } .love-page .pic:first-child figcaption, .love-page .pic:nth-last-child(1 of .pic):nth-child(even of .pic) figcaption { font-size: 26px; }
+  .love-page .pic:first-child .pic-line i, .love-page .pic:nth-last-child(1 of .pic):nth-child(even of .pic) .pic-line i { display: inline; }
+  .love-page .topic-cta { padding-block: 44px; } .love-page .topic-cta .cta-title { font-size: 25px; }
+  .love-page .pic[id] { scroll-margin-top: 16px; }
+  .love-page #poems { display: block; } .love-page .poem-list { margin-top: 16px; } .love-page .poem-list a { font-size: 21px; } .love-page .poem-list li { padding: 8px 0 12px; }
+  .love-page #wishes { display: block; } .love-page #wishes > p { margin-top: 10px; } .love-page .wish-box { margin-top: 20px; padding: 24px 18px 14px; }
+  .love-page .doc .wish-list li { flex-direction: row; align-items: center; gap: 12px; } .love-page .copy-btn { align-self: center; padding-inline: 14px; }
+}

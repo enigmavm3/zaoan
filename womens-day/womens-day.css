@@ -1,0 +1,137 @@
+/* 只有「婦女節圖片」頁（body.wday-page）載入；共用的 style.css 不動。
+   版面＝一整面貼滿海報的牆：每一區一條滿版色塊，大圖貼齊畫面邊緣、左右輪流，其他海報上下錯開貼。
+   顏色都從圖裡來：含羞草黃、杏桃、玫瑰粉、薄荷、墨綠。張數變多：nX＝這區張數，page.py 算好。 */
+.wday-page {
+  --ink: #12322f; --ink-soft: #2c4a46; --mimosa: #f7c744; --deep: #0c4644; --rule: #cfd8cf; --card: #fff; --red: #0c4644; --red-deep: #072f2e; --cream: #fdf6e6;
+  --pad: max(28px, calc(50vw - 620px));   /* 用 vw：同一個值要在不同寬的格子裡對得齊 */
+  background: var(--cream); color: var(--ink); font-size: 19px; line-height: 1.85;
+}
+.wday-page::before { display: none; }
+.wday-page .to-mom { --band: #fbb98c; --on: #3b1a10; } .wday-page .to-wife { --band: #f58890; --on: #3a0a17; } .wday-page .to-sisters { --band: #9fcec0; --on: #10322e; } .wday-page .to-work { --band: #0c4644; --on: #fdeecb; }
+.wday-page .topbar { background: var(--mimosa); border-bottom: 0; backdrop-filter: none; }
+.wday-page .seal { box-shadow: none; }
+.wday-page .topic > .wrap { max-width: none; padding-inline: var(--pad); }
+.wday-page .topic > .wrap:first-child { background: var(--mimosa); }
+.wday-page .crumbs { padding-top: 10px; color: var(--ink); } .wday-page .crumbs a { color: var(--ink); }
+
+/* 頁首：含羞草黃，右邊一張海報貼到畫面邊 */
+.wday-page .topic .page-head { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 46vw); grid-template-rows: auto auto auto 1fr auto auto; column-gap: 64px; padding: 0 0 0 var(--pad); text-align: left; background: var(--mimosa); }
+.wday-page .page-head > * { grid-column: 1; }
+.wday-page .page-head h1 { margin: 34px 0 0; font-size: clamp(64px, 10.4vw, 168px); line-height: 1; letter-spacing: -.02em; color: var(--deep); }
+.wday-page .page-head h1 span { display: block; white-space: nowrap; } .wday-page .page-head h1 span + span { margin-top: .08em; }
+.wday-page .page-head h1::after { display: none; }
+.wday-page .page-head p { max-width: 26em; margin: 0; font-size: 19px; color: var(--ink); }
+.wday-page .page-head .kicker { margin: 30px 0 22px; font-weight: 900; font-size: 24px; line-height: 1.5; color: var(--deep); }
+.wday-page .page-head .hall-hero { grid-column: 2; grid-row: 1 / 5; align-self: stretch; display: block; }
+.hall-hero img { display: block; width: 100%; height: 100%; min-height: 100%; aspect-ratio: 1; object-fit: cover; }
+.hall-hero:focus-visible { outline: 5px solid var(--deep); outline-offset: -5px; border-radius: 0; }
+.wday-page .page-head .lead { padding-bottom: 44px; }
+/* 選單：四塊色塊接在一起 */
+.wday-page .page-head .hall-plan { grid-column: 1 / -1; grid-row: 5; margin-left: calc(-1 * var(--pad)); background: var(--cream); }
+.wday-page .page-head .hall-plan p { max-width: none; padding: 30px var(--pad) 16px; font-family: var(--serif); font-weight: 900; font-size: 24px; color: var(--deep); }
+.hall-plan ul { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, 1fr); }
+.hall-plan li { background: var(--band); }
+.hall-plan a { display: flex; align-items: flex-end; justify-content: space-between; gap: 12px; height: 100%; min-height: 168px; padding: 0 0 0 26px; color: var(--on); text-decoration: none; overflow: hidden; }
+.hall-plan img { order: 2; flex: none; width: 168px; height: 168px; transition: transform .3s ease; }
+.hall-plan b { padding-bottom: 18px; font-family: var(--serif); font-weight: 900; font-size: 30px; line-height: 1.2; }
+.hall-plan a:hover { color: var(--on); } .hall-plan a:hover img { transform: scale(1.05); }
+.hall-plan a:focus-visible { outline: 5px solid var(--on); outline-offset: -5px; border-radius: 0; }
+.wday-page .page-head .lead-after { grid-column: 1 / -1; grid-row: 6; max-width: none; margin-left: calc(-1 * var(--pad)); padding: 34px var(--pad) 40px; background: var(--cream); }
+
+/* 色塊：大圖貼邊、標題在旁邊，其他海報錯開貼 */
+.wday-page .doc.wide { max-width: none; padding: 0; } .wday-page .doc.wide > * { max-width: none; }
+.wday-page .doc > section { margin: 0; padding: 80px var(--pad); scroll-margin-top: 64px; background: var(--cream); }
+.wday-page .doc h2 { display: block; margin: 0; padding: 0; border: 0; font-size: 36px; line-height: 1.35; letter-spacing: 0; text-wrap: balance; word-break: keep-all; overflow-wrap: anywhere; }
+.wday-page .doc > .band { padding: 0; background: var(--band); color: var(--on); }
+.wday-page .doc > .band h2 { font-size: clamp(40px, 4.6vw, 68px); line-height: 1.18; }
+.wday-page .doc > .band > p { margin: 0; text-wrap: pretty; }
+.wday-page .doc > .band > .save-hint { border: 0; border-radius: 0; box-shadow: none; background: none; color: var(--on); } .wday-page .save-hint a { color: inherit; }
+.wday-page .pic { min-width: 0; padding: 0; border: 0; border-radius: 0; background: none; }
+.wday-page .pic figure { margin: 0; } .wday-page .pic img { aspect-ratio: 1; border-radius: 0; box-shadow: none; }
+.wday-page .pic figcaption { margin-top: 14px; padding: 0; background: none; color: var(--on); font-size: 22px; line-height: 1.4; text-align: left; word-break: keep-all; text-wrap: balance; }
+.wday-page .pic-line { display: flex; flex-wrap: wrap; align-items: center; justify-content: flex-start; min-height: 48px; margin: 0; padding: 6px 0; border: 0; font-size: 18px; letter-spacing: 0; text-align: left; color: var(--on); }
+.wday-page .pic-line b { color: inherit; } .wday-page .pic-line span { text-decoration-color: currentColor; text-decoration-thickness: 1px; } .wday-page .pic-line:hover { color: var(--on); } .wday-page .pic-line:hover span { text-decoration-thickness: 3px; }
+.wday-page .pic-line:focus-visible { outline: 3px solid var(--on); outline-offset: 2px; }
+.wday-page .pic[id] { scroll-margin-top: 80px; }
+.wday-page .band .pic-grid { display: contents; }
+.wday-page .tl-grid { margin: 0; text-align: left; color: var(--on); } .wday-page .tl-grid * { color: var(--on); }
+@media (min-width: 861px) {
+  .wday-page .doc > .band { display: grid; grid-template-columns: [full] calc(var(--pad) - 28px) repeat(12, minmax(0, 1fr)) calc(var(--pad) - 28px) [end]; grid-template-rows: auto auto 1fr auto auto; column-gap: 28px; align-items: start; padding-bottom: 64px; }
+  .wday-page .band h2, .wday-page .doc > .band > p, .wday-page .band .pic:first-child figcaption, .wday-page .band .pic:first-child .pic-line { grid-column: 9 / 14; }
+  .wday-page .band h2 { grid-row: 1; padding-top: 68px; }
+  .wday-page .doc > .band > p { grid-row: 2; padding-top: 20px; }
+  .wday-page .doc > .band > .save-hint { grid-row: 3; align-self: start; max-width: none; margin: 18px 0 0; padding: 0; }
+  /* 大圖：img、圖說、連結各自放進格子，圖貼齊畫面邊 */
+  .wday-page .band .pic:first-child, .wday-page .band .pic:first-child figure { display: contents; }
+  .wday-page .band .pic:first-child img { grid-column: full / 8; grid-row: 1 / 6; width: 100%; max-width: 900px; justify-self: end; }
+  .wday-page .band .pic:first-child figcaption { grid-row: 4; align-self: end; margin-top: 30px; padding-top: 18px; border-top: 3px solid; font-size: 30px; }
+  .wday-page .band .pic:first-child .pic-line { grid-row: 5; padding-bottom: 26px; }
+  .wday-page .band:nth-of-type(2n) h2, .wday-page .doc > .band:nth-of-type(2n) > p, .wday-page .band:nth-of-type(2n) .pic:first-child figcaption, .wday-page .band:nth-of-type(2n) .pic:first-child .pic-line { grid-column: 2 / 7; }
+  .wday-page .band:nth-of-type(2n) .pic:first-child img { grid-column: 8 / end; justify-self: start; }
+  /* 其他海報：一排四張、三張或兩張都排滿，隔一張往下錯開 */
+  .wday-page .band .pic { grid-column: auto / span 3; grid-row: 7; padding-top: 44px; }   /* 錯開用 padding：卡片上緣要對齊，長按的送圖提示才算得出同一排 */
+  .wday-page .n6 .pic:nth-child(n+5 of .pic), .wday-page .n7 .pic:nth-child(n+5 of .pic), .wday-page .n8 .pic:nth-child(n+5 of .pic), .wday-page .n9 .pic:nth-child(n+6 of .pic) { grid-row: 9; }
+  .wday-page .n4 .pic, .wday-page .n7 .pic, .wday-page .n6 .pic:nth-child(-n+4 of .pic), .wday-page .n8 .pic:nth-child(-n+4 of .pic) { grid-column-end: span 4; }
+  .wday-page .n3 .pic, .wday-page .n6 .pic:nth-child(n+5 of .pic) { grid-column-end: span 6; }
+  .wday-page .band .pic:nth-child(2 of .pic), .wday-page .n6 .pic:nth-child(5 of .pic), .wday-page .n7 .pic:nth-child(5 of .pic), .wday-page .n8 .pic:nth-child(5 of .pic), .wday-page .n9 .pic:nth-child(6 of .pic) { grid-column-start: 2; }
+  .wday-page .band .pic:nth-child(2n+3 of .pic) { padding-top: 108px; }
+  .wday-page .band .tl-grid, .wday-page .band .after-save { grid-column: 2 / 14; margin-top: 36px; } .wday-page .band .tl-grid { grid-row: 11; }
+  .wday-page .band .after-save { grid-row: 8; } .wday-page .band .pic:first-child + .after-save { grid-row: 6; }
+  .wday-page .n6 .pic:nth-child(n+5 of .pic) + .after-save, .wday-page .n7 .pic:nth-child(n+5 of .pic) + .after-save, .wday-page .n8 .pic:nth-child(n+5 of .pic) + .after-save, .wday-page .n9 .pic:nth-child(n+6 of .pic) + .after-save { grid-row: 10; }
+}
+.wday-page .after-save { border-radius: 0; box-shadow: none; background: var(--cream); color: var(--ink); } .wday-page .after-save .as-thumb { border-radius: 0; box-shadow: none; }
+
+/* 加好友：含羞草黃 */
+.wday-page .topic-cta { margin: 0; padding: 64px var(--pad); border-radius: 0; box-shadow: none; background: var(--mimosa); color: var(--ink); }
+.wday-page .topic-cta .cta-title { font-size: 34px; color: var(--deep); } .wday-page .topic-cta p { max-width: 36em; margin-inline: auto; color: var(--ink); } .wday-page .topic-cta .trust-line * { color: var(--ink); }
+
+/* 圖上的詩句出自哪裡：一句一張卡，三欄 */
+.wday-page #poems > p { max-width: 38em; margin: 12px 0 0; color: var(--ink-soft); }
+.wday-page .poem-list { list-style: none; margin: 32px 0 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0 40px; }
+.wday-page .poem-list li { display: flex; flex-direction: column; margin: 0; padding: 14px 0 18px; border-top: 3px solid var(--deep); font-size: 18px; line-height: 1.6; color: var(--ink-soft); }
+.wday-page .poem-list a { display: inline-flex; align-items: center; align-self: flex-start; min-height: 46px; font-family: var(--serif); font-weight: 900; font-size: 23px; line-height: 1.4; color: var(--deep); text-decoration: none; }
+.wday-page .poem-list a:hover { text-decoration: underline; text-decoration-color: var(--mimosa); text-decoration-thickness: 6px; text-underline-offset: 4px; } .wday-page .poem-list a:focus-visible { outline: 3px solid var(--deep); outline-offset: 2px; }
+
+/* 祝福語：四條色塊 */
+.wday-page #wishes { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0; padding-inline: 0; padding-bottom: 0; }
+.wday-page #wishes > h2, .wday-page #wishes > p { grid-column: 1 / -1; margin: 0; padding-inline: var(--pad); } .wday-page #wishes > p { max-width: none; padding-top: 12px; padding-bottom: 36px; }
+.wday-page .wish-box { --band: #fbb98c; --on: #3b1a10; margin: 0; padding: 40px 44px 34px; border-radius: 0; background: var(--band); box-shadow: none; color: var(--on); }
+.wday-page .wish-box:nth-of-type(odd) { padding-left: var(--pad); } .wday-page .wish-box:nth-of-type(even) { padding-right: var(--pad); }
+.wday-page .wish-box:nth-of-type(2) { --band: #f58890; --on: #3a0a17; } .wday-page .wish-box:nth-of-type(3) { --band: #9fcec0; --on: #10322e; } .wday-page .wish-box:nth-of-type(4) { --band: #0c4644; --on: #fdeecb; }
+.wday-page .wish-box h3 { margin: 0 0 6px; font-size: 28px; color: var(--on); }
+.wday-page .doc .wish-list li { padding: 14px 0; border-top: 1px solid color-mix(in srgb, var(--on) 35%, transparent); } .wday-page .doc .wish-list li:first-child { border-top: 1px solid color-mix(in srgb, var(--on) 35%, transparent); }
+.wday-page .copy-btn { border: 2px solid var(--on); border-radius: 0; background: none; color: var(--on); } .wday-page .copy-btn:hover { background: none; text-decoration: underline; } .wday-page .copy-btn.ok { background: var(--on); border-color: var(--on); color: var(--band); }
+.wday-page #save h2, .wday-page #related h2 { margin-bottom: 20px; }
+.wday-page .flow li { border-radius: 0; box-shadow: none; border: 0; background: #fff; } .wday-page .flow li::before { background: var(--deep); }
+.wday-page #faq h2, .wday-page #faq .faq { max-width: 860px; margin-inline: auto; } .wday-page #faq h2 { margin-bottom: 20px; }
+.wday-page .faq details { border-radius: 0; border-width: 0 0 2px; border-color: var(--deep); box-shadow: none; background: none; } .wday-page .faq .ans { color: var(--ink); }
+.wday-page #related { padding-top: 0; } .wday-page .rel-card, .wday-page .rel-card img { border-radius: 0; } .wday-page .rel-card { box-shadow: none; } .wday-page .rel-more { margin-top: 24px; }
+.wday-page .site-footer { background: var(--mimosa); border-top: 0; }
+
+@media (max-width: 1100px) { .wday-page .topic .page-head { column-gap: 36px; } .hall-plan ul { grid-template-columns: repeat(2, 1fr); } .wday-page .poem-list { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 860px) {
+  .wday-page { --pad: 20px; font-size: 18px; }
+  .wday-page .nav a { border-radius: 0; background: #fff; }
+  .wday-page .topic .page-head { display: flex; flex-direction: column; padding: 0; } .wday-page .page-head > * { margin-inline: var(--pad); }
+  .wday-page .page-head h1 { margin: 14px var(--pad) 0; font-size: clamp(74px, 24.5vw, 160px); } .wday-page .page-head h1 span + span { margin-top: .04em; }
+  .wday-page .page-head p { max-width: none; margin-inline: var(--pad); font-size: 18px; } .wday-page .page-head .kicker { margin: 14px var(--pad) 18px; font-size: 21px; }
+  .wday-page .page-head .hall-hero { align-self: stretch; margin: 0; } .wday-page .page-head .lead { padding: 20px 0 30px; }
+  .wday-page .page-head .hall-plan { align-self: stretch; margin: 0; } .wday-page .page-head .hall-plan p { margin: 0; padding: 24px var(--pad) 12px; font-size: 22px; }
+  .hall-plan a { min-height: 104px; padding-left: 14px; gap: 4px; } .hall-plan img { width: 92px; height: 104px; object-fit: cover; } .hall-plan b { padding-bottom: 12px; font-size: 22px; }
+  .wday-page .page-head .lead-after { margin: 0; padding: 26px var(--pad) 30px; }
+  .wday-page .doc > section { padding-top: 52px; padding-bottom: 52px; scroll-margin-top: 0; } .wday-page .doc h2 { font-size: 29px; }
+  .wday-page .doc > .band { padding: 50px var(--pad) 46px; } .wday-page .doc > .band h2 { font-size: 40px; } .wday-page .doc > .band > p { margin-top: 12px; } .wday-page .doc > .band > .save-hint { margin-top: 16px; padding: 0; }
+  .wday-page .band .pic-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 26px 14px; margin: 26px 0 0; }
+  .wday-page .band .pic:first-child, .wday-page .band .pic:nth-last-child(1 of .pic):nth-child(even of .pic) { grid-column: 1 / -1; }
+  .wday-page .band .pic:first-child img, .wday-page .band .pic:nth-last-child(1 of .pic):nth-child(even of .pic) img { width: calc(100% + 2 * var(--pad)); max-width: none; margin-inline: calc(-1 * var(--pad)); }
+  .wday-page .band .pic:nth-child(2n+3 of .pic) { padding-top: 34px; }
+  .wday-page .pic figcaption { margin-top: 10px; font-size: 19px; } .wday-page .pic:first-child figcaption, .wday-page .pic:nth-last-child(1 of .pic):nth-child(even of .pic) figcaption { font-size: 27px; }
+  .wday-page .pic:first-child .pic-line i, .wday-page .pic:nth-last-child(1 of .pic):nth-child(even of .pic) .pic-line i { display: inline; }
+  .wday-page .tl-grid, .wday-page .after-save { grid-column: 1 / -1; }
+  .wday-page .topic-cta { padding-block: 46px; } .wday-page .topic-cta .cta-title { font-size: 26px; }
+  .wday-page .pic[id] { scroll-margin-top: 12px; }
+  .wday-page .poem-list { grid-template-columns: 1fr; margin-top: 22px; } .wday-page .poem-list a { font-size: 21px; }
+  .wday-page #wishes { display: block; padding-bottom: 0; } .wday-page .wish-box, .wday-page .wish-box:nth-of-type(n) { padding: 30px var(--pad) 26px; } .wday-page .wish-box h3 { font-size: 25px; }
+  .wday-page .doc .wish-list li { flex-direction: row; align-items: center; gap: 12px; } .wday-page .copy-btn { align-self: center; padding-inline: 14px; }
+}
+@media (prefers-reduced-motion: reduce) { .hall-plan img { transition: none; } .hall-plan a:hover img { transform: none; } }

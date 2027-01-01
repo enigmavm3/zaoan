@@ -401,8 +401,13 @@ def info(topic):
 
 
 def h2_html(topic, h2):
-    """rooms 頁的展間標題不在詞中間斷行（word-break: keep-all），「的」後面給一個可以斷的地方。"""
-    return esc(h2).replace("的", "的<wbr>") if topic.get("visual", {}).get("rooms") else esc(h2)
+    """rooms 頁的展間標題不在詞中間斷行（word-break: keep-all），「的」後面給一個可以斷的地方；h2_wbr＝這頁另外指定在哪些字後面也能斷。"""
+    v, h = topic.get("visual", {}), esc(h2)
+    if not v.get("rooms"):
+        return h
+    for w in ("的", *v.get("h2_wbr", ())):
+        h = h.replace(w, w + "<wbr>")
+    return h
 
 
 def og_of(topic, base):
@@ -640,7 +645,7 @@ document.addEventListener('click', function (e) {
     return "".join(out)
 
 
-HOT_FIRST = ["new-year", "chinese-new-year", "cny-art", "morning-art", "christmas"]  # 首頁主打：排在「熱門主題」最前面（節日過了就換），其餘照 topics.py 的順序
+HOT_FIRST = ["new-year", "chinese-new-year", "cny-art", "valentine", "womens-day", "morning-art", "christmas"]  # 首頁主打：排在「熱門主題」最前面（節日過了就換），其餘照 topics.py 的順序
 
 
 def hot_topics():
