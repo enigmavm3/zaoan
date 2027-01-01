@@ -1,0 +1,200 @@
+/* 只有「2027 羊年賀圖（設計款）」頁（body.art-hall）載入；共用的 style.css 不動。
+   版面＝小美術館：8 種畫風是 8 個展間，每間刷自己的牆色（--wall），畫框、標籤、掛法全館一致，風格差很多的圖才不會打架。
+   頁首的快速選單是平面圖（.hall-plan），一格一間，底色就是那間的牆色。 */
+.art-hall {
+  --wall: #e6e9e6; --fg: #1a1d1b; --fg-soft: #464c48; --skirt: #d3d8d3;
+  --ink: #1a1d1b; --ink-soft: #464c48; --plate: #fff; --red: #a01f22; --red-deep: #7c1518; --rule: #c9cfc9; --card: #fff;
+  --pad: max(20px, calc(50% - 600px));
+  background: var(--wall); color: var(--fg); font-size: 19px; line-height: 1.8;
+}
+.art-hall::before { display: none; }
+
+/* 8 間的牆色：--fg 牆上的字、--skirt 踢腳板、--num 牆上的大數字 */
+.art-hall .room-renaissance { --wall: #43211f; --fg: #f7ecdc; --fg-soft: #e6d5c5; --skirt: #2e1413; --num: #96625a; }
+.art-hall .room-impression  { --wall: #c6d2dc; --fg: #16222b; --fg-soft: #33434e; --skirt: #aebdc9; --num: #8fa4b3; }
+.art-hall .room-postmodern  { --wall: #fbfbfa; --fg: #111; --fg-soft: #3b3b3b; --skirt: #111; --num: #f0567c; }
+.art-hall .room-artdeco     { --wall: #15130f; --fg: #f0dfb4; --fg-soft: #ddd0ad; --skirt: #b98f46; --num: #7d6232; }
+.art-hall .room-minimal     { --wall: #f1f1ee; --fg: #1a1a1a; --fg-soft: #444; --skirt: #dededa; --num: #bcbcb6; }
+.art-hall .room-zen         { --wall: #dccfb6; --fg: #2a2115; --fg-soft: #473a28; --skirt: #c4b391; --num: #a58f68; }
+.art-hall .room-comic       { --wall: #f2d693; --fg: #33230f; --fg-soft: #523c1e; --skirt: #dcb968; --num: #c4963c; }
+.art-hall .room-floral      { --wall: #0d5a58; --fg: #fdf6ea; --fg-soft: #dfeae4; --skirt: #083f3e; --num: #3f8a86; }
+
+/* 頁首、麵包屑 */
+.art-hall .topbar { background: #fff; border-bottom: 1px solid var(--rule); backdrop-filter: none; }
+.art-hall .seal { box-shadow: none; }
+.art-hall .topic > .wrap { max-width: none; padding-inline: var(--pad); }
+.art-hall .crumbs { padding-top: 18px; }
+
+/* 大標題＋代表圖，下面是平面圖 */
+.art-hall .topic .page-head { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 480px); grid-template-rows: auto auto auto 1fr auto; column-gap: 72px; padding-top: 34px; padding-bottom: 72px; text-align: left; }
+.art-hall .page-head > * { grid-column: 1; }
+.art-hall .page-head h1 { margin: 0; font-size: clamp(50px, 6.1vw, 88px); line-height: 1.14; letter-spacing: .02em; }
+.art-hall .page-head h1 span { display: block; }
+.art-hall .page-head h1::after { display: none; }
+.art-hall .page-head p { max-width: 30em; margin: 0; font-size: 19px; color: var(--fg); }
+.art-hall .page-head .kicker { margin: 18px 0 26px; font-family: var(--serif); font-weight: 700; font-size: 24px; line-height: 1.5; color: var(--red); text-wrap: balance; }
+.art-hall .page-head .lead-after { margin-top: 14px; }
+.art-hall .page-head .hall-hero { grid-column: 2; grid-row: 1 / 5; align-self: start; display: block; }
+.hall-hero img { display: block; width: 100%; height: auto; aspect-ratio: 1; border: 10px solid #fdf6ea; box-shadow: 0 2px 3px rgba(0, 0, 0, .22), 0 18px 34px rgba(0, 0, 0, .28); }
+.hall-hero:focus-visible { outline: 4px solid #f2b632; outline-offset: 4px; border-radius: 0; }
+.art-hall .page-head .hall-plan { grid-column: 1 / -1; grid-row: 5; margin-top: 56px; }
+.art-hall .page-head .hall-plan p { max-width: none; margin: 0 0 12px; font-weight: 700; }
+.hall-plan ul { list-style: none; margin: 0; padding: 8px; display: grid; grid-template-columns: repeat(8, 1fr); gap: 8px; background: #1a1d1b; }
+.hall-plan li { position: relative; background: var(--wall); }
+/* 牆上的門洞：同一排的展間相通 */
+.hall-plan li:not(:last-child)::after { content: ""; position: absolute; left: 100%; bottom: 22px; width: 8px; height: 34px; background: var(--wall); }
+.hall-plan a { display: flex; flex-direction: column; align-items: center; height: 100%; padding: 20px 8px 14px; color: var(--fg); text-decoration: none; text-align: center; }
+.hall-plan img { width: 72%; height: auto; box-shadow: 0 3px 8px rgba(0, 0, 0, .35); transition: transform .2s ease; }
+.hall-plan a:hover { color: var(--fg); }
+.hall-plan a:hover img { transform: scale(1.06); }
+.hall-plan b { display: block; margin-top: 12px; font-size: 18px; line-height: 1.4; }
+.hall-plan b span { display: inline-block; }
+.hall-plan a:focus-visible { outline: 4px solid #f2b632; outline-offset: -4px; border-radius: 0; }
+
+/* 展間 */
+.art-hall .doc.wide { max-width: none; padding: 0; counter-reset: room; }
+.art-hall .doc.wide > * { max-width: none; }
+.art-hall .doc > section { margin: 0; padding: 72px var(--pad); scroll-margin-top: 76px; background: var(--wall); color: var(--fg); }
+.art-hall .doc > .room { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); column-gap: 64px; padding-top: 84px; padding-bottom: 84px; border-bottom: 14px solid var(--skirt); }
+.art-hall .room > * { grid-column: 1 / -1; }
+.art-hall .doc h2 { display: block; margin: 0; padding: 0; border: 0; font-size: 34px; line-height: 1.4; letter-spacing: .02em; text-wrap: balance; word-break: keep-all; overflow-wrap: anywhere; }
+.art-hall .doc > .room h2 { counter-increment: room; grid-column: 1; font-size: 38px; }
+.art-hall .room h2::before { content: counter(room); content: counter(room) / ""; display: block; margin-bottom: 8px; font-family: var(--serif); font-weight: 700; font-size: 76px; line-height: 1; color: var(--num); }
+.art-hall .doc > .room > p { grid-column: 2; align-self: end; margin: 0 0 4px; max-width: 34em; color: var(--fg-soft); text-wrap: pretty; }
+.art-hall .doc > .room > .save-hint { grid-column: 1 / -1; max-width: none; margin: 36px 0 0; padding: 14px 20px; border-radius: 2px; background: rgba(255, 255, 255, .55); box-shadow: none; color: var(--fg); }
+
+/* 掛圖：一大四小，左右輪流 */
+.art-hall .pic-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 40px 32px; margin: 44px 0 0; }
+.art-hall .pic { min-width: 0; padding: 0; border: 0; border-radius: 0; background: none; }
+.art-hall .pic:first-child { grid-column: 1 / 3; grid-row: 1 / 3; }
+.art-hall .room-flip .pic:first-child { grid-column: 3 / 5; }
+.art-hall .pic figure { margin: 0; }
+.art-hall .pic img { aspect-ratio: 1; border-radius: 0; box-shadow: 0 2px 3px rgba(0, 0, 0, .22), 0 14px 26px rgba(0, 0, 0, .24); }
+/* 展品標籤：白色小牌子，字和領圖連結在同一塊，放在哪種牆色上都一樣清楚 */
+.art-hall .pic figcaption { margin-top: 18px; padding: 14px 10px 4px; background: var(--plate); color: #1a1d1b; font-weight: 700; font-size: 20px; line-height: 1.45; word-break: keep-all; text-wrap: balance; }
+.art-hall .pic-line { flex: 1 0 auto; display: flex; flex-wrap: wrap; justify-content: center; align-content: center; margin: 0; padding: 6px 6px 14px; min-height: 64px; border: 0; background: var(--plate); font-size: 18px; letter-spacing: 0; box-shadow: 0 2px 3px rgba(0, 0, 0, .18); }
+@media (min-width: 861px) { /* 第一張的標籤跟右邊兩排切齊，多出來的高度給大字 */
+  .art-hall .pic:first-child { display: grid; grid-template-rows: auto 1fr; }
+  .art-hall .pic:first-child figcaption { padding-top: clamp(44px, 5.8vw, 74px); font-size: 42px; line-height: 1.3; }
+  .art-hall .pic:first-child .pic-line { font-size: 21px; align-content: flex-start; padding-top: 12px; }
+}
+.art-hall .pic-line:focus-visible { outline-offset: -4px; }
+
+/* 畫框只換材質 */
+.art-hall .room-renaissance .pic img { border: 9px solid; border-image: linear-gradient(135deg, #e2c27b, #8d6a2b 38%, #ecd598 58%, #7a581e) 1; }
+.art-hall .room-impression .pic img { padding: 12px; background: #fdfdfb; border: 2px solid #b39a72; }
+.art-hall .room-postmodern .pic img { border: 3px solid #111; box-shadow: 8px 8px 0 #f6c834; }
+.art-hall .room-postmodern .pic:nth-child(2n) img { box-shadow: 8px 8px 0 #34b6a7; }
+.art-hall .room-postmodern .pic-line, .art-hall .room-minimal .pic-line { box-shadow: 0 1px 2px rgba(0, 0, 0, .14); }
+.art-hall .room-postmodern .pic figcaption, .art-hall .room-minimal .pic figcaption { box-shadow: 0 -1px 2px rgba(0, 0, 0, .05); }
+.art-hall .room-postmodern .pic figcaption { margin-top: 24px; }
+.art-hall .room-artdeco .pic img { border: 2px solid #c9a45c; outline: 1px solid #8d6f38; outline-offset: 5px; }
+.art-hall .room-minimal .pic img { box-shadow: 0 1px 2px rgba(0, 0, 0, .16), 0 10px 22px rgba(0, 0, 0, .1); }
+.art-hall .room-comic .pic img { border: 9px solid #fffdf6; }
+.art-hall .room-floral .pic img { border: 7px solid #fdf6ea; }
+
+.art-hall .pic-grid .tl-grid { margin: 0; text-align: left; color: var(--fg-soft); }
+.art-hall .pic-grid .tl-grid .tl-ok { color: #0a6b33; }
+.art-hall .after-save { border-radius: 2px; box-shadow: inset 0 0 0 3px var(--line); background: #fff; color: #1a1d1b; }
+.art-hall .after-save .as-thumb { border-radius: 0; }
+
+/* 加好友：展間之間的走道 */
+.art-hall .topic-cta { margin: 0; padding: 60px var(--pad); border-radius: 0; box-shadow: none; background: #fff; }
+.art-hall .topic-cta .cta-title { font-size: 30px; }
+.art-hall .topic-cta p { max-width: 38em; margin-inline: auto; }
+.art-hall #cta-bottom { background: var(--wall); border-top: 1px solid var(--rule); border-bottom: 1px solid var(--rule); }
+
+/* 公司、店家賀圖：展間出口的一塊小看板 */
+.art-hall .biz { display: grid; grid-template-columns: minmax(0, 300px) minmax(0, 34em); justify-content: center; align-items: center; gap: 56px; background: #fff; border-bottom: 1px solid var(--rule); }
+.art-hall .biz figure { margin: 0; }
+.art-hall .biz img { display: block; width: 100%; height: auto; box-shadow: 0 10px 24px rgba(0, 0, 0, .24); }
+.art-hall .biz figcaption { margin-top: 14px; font-size: 18px; line-height: 1.5; text-align: center; text-wrap: balance; word-break: keep-all; overflow-wrap: anywhere; color: var(--ink-soft); }
+.art-hall .doc .biz h2 { font-size: 30px; }
+.art-hall .biz p { margin: 14px 0 0; }
+.art-hall .biz .btn-line { margin-top: 24px; }
+
+/* 祝福語、存圖、常見問題、相關主題 */
+.art-hall #wishes { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 36px 56px; }
+.art-hall #wishes > h2, .art-hall #wishes > p { grid-column: 1 / -1; margin: 0; }
+.art-hall #wishes > p { max-width: 40em; margin-top: -22px; }
+.art-hall .wish-box { margin: 0; padding: 0; border-radius: 0; background: none; box-shadow: none; }
+.art-hall .wish-box:last-child { grid-column: 1 / -1; }
+.art-hall .wish-box h3 { margin: 0; padding-bottom: 10px; border-bottom: 2px solid var(--ink); font-size: 23px; color: var(--ink); }
+.art-hall .doc .wish-list li { padding: 14px 0; border-top: 0; border-bottom: 1px solid var(--rule); }
+.art-hall .copy-btn { border-width: 1px; border-radius: 2px; background: #fff; }
+.art-hall .copy-btn.ok { background: var(--jade); }
+.art-hall #save { padding-top: 0; }
+.art-hall #save h2, .art-hall #related h2 { margin-bottom: 18px; }
+.art-hall .rel-more { margin-top: 24px; }
+.art-hall .flow li { border-radius: 2px; }
+.art-hall #faq h2, .art-hall #faq .faq { max-width: 860px; margin-inline: auto; }
+.art-hall #faq h2 { margin-bottom: 20px; }
+.art-hall .faq details { border-radius: 2px; }
+.art-hall .faq .ans { color: var(--ink); }
+.art-hall #related { padding-top: 0; }
+.art-hall .rel-card, .art-hall .rel-card img { border-radius: 2px; }
+.art-hall .site-footer { background: #fff; border-top: 1px solid var(--rule); }
+
+@media (max-width: 1100px) {
+  .art-hall .topic .page-head { column-gap: 36px; }
+  .art-hall .doc > .room { column-gap: 36px; }
+  .art-hall .pic-grid { gap: 32px 20px; }
+}
+@media (max-width: 860px) {
+  .art-hall { --pad: 20px; font-size: 18px; }
+  .art-hall .nav a { border-radius: 2px; background: #fff; }
+  .art-hall .topic .page-head { display: flex; flex-direction: column; padding-top: 18px; padding-bottom: 44px; }
+  .art-hall .page-head h1 { font-size: clamp(50px, 15vw, 76px); }
+  .art-hall .page-head p { max-width: none; font-size: 18px; }
+  .art-hall .page-head .kicker { margin: 10px 0 14px; font-size: 21px; }
+  .art-hall .page-head .hall-hero { align-self: stretch; max-width: 480px; margin: 6px 0 20px; }
+  .hall-hero img { border-width: 8px; }
+  .art-hall .page-head .hall-plan { align-self: stretch; margin-top: 24px; }
+  .hall-plan ul { grid-template-columns: repeat(4, 1fr); }
+  .hall-plan li:nth-child(4)::after { display: none; }
+  .art-hall .page-head .lead-after { margin-top: 24px; }
+  .art-hall .doc > section { padding-top: 52px; padding-bottom: 52px; scroll-margin-top: 0; }
+  .art-hall .doc > .room { display: block; padding-top: 48px; padding-bottom: 52px; border-bottom-width: 10px; }
+  .art-hall .doc > .room h2, .art-hall .doc h2 { font-size: 28px; }
+  .art-hall .room h2::before { font-size: 58px; }
+  .art-hall .doc > .room > p { margin: 12px 0 0; }
+  .art-hall .doc > .room > .save-hint { margin-top: 20px; }
+  .art-hall .pic-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 30px 14px; margin-top: 28px; }
+  .art-hall .pic:first-child, .art-hall .room-flip .pic:first-child { grid-column: 1 / -1; grid-row: auto; }
+  .art-hall .biz { display: block; }
+  .art-hall .biz figure { max-width: 280px; margin: 0 auto 26px; }
+  .art-hall .doc .biz h2 { font-size: 26px; }
+  .art-hall .biz .btn-line { display: flex; }
+  .art-hall #wishes { display: block; }
+  .art-hall #wishes > p { margin-top: 10px; }
+  .art-hall .wish-box { margin-top: 32px; }
+}
+@media (max-width: 560px) {
+  .art-hall .hall-plan { margin-inline: -8px; }
+  .hall-plan ul { padding: 6px; gap: 6px; }
+  .hall-plan li:not(:last-child)::after { width: 6px; height: 26px; bottom: 14px; }
+  .hall-plan a { padding: 12px 2px 10px; }
+  .hall-plan img { width: 76%; }
+  .hall-plan b { margin-top: 8px; font-size: 18px; line-height: 1.35; }
+  .hall-plan b span { display: block; }
+  .art-hall .pic figcaption { margin-top: 12px; padding: 10px 4px 2px; font-size: 18px; }
+  .art-hall .pic-line { min-height: 62px; padding: 4px 2px 10px; }
+  .art-hall .pic:first-child figcaption { margin-top: 14px; padding-top: 14px; font-size: 25px; }
+  .art-hall .pic:first-child .pic-line { min-height: 52px; padding-bottom: 14px; font-size: 18px; }
+  .art-hall .pic:first-child .pic-line i { display: inline; }
+  .art-hall .room-renaissance .pic img { border-width: 6px; }
+  .art-hall .pic:first-child img { border-width: 8px; }
+  .art-hall .room-postmodern .pic img, .art-hall .room-artdeco .pic img { border-width: 2px; }
+  .art-hall .room-impression .pic img { padding: 7px; border-width: 1px; }
+  .art-hall .room-postmodern .pic img { box-shadow: 5px 5px 0 #f6c834; }
+  .art-hall .room-postmodern .pic:nth-child(2n) img { box-shadow: 5px 5px 0 #34b6a7; }
+  .art-hall .room-artdeco .pic img { outline-offset: 3px; }
+  .art-hall .room-comic .pic img, .art-hall .room-floral .pic img { border-width: 5px; }
+  .art-hall .topic-cta .cta-title { font-size: 24px; }
+  .art-hall .doc .wish-list li { flex-direction: row; align-items: center; gap: 12px; }
+  .art-hall .copy-btn { align-self: center; padding-inline: 14px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .hall-plan img { transition: none; }
+  .hall-plan a:hover img { transform: none; }
+}

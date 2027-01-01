@@ -4,8 +4,10 @@
 - visual：hero_size／hero_alt／hero_mobile（檔名, 寬, 高）／hero_sub＝自己的 hero（沒寫 hero_size 就用農民曆那張的寫法）；
   any_size=True＝圖不是 800×800，寬高直接讀檔、輸出 thumb/ 縮圖的 srcset（build.py 補縮圖），信任小字只放第一區
 - no_text（圖檔名集合）＝圖上沒有字，alt 和圖說不寫「寫著…」；captions＝{圖檔名: 圖說}
+- visual 的 rooms=True（2027 羊年賀圖）：每個 section 是一個「展間」，頁首的快速選單畫成平面圖（section 的 name＝兩段畫風名稱），
+  kicker＝h1 下面的小字、nav_title＝選單標題、lead_after＝選單後面的段落；圖仍是 800×800，同時寫 any_size=True 用它的縮圖
 - copy＝這頁自己的 cta_title／cta_text／cta_more／save_hint／after_save；save_html＝整段取代「怎麼存圖」；more_only＝「更多」只列這幾頁
-- sections 的 noun（alt 開頭）、cls（class）、sizes（srcset 用）；wishes 可省略
+- sections 的 noun（alt 開頭）、cls（class）、sizes（srcset 用）、lead_sizes（這區第一張特別大時用）；wishes 可省略
 - wish_groups 可以是 list（好幾段）；句子寫成 (英文, 中文) 時只複製英文；how＝句子前面的 HTML
 """
 import functools
@@ -21,6 +23,9 @@ from topics import LINE_CTA, TOPIC_BY_SLUG, TOPICS, iter_images
 
 R = "../"  # 主題頁在 /zaoan/<slug>/，回網站根目錄
 SITE_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+
+
+NAV_PX = 240  # rooms 頁平面圖選單的小圖邊長
 
 
 def has_img(topic, f):
@@ -64,6 +69,14 @@ def ensure_thumbs(topic):
         with Image.open(os.path.join(d, "img", f + ".webp")) as im:
             w = 1200 if im.width > im.height else 600
             im.convert("RGB").resize((w, round(im.height * w / im.width)), Image.LANCZOS).save(out, "WEBP", quality=80, method=6)
+    if topic["visual"].get("rooms"):  # 平面圖選單的小圖：每個展間的第一張
+        os.makedirs(os.path.join(d, "nav"), exist_ok=True)
+        for s in topic["sections"]:
+            f = s.get("nav_img", s["images"][0][0])
+            out = os.path.join(d, "nav", f + ".webp")
+            if has_img(topic, f) and not os.path.exists(out):
+                with Image.open(os.path.join(d, "img", f + ".webp")) as im:
+                    im.convert("RGB").resize((NAV_PX, NAV_PX), Image.LANCZOS).save(out, "WEBP", quality=78, method=6)
 
 
 def alt_of(topic, desc, text, f=None, noun=None):
@@ -91,8 +104,9 @@ def pic_line(topic, f, t):
             f'<span>加 LINE 好友<i>，</i></span><span><b>送你這張圖</b></span></a>')
 
 
-def pic(topic, f, t, d, eager=False, sec=None):
+def pic(topic, f, t, d, eager=False, sec=None, lead=False):
     if any_size(topic):
+        sizes = sec["lead_sizes"] if lead and sec.get("lead_sizes") else sec["sizes"]
         w, ht = size_of(topic["slug"], f)
         tw = size_of(topic["slug"], f, "thumb")[0]
         cap = topic.get("captions", {}).get(f, t)
@@ -100,7 +114,7 @@ def pic(topic, f, t, d, eager=False, sec=None):
         tg = f' <span class="pic-tag {tg[0]}">{esc(tg[1])}</span>' if tg else ""
         if topic.get("tip", {}).get(f):  # 選填：淺色桌布的提醒，連到下面改時鐘顏色的說明
             tg += f' <a class="pic-tip" href="#clock">{esc(topic["tip"][f])}</a>'
-        return (f'<div class="pic"><figure><img src="img/{f}.webp" srcset="thumb/{f}.webp {tw}w, img/{f}.webp {w}w" sizes="{sec["sizes"]}" '
+        return (f'<div class="pic"><figure><img src="img/{f}.webp" srcset="thumb/{f}.webp {tw}w, img/{f}.webp {w}w" sizes="{sizes}" '
                 f'width="{w}" height="{ht}" loading="lazy" decoding="async" alt="{esc(alt_of(topic, d, t, f, sec["noun"]))}">'
                 f'<figcaption>{esc(cap)}{tg}</figcaption></figure>{pic_line(topic, f, t)}</div>')
     load = 'fetchpriority="high"' if eager else 'loading="lazy"'
@@ -229,6 +243,37 @@ def guanwei(topic):
 '''
 
 
+def biz(topic):
+    """公司、店家賀圖小區塊（2027-01-01，測有多少人需要）：topic["biz"]＝dict(img 示範用的那張圖, demo 示範圖檔名, alt, h2, text=[…], btn, caption)；沒有就不輸出。
+    按鈕＝那張圖的領圖連結，機器人認得；點擊照常記 add_friend_click（location＝biz-sign），另外多記一個 biz_sign_click。"""
+    z = topic.get("biz")
+    if not z:
+        return ""
+    t = next(x[2] for x in images_of(topic) if x[1] == z["img"])
+    with Image.open(os.path.join(SITE_DIR, topic["slug"], z["demo"])) as im:
+        w, h = im.size
+    ps = "\n      ".join(f"<p>{x}</p>" for x in z["text"])
+    return f'''  <section id="biz" class="biz">
+    <figure><img src="{z["demo"]}" width="{w}" height="{h}" loading="lazy" decoding="async" alt="{esc(z["alt"])}"><figcaption>{esc(z["caption"])}</figcaption></figure>
+    <div>
+      <h2>{esc(z["h2"])}</h2>
+      {ps}
+      <a class="btn-line" href="{claim_url(topic["slug"], z["img"], t)}" rel="noopener" data-ga-loc="biz-sign" data-img="{z["img"]}">{LINE_ICON}<span>{esc(z["btn"])}</span></a>
+    </div>
+  </section>
+  <script>
+  document.querySelector('#biz .btn-line').addEventListener('click', function () {{
+    if (window.gtag) gtag('event', 'biz_sign_click', {{page: location.pathname, image_name: this.getAttribute('data-img'), transport_type: 'beacon'}});
+  }});
+  // 手機上這顆按鈕出現時，把右下角的浮動按鈕收起來，才不會蓋住（浮動按鈕在頁尾，這時還沒讀到，所以每次現找）
+  if (window.IntersectionObserver) new IntersectionObserver(function (e) {{
+    var f = document.querySelector('.float-cta');
+    if (f) f.style.visibility = e[e.length - 1].isIntersecting ? 'hidden' : '';
+  }}).observe(document.querySelector('#biz .btn-line'));
+  </script>
+'''
+
+
 def faq(topic):
     items = []
     for i, (q, ans) in enumerate(topic["faq"]):
@@ -242,6 +287,7 @@ def rel_card(t, prefix):
     src_slug, f, txt, d = first_image(t)
     folder, size = "img", 'width="800" height="800"'
     if any_size(t):  # 直式圖：用縮圖、裁成方形卡片
+        ensure_thumbs(t)  # 首頁比主題頁先產生，縮圖可能還沒做
         folder, (w, ht) = "thumb", size_of(src_slug, f, "thumb")
         size = f'width="{w}" height="{ht}" style="object-fit:cover"'
     return (f'<a class="rel-card" href="{prefix}{t["slug"]}/"><img src="{prefix}{src_slug}/{folder}/{f}.webp" {size} '
@@ -334,6 +380,42 @@ def info(topic):
     return "".join(out)
 
 
+def h2_html(topic, h2):
+    """rooms 頁的展間標題不在詞中間斷行（word-break: keep-all），「的」後面給一個可以斷的地方。"""
+    return esc(h2).replace("的", "的<wbr>") if topic.get("visual", {}).get("rooms") else esc(h2)
+
+
+def og_of(topic, base):
+    """分享預覽圖：有 visual.hero_pic 的頁用自己那張（800×800 的 jpg），其他頁回 None＝全站共用那張。"""
+    f = topic.get("visual", {}).get("hero_pic")
+    if not f or not has_img(topic, f):
+        return None
+    s, (_, t, _, d, *_) = next((s, x) for s in topic["sections"] for x in s["images"] if x[0] == f)
+    return f'{base}{topic["slug"]}/img/{f}.jpg', 800, 800, esc(alt_of(topic, d, t, f, s["noun"]))
+
+
+def room_head(topic):
+    """rooms 頁的頁首：大標題、小字、第一段、平面圖選單（一格一個展間，底色＝那間的牆色）、後面的段落。"""
+    cells = []
+    for s in topic["sections"]:
+        f = s.get("nav_img", s["images"][0][0])
+        img = (f'<img src="nav/{f}.webp" width="{NAV_PX}" height="{NAV_PX}" decoding="async" alt="{esc("".join(s["name"]))}" aria-hidden="true">'
+               if has_img(topic, f) else "")
+        name = "".join(f"<span>{esc(x)}</span>" for x in s["name"])
+        cells.append(f'      <li class="{s["cls"].split()[-1]}"><a href="#{s["id"]}">{img}<b>{name}</b></a></li>')
+    v = topic["visual"]
+    after = "\n  ".join(f'<p class="lead-after">{p}</p>' for p in v["lead_after"])
+    hero = ""
+    if v.get("hero_pic"):  # 頁首掛一張代表圖（也當分享預覽圖），按了跳到它的展間；手機用 thumb，和展間裡是同一個檔
+        s, (f, t, _, d, *_) = next((s, x) for s in topic["sections"] for x in s["images"] if x[0] == v["hero_pic"])
+        hero = (f'\n  <a class="hall-hero" href="#{s["id"]}"><img src="img/{f}.webp" srcset="thumb/{f}.webp {size_of(topic["slug"], f, "thumb")[0]}w, img/{f}.webp {size_of(topic["slug"], f)[0]}w" '
+                f'sizes="(max-width: 860px) 88vw, 480px" width="800" height="800" fetchpriority="high" decoding="async" alt="{esc(alt_of(topic, d, t, f, s["noun"]))}"></a>')
+    return (f'<h1>{topic.get("h1_html") or esc(topic["h1"])}</h1>\n  <p class="kicker">{esc(v["kicker"])}</p>{hero}\n  '
+            + "\n  ".join(f'<p class="lead">{p}</p>' for p in topic["lead"])
+            + f'\n  <nav class="hall-plan" aria-labelledby="plan-title">\n    <p id="plan-title">{esc(v["nav_title"])}</p>\n    <ul>\n'
+            + "\n".join(cells) + f'\n    </ul>\n  </nav>\n  {after}')
+
+
 def children(slug):
     return [t for t in TOPICS if t.get("parent") == slug]
 
@@ -391,14 +473,17 @@ def render(topic):
     if visual.get("hero_size"):
         hero_end = "</div></div>"
     hint = topic.get("copy", {}).get("save_hint", SAVE_HINT)
+    page_head = f'''{hero}<h1>{topic.get("h1_html") or esc(topic["h1"])}</h1>{hero_end}
+  {lead}
+  <ul class="topic-jump">{jump}</ul>{back}'''
+    if visual.get("rooms"):
+        page_head = room_head(topic)
     out = [f'''<main id="main" class="subpage topic" data-slug="{topic["slug"]}">
 <div class="wrap">
   <nav class="crumbs" aria-label="麵包屑"><a href="{HOME}">早安圖王</a><span aria-hidden="true">›</span>{mid}<span aria-current="page">{esc(topic["crumb"])}</span></nav>
 </div>
 <div class="wrap page-head">
-  {hero}<h1>{topic.get("h1_html") or esc(topic["h1"])}</h1>{hero_end}
-  {lead}
-  <ul class="topic-jump">{jump}</ul>{back}
+  {page_head}
 </div>
 
 <div class="wrap doc wide">
@@ -408,14 +493,14 @@ def render(topic):
     out.append(info(topic))
     first = True
     for i, s in enumerate(secs):
-        pics = "\n      ".join(pic(topic, f, t, d, eager=(first and j == 0 and not visual), sec=s)
+        pics = "\n      ".join(pic(topic, f, t, d, eager=(first and j == 0 and not visual), sec=s, lead=j == 0)
                                for j, (f, t, _, d, *_) in enumerate(x for x in s["images"] if has_img(topic, x[0])))
         first = False
         cls = f' class="{s["cls"]}"' if s.get("cls") else ""
         trust = "" if any_size(topic) and i else "\n      " + trust_line("tl-grid")
         box = wishes(s["wishes"]) + "\n" if s.get("wishes") else ""
         out.append(f'''  <section id="{s["id"]}"{cls}>
-    <h2>{esc(s["h2"])}</h2>
+    <h2>{h2_html(topic, s["h2"])}</h2>
     <p>{s["intro"]}</p>
 {hint if i == 0 else ""}    <div class="pic-grid">
       {pics}{trust}
@@ -424,6 +509,7 @@ def render(topic):
 ''')
         if i == 0:
             out.append(cta(topic, "top"))
+    out.append(biz(topic))
     out.append(wish_section(topic))
     out.append(after_save(topic))
     if topic["slug"] == "generator":
@@ -523,7 +609,7 @@ document.addEventListener('click', function (e) {
     return "".join(out)
 
 
-HOT_FIRST = ["new-year", "chinese-new-year", "christmas"]  # 首頁主打：排在「熱門主題」最前面（節日過了就換），其餘照 topics.py 的順序
+HOT_FIRST = ["new-year", "chinese-new-year", "cny-art", "christmas"]  # 首頁主打：排在「熱門主題」最前面（節日過了就換），其餘照 topics.py 的順序
 
 
 def hot_topics():

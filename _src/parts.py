@@ -8,8 +8,9 @@ OG_IMAGE = BASE + "img/og-image.jpg"
 OG_ALT = "早安圖王：在 LINE 打上名字，AI 做好專屬早安圖、長輩圖、生日與節慶祝福圖"
 
 
-def head(title, desc, path, body_class="", jsonld="", preload="", root="", stylesheet=""):
-    """root：頁面到網站根目錄的相對路徑（主題頁在子資料夾，傳 "../"）。"""
+def head(title, desc, path, body_class="", jsonld="", preload="", root="", stylesheet="", og=None):
+    """og：這頁自己的分享預覽圖 (網址, 寬, 高, alt)，沒給就用全站那張。root：頁面到網站根目錄的相對路徑（主題頁在子資料夾，傳 "../"）。"""
+    og_image, og_w, og_h, og_alt = og or (OG_IMAGE, 1200, 630, OG_ALT)
     extra_css = f'\n<link rel="stylesheet" href="{stylesheet}">' if stylesheet else ""
     url = BASE + path
     bc = f' class="{body_class}"' if body_class else ""
@@ -30,15 +31,15 @@ def head(title, desc, path, body_class="", jsonld="", preload="", root="", style
 <meta property="og:title" content="{title}">
 <meta property="og:description" content="{desc}">
 <meta property="og:url" content="{url}">
-<meta property="og:image" content="{OG_IMAGE}">
-<meta property="og:image:width" content="1200">
-<meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="{OG_ALT}">
+<meta property="og:image" content="{og_image}">
+<meta property="og:image:width" content="{og_w}">
+<meta property="og:image:height" content="{og_h}">
+<meta property="og:image:alt" content="{og_alt}">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="{title}">
 <meta name="twitter:description" content="{desc}">
-<meta name="twitter:image" content="{OG_IMAGE}">
-<meta name="twitter:image:alt" content="{OG_ALT}">
+<meta name="twitter:image" content="{og_image}">
+<meta name="twitter:image:alt" content="{og_alt}">
 {preload}<style>
 __FONT_FACE__
 </style>

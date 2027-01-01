@@ -137,7 +137,8 @@ for t in ALL_TOPICS:
     body = topic_page.render(t)
     visual = t.get("visual", {})
     body_class = "has-float" + (" " + visual["body_class"] if visual.get("body_class") else "")
-    built[fn] = (head(t["title"], t["desc"], t["slug"] + "/", body_class, jsonld_topic(t, body), "", root="../", stylesheet=visual.get("stylesheet", ""))
+    built[fn] = (head(t["title"], t["desc"], t["slug"] + "/", body_class, jsonld_topic(t, body), "", root="../", stylesheet=visual.get("stylesheet", ""),
+                      og=topic_page.og_of(t, BASE))
                  + header(fn, root="../") + body
                  # 主題頁的浮動按鈕直接講加好友能做什麼（首頁維持原文案）
                  + footer(float_cta=True, root="../", float_text="打上名字・免費 5 張"))
@@ -148,8 +149,10 @@ assert len(titles) == len(set(titles)), "title 重複"
 # 獨立頁的字型各自切一份：多用的字不會改變既有頁共用的字型檔（檔名含雜湊，會寫進每一頁的 <head>）
 used_fonts = set()
 solo = {t["slug"] + "/index.html" for t in SOLO_TOPICS}
-shared_css = fonts.build([h for f, h in built.items() if f not in solo], used_fonts)
-font_css = {f: fonts.build([h], used_fonts) if f in solo else shared_css for f, h in built.items()}
+# 既有頁後來補上、用到新字的段落標 class="own-font"：共用那份不算這一段，只有這一頁自己切一份（2027-01-01 服務條款補一條；其他頁的字型檔名才不會跟著換）
+no_own = lambda h: re.sub(r'<(\w+) class="own-font">[\s\S]*?</\1>', "", h)
+shared_css = fonts.build([no_own(h) for f, h in built.items() if f not in solo], used_fonts)
+font_css = {f: fonts.build([h], used_fonts) if f in solo or no_own(h) != h else shared_css for f, h in built.items()}
 fonts.clean(used_fonts)
 
 
