@@ -25,11 +25,11 @@
 <meta name="twitter:image" content="https://triplehai.com/zaoan/img/og-image.jpg">
 <meta name="twitter:image:alt" content="早安圖王：在 LINE 打上名字，AI 做好專屬早安圖、長輩圖、生日與節慶祝福圖">
 <style>
-@font-face{font-family:"Noto Serif TC";font-style:normal;font-weight:700;font-display:swap;src:url(../fonts/serif-700.4adfc07d.woff2) format("woff2")}
-@font-face{font-family:"Noto Serif TC";font-style:normal;font-weight:900;font-display:swap;src:url(../fonts/serif-900.cf66910c.woff2) format("woff2")}
-@font-face{font-family:"Noto Sans TC";font-style:normal;font-weight:400;font-display:swap;src:url(../fonts/sans-400.4568443b.woff2) format("woff2")}
-@font-face{font-family:"Noto Sans TC";font-style:normal;font-weight:700;font-display:swap;src:url(../fonts/sans-700.a61ca673.woff2) format("woff2")}
-@font-face{font-family:"Noto Sans TC";font-style:normal;font-weight:900;font-display:swap;src:url(../fonts/sans-900.f887e9cd.woff2) format("woff2")}
+@font-face{font-family:"Noto Serif TC";font-style:normal;font-weight:700;font-display:swap;src:url(../fonts/serif-700.5fc74fd8.woff2) format("woff2")}
+@font-face{font-family:"Noto Serif TC";font-style:normal;font-weight:900;font-display:swap;src:url(../fonts/serif-900.faab7a45.woff2) format("woff2")}
+@font-face{font-family:"Noto Sans TC";font-style:normal;font-weight:400;font-display:swap;src:url(../fonts/sans-400.18a85e12.woff2) format("woff2")}
+@font-face{font-family:"Noto Sans TC";font-style:normal;font-weight:700;font-display:swap;src:url(../fonts/sans-700.d5b5de6b.woff2) format("woff2")}
+@font-face{font-family:"Noto Sans TC";font-style:normal;font-weight:900;font-display:swap;src:url(../fonts/sans-900.763a95ac.woff2) format("woff2")}
 @font-face{font-family:"Ma Shan Zheng";font-style:normal;font-weight:400;font-display:swap;src:url(../fonts/brush-400.13be43dc.woff2) format("woff2")}
 </style>
 <link rel="stylesheet" href="../style.css">
@@ -181,6 +181,7 @@
       <li>有些家庭初一早上吃素，也有「初一不掃地」（怕把福氣掃出去）的說法，各家習慣不同。</li>
     </ul>
     <p>初二回娘家、初五迎財神，可以看<a href="../caishen/">初五迎財神圖片</a>；除夕的圖請看<a href="../cny-eve/">除夕早安圖</a>。</p>
+    <p>拜完年接著過正月十五，歡迎到<a href="../yuanxiao/">元宵節祝福圖</a>挑圖。</p>
     <p>初一想去廟裡走春？新年第一次進廟要注意什麼，看蓬萊仙闕的<a href="https://triplehai.com/temple/guide/chunjie-zouchun-2027.html?utm_source=zaoan&amp;utm_medium=cross_link&amp;utm_campaign=cny2027">初一走春拜拜整理</a>。</p>
   </section>
   <section id="morning">
@@ -384,7 +385,7 @@
       <a class="rel-card" href="../caishen/"><img src="../caishen/img/caishen-god-01.webp" width="800" height="800" loading="lazy" decoding="async" alt="初五迎財神圖片範例圖"><span>💰 初五迎財神圖片</span></a>
       <a class="rel-card" href="../deity/"><img src="../deity/img/deity-guanyin-01.webp" width="800" height="800" loading="lazy" decoding="async" alt="神明早安圖範例圖"><span>🙏 神明早安圖</span></a>
     </div>
-    <p class="rel-more">更多：<a href="../dongzhi/">冬至祝福圖</a>、<a href="../generator/">長輩圖產生器</a>、<a href="../christmas/">聖誕節祝福圖片</a>、<a href="../new-year/">元旦祝福圖</a>、<a href="../cold-weather/">天冷早安圖</a>、<a href="../kaigong/">開工早安圖</a>、<a href="../birthday/">生日快樂早安圖</a>、<a href="../morning/">早安圖</a>、<a href="../weekday/">星期一～日早安圖</a>、<a href="../good-night/">晚安圖</a>；<a href="/zaoan/">早安圖王首頁</a>、<a href="../pricing.html">價目與退款</a></p>
+    <p class="rel-more">更多：<a href="../dongzhi/">冬至祝福圖</a>、<a href="../generator/">長輩圖產生器</a>、<a href="../christmas/">聖誕節祝福圖片</a>、<a href="../new-year/">元旦祝福圖</a>、<a href="../cold-weather/">天冷早安圖</a>、<a href="../kaigong/">開工早安圖</a>、<a href="../yuanxiao/">元宵節祝福圖</a>、<a href="../birthday/">生日快樂早安圖</a>、<a href="../morning/">早安圖</a>、<a href="../weekday/">星期一～日早安圖</a>、<a href="../good-night/">晚安圖</a>；<a href="/zaoan/">早安圖王首頁</a>、<a href="../pricing.html">價目與退款</a></p>
   </section>
 </div>
 </main>
@@ -469,6 +470,115 @@ document.addEventListener('click', function (e) {
   }, {passive: true});
   document.addEventListener('touchend', function () { clearTimeout(timer); }, {passive: true});
   document.addEventListener('touchcancel', function () { clearTimeout(timer); }, {passive: true});
+})();
+</script>
+<script id="ab-mark">
+// 圖右下角小字的 A/B 測試（說明與開關在 _src/ab_mark.py）：a＝原圖、b＝印字版。訪客第一次操作頁面才分組、換圖。
+// 只換同一個 <img> 的 src；不 preventDefault、不蓋透明層，原生長按選單照舊
+(function () {
+  var KEY = 'zaoan_ab_mark', SKIP = [];
+  var imgs = Array.prototype.slice.call(document.querySelectorAll('.pic img'));
+  var slug = document.getElementById('main').getAttribute('data-slug');
+  var PREVIEW = /[?&]mark=b(&|$)/.test(location.search);  // 網址加 ?mark=b：自己預覽印字版，不分組、不送測試事件
+  var gtag0 = window.gtag, started = false, group = null, sent = {}, state = [];
+  var held = null, since = 0, menu = false, waiting = [];  // held＝手指正按著的圖（since＝從何時起）；menu＝長按選單可能還開著
+
+  function pickGroup() {  // 記不住（localStorage 不能用）就不分組：看原圖、不送測試事件
+    try {
+      var g = localStorage.getItem(KEY);
+      if (g !== 'a' && g !== 'b') { localStorage.setItem(KEY, Math.random() < 0.5 ? 'a' : 'b'); g = localStorage.getItem(KEY); }
+      return g === 'a' || g === 'b' ? g : null;
+    } catch (_) { return null; }
+  }
+  function send(kind, markState) {
+    if (sent[kind]) return;
+    sent[kind] = 1;
+    var p = {page_slug: slug, transport_type: 'beacon'};
+    if (markState) p.mark_state = markState;
+    gtag0('event', 'ab_mark_' + group + '_' + kind, p);
+  }
+  function start() {
+    if (started) return;
+    started = true;
+    ['scroll', 'pointermove', 'keydown'].forEach(function (t) { window.removeEventListener(t, start); });
+    group = PREVIEW ? 'b' : gtag0 ? pickGroup() : null;
+    if (!group) return;
+    if (PREVIEW) { imgs.forEach(swap); return; }
+    // 跟著既有事件送：原本的事件先照原樣送出，再送這一組的
+    window.gtag = function (cmd, name, p) {
+      gtag0.apply(this, arguments);
+      if (cmd !== 'event') return;
+      if (name === 'image_save_intent') {
+        var s = state[p.image_index - 1];
+        send('save', group === 'b' && s !== 'shown' ? s : '');
+      } else if (name === 'add_friend_click') send('add');
+    };
+    send('view');
+    if (group === 'b') imgs.forEach(swap);
+  }
+
+  function whenFree(img, fn) { if (img === held) waiting.push(fn); else fn(); }
+  function release() {
+    held = null; menu = false;
+    waiting.splice(0).forEach(function (fn) { fn(); });
+  }
+  function isLoaded(img) { return img.complete && img.naturalWidth > 0; }
+  function swap(img, i) {
+    var src = img.getAttribute('src'), m = src.match(/([\w-]+)\.webp$/);
+    if (!m || SKIP.indexOf(m[1]) >= 0) { state[i] = 'skip'; return; }
+    state[i] = 'pending';
+    var url = 'img-m/' + m[1] + '.webp';
+    whenFree(img, function () {
+      if (img.getAttribute('loading') === 'lazy' && !isLoaded(img)) direct(img, i, src, url);
+      else preload(img, i, url);
+    });
+  }
+  // 還沒載入的 lazy 圖：直接改 src；印字版載入失敗就改回原圖
+  function direct(img, i, src, url) {
+    function done(e) {
+      img.removeEventListener('load', done); img.removeEventListener('error', done);
+      if (e.type === 'load') state[i] = 'shown';
+      else { state[i] = 'failed'; img.setAttribute('src', src); }
+    }
+    img.addEventListener('load', done); img.addEventListener('error', done);
+    img.setAttribute('src', url);
+  }
+  // 已載入的圖：印字版先下載、解碼好再換；decoding 改 sync，換的那一格才不會先畫空白
+  function preload(img, i, url) {
+    var pre = new Image();
+    function ready() {
+      whenFree(img, function () { img.decoding = 'sync'; img.setAttribute('src', url); state[i] = 'shown'; });
+    }
+    pre.onload = function () { if (pre.decode) pre.decode().then(ready, ready); else ready(); };
+    pre.onerror = function () { state[i] = 'failed'; };
+    pre.src = url;
+  }
+
+  // 手指按著的那張先不換，放開再換。長按選單可能還開著的時候（收到 contextmenu 或 touchcancel，或按了 0.4 秒以上才放開），
+  // 等下一次碰頁面（或滑鼠移動）才換，存圖途中不會被換掉
+  function picImg(e) { return e.target && e.target.closest ? e.target.closest('.pic img') : null; }
+  var passive = {passive: true};
+  document.addEventListener('touchstart', function (e) {
+    if (e.touches.length === 1) {
+      var img = picImg(e);
+      if (img !== held) { release(); held = img; }
+      menu = false; since = Date.now();
+    }
+    start();
+  }, passive);
+  document.addEventListener('touchend', function (e) {
+    if (e.touches.length || menu) return;
+    if (held && Date.now() - since >= 400) menu = true; else release();
+  }, passive);
+  document.addEventListener('touchcancel', function () { if (held) menu = true; }, passive);
+  document.addEventListener('contextmenu', function (e) {
+    var img = picImg(e);
+    if (!img) return;
+    if (img !== held) { release(); held = img; }
+    menu = true;
+  });
+  document.addEventListener('pointermove', function (e) { if (menu && e.pointerType === 'mouse') release(); }, passive);
+  ['scroll', 'pointermove', 'keydown'].forEach(function (t) { window.addEventListener(t, start, passive); });
 })();
 </script>
 <footer class="site-footer">
