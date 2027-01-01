@@ -1,0 +1,171 @@
+/* 只有新年桌布頁（body.wall-dawn）載入；共用的 style.css 不動。
+   整頁是一個早上：頁首＝日出前的海，往下捲天色慢慢亮，到「怎麼設成桌布」天全亮。
+   大標題的字站在海平線上（--hz＝頁首圖海平線的高度，換頁首圖要重量），下面是它的倒影。 */
+.wall-dawn {
+  --hz: 75.3%;
+  --sea: #15173a; --night: #1b1e4b; --dusk: #2c2353; --plum: #573058; --rose: #a3485f; --peach: #f3b48a; --day: #eef2f8;
+  --ink: #1c2144; --ink-soft: #454b6b; --card: #fff; --rule: #cfd6e6; --red: #a8324a; --red-deep: #86243a;
+  --pad: max(20px, calc(50% - 600px));
+  background: var(--day); color: var(--ink); font-size: 18px; line-height: 1.8;
+}
+.wall-dawn::before { display: none; }
+
+/* 頁首 */
+.wall-dawn .topbar { background: #171549; border-bottom: 0; box-shadow: none; backdrop-filter: none; }
+.wall-dawn .brand-name { color: #fff; }
+.wall-dawn .brand-sub { color: #c6c9e6; }
+.wall-dawn .seal { background: #f6c79c; color: #2a1a3c; box-shadow: none; }
+.wall-dawn .nav a { color: #e9eaf7; background: none; border-color: transparent; }
+.wall-dawn .nav a:hover { background: #2b2f69; color: #fff; }
+.wall-dawn .topic { background: #171549; }
+.wall-dawn .topic > .wrap { max-width: none; padding-inline: 0; }
+.wall-dawn .crumbs { padding: 14px var(--pad); color: #c6c9e6; font-size: 16px; }
+.wall-dawn .crumbs a { color: #c6c9e6; }
+.wall-dawn .topic .page-head { padding: 0 0 64px; background: var(--sea); text-align: left; }
+.wp-hero { position: relative; overflow: hidden; }
+.wp-hero picture { display: block; }
+.wp-hero img { display: block; width: 100%; height: auto; }
+.wall-dawn .wp-hero::after { content: ""; position: absolute; inset: auto 0 -1px; height: 24%; background: linear-gradient(transparent, var(--sea)); }
+.wall-dawn .hero-words { position: absolute; z-index: 1; left: var(--pad); right: var(--pad); bottom: calc(100% - var(--hz)); }
+.wall-dawn .page-head h1 { display: flex; align-items: baseline; gap: .16em; margin: 0; font-family: var(--serif); font-weight: 900; font-size: clamp(56px, 8.4vw, 132px); line-height: .8; letter-spacing: 0; color: #fff3e2; text-shadow: none; -webkit-box-reflect: below .03em linear-gradient(transparent 45%, rgba(255, 255, 255, .26)); }
+.wall-dawn .page-head h1::after { display: none; }
+.wall-dawn .page-head h1 .y { font-size: 1.34em; letter-spacing: -.02em; }
+.wall-dawn .page-head h1 .t { position: relative; top: -.085em; } /* 漢字的筆畫會低過數字的底線，往上提到同一條海平線 */
+.wall-dawn .page-head > p { max-width: none; margin: 0; padding: 0 var(--pad); color: #eceefb; font-size: 20px; text-wrap: pretty; }
+.wall-dawn .page-head > .wp-hero + p { padding-top: 26px; font-family: var(--serif); font-weight: 700; font-size: 27px; line-height: 1.6; }
+.wall-dawn .page-head > p + p { margin-top: 10px; }
+.wall-dawn .page-head a { color: #ffc9a2; }
+.wall-dawn .topic-jump { max-width: none; margin: 28px 0 0; padding: 0 var(--pad); justify-content: flex-start; gap: 12px; }
+.wall-dawn .topic-jump a { display: inline-flex; align-items: center; min-height: 48px; padding: 8px 22px; border: 1px solid #7d82c0; border-radius: 999px; background: none; color: #fff; font-size: 18px; box-shadow: none; }
+.wall-dawn .topic-jump a:hover { background: #fff3e2; border-color: #fff3e2; color: #1b1e4b; }
+
+/* 天色：每一段自己的漸層，接縫同色 */
+.wall-dawn .doc.wide { max-width: none; padding: 0; background: var(--day); }
+.wall-dawn .doc.wide > * { max-width: none; }
+.wall-dawn .doc > section { margin: 0; padding: 72px var(--pad); scroll-margin-top: 70px; }
+.wall-dawn .doc > .wp-pick { padding-top: 24px; background: linear-gradient(var(--sea), var(--night)); color: #f3f4fd; }
+.wall-dawn .doc > .wp-words { background: linear-gradient(var(--night), var(--dusk)); color: #f3f4fd; }
+.wall-dawn #cta-top { background: var(--night); }
+.wall-dawn .doc > .wp-calendar { padding-bottom: 120px; background: linear-gradient(var(--dusk), var(--plum) 46%, var(--rose)); color: #fff; }
+.wall-dawn .doc > .wp-plain { padding-top: 150px; padding-bottom: 110px; background: radial-gradient(ellipse 760px 190px at 50% 200px, #ffe9c4 0, #ffe3b800 100%), linear-gradient(var(--rose), var(--peach) 200px, #f8d3b4 520px, var(--day)); color: #2c1c33; }
+
+.wall-dawn .doc h2 { display: block; margin: 0 0 8px; padding: 0; border: 0; background: none; font-family: var(--serif); font-size: 40px; line-height: 1.35; letter-spacing: .01em; color: inherit; text-wrap: balance; }
+.wall-dawn .doc > section > p { max-width: 38em; margin: 0; text-wrap: pretty; }
+.wall-dawn .wp-plain > h2, .wall-dawn .doc > .wp-plain > p { margin-inline: auto; text-align: center; }
+
+/* 圖：直式、圓角像手機螢幕 */
+.wall-page .pic-grid { display: flex; flex-wrap: wrap; justify-content: center; gap: 48px 32px; margin: 36px 0 0; }
+.wall-page .pic { flex: 0 0 auto; width: calc(25% - 24px); padding: 0; border: 0; border-radius: 0; background: none; box-shadow: none; }
+.wall-page .pic figure { margin: 0; }
+.wall-page .pic img { width: 100%; height: auto; aspect-ratio: 9 / 16; border-radius: 26px; object-fit: cover; }
+.wall-dawn .pic img { box-shadow: 0 0 0 1px #ffffff40, 0 18px 40px #0a0b2a66; }
+.wall-dawn .wp-plain .pic img { box-shadow: 0 16px 34px #5a30404d; }
+.wall-page .wp-calendar .pic, .wall-page .wp-cute .pic { width: calc(33.33% - 40px); max-width: 340px; }
+.wall-page .wp-calendar .pic-grid, .wall-page .wp-cute .pic-grid { gap: 52px 56px; }
+.wall-page .pic figcaption { padding: 16px 0 10px; font-family: var(--serif); font-size: 20px; line-height: 1.4; color: inherit; }
+.wall-page .pic-tag { display: table; margin: 6px auto 0; padding: 2px 12px; border: 1px solid currentColor; border-radius: 999px; font-family: var(--sans); font-weight: 500; font-size: 16px; line-height: 1.6; }
+.wall-page .pic-line { display: block; margin-top: auto; padding: 11px 8px; min-height: 50px; border: 0; border-radius: 999px; font-size: 17px; line-height: 1.5; text-align: center; text-decoration: none; }
+.wall-page .pic-line span { text-decoration: none; }
+.wall-dawn .doc .pic-line { background: #fff3e2; color: #17402c; }
+.wall-dawn .doc .pic-line b { color: #0a5a33; }
+.wall-dawn .doc .pic-line:hover { background: #ffd9b5; }
+.wall-dawn .doc .wp-plain .pic-line { background: #fff; }
+.wall-page .pic-grid > .tl-grid, .wall-page .pic-grid > .after-save { flex: 0 0 100%; width: 100%; }
+.wall-page .pic-grid .tl-grid { margin-top: -8px; }
+.wall-dawn .wp-pick .trust-line { color: #c6c9e6; }
+.wall-dawn .wp-pick .trust-line .tl-ok { color: #8fdcb0; }
+
+.wall-page .doc .pic-tip { display: block; margin-top: 6px; font-family: var(--sans); font-weight: 500; font-size: 16px; line-height: 1.5; color: inherit; text-decoration: underline; text-underline-offset: 3px; text-wrap: balance; }
+
+/* 領圖提示、長按後的提示 */
+.wall-dawn .doc > section > .save-hint { max-width: none; margin: 24px 0 0; padding: 18px 24px; border: 0; border-left: 5px solid #f6b98a; border-radius: 0 10px 10px 0; background: #2a2e68; box-shadow: none; color: #f3f4fd; font-size: 19px; }
+.wall-dawn .save-hint b { color: #fff; }
+.wall-page .after-save { width: auto; margin: 0; border: 0; border-radius: 18px; background: #fff; color: var(--ink); box-shadow: 0 14px 30px #0a0b2a40; }
+.wall-page .after-save .as-thumb { width: 90px; height: 160px; aspect-ratio: auto; border-radius: 12px; }
+
+/* 加好友 */
+.wall-page .topic-cta { margin: 0; padding: 48px var(--pad) 64px; border: 0; border-radius: 0; background: none; box-shadow: none; text-align: center; }
+.wall-page .topic-cta .cta-title { font-size: 31px; }
+.wall-dawn #cta-top, .wall-dawn #cta-top p { color: #f3f4fd; }
+.wall-dawn #cta-top .trust-line { color: #c6c9e6; }
+.wall-dawn #cta-top .trust-line .tl-ok { color: #8fdcb0; }
+.wall-dawn #cta-bottom { background: #dde5f2; }
+
+/* 接到羊年桌布 */
+.wall-dawn .doc > .wp-next { padding-block: 0 72px; }
+.wall-dawn .doc > .wp-next p { max-width: 34em; margin-inline: auto; padding: 20px 26px; border-radius: 18px; background: #a51c26; color: #fff4dc; font-size: 20px; text-align: center; text-wrap: balance; }
+.wall-dawn .doc .wp-next p a { color: #ffe3a1; font-weight: 900; }
+
+/* 怎麼設成桌布 */
+.wall-page .wp-steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 32px 48px; margin-top: 28px; }
+.wall-page .wp-steps h3 { margin: 0 0 14px; padding-bottom: 12px; border-bottom: 3px solid currentColor; font-family: var(--serif); font-size: 26px; line-height: 1.4; }
+.wall-page .wp-steps .flow { margin: 0 0 20px; gap: 0; }
+.wall-page .flow li { padding: 10px 0 10px 50px; border: 0; border-radius: 0; background: none; box-shadow: none; font-size: 18px; line-height: 1.7; text-wrap: pretty; }
+.wall-page .flow li::before { left: 0; top: 10px; width: 34px; height: 34px; border-radius: 50%; font-size: 18px; line-height: 34px; background: var(--red); color: #fff; }
+.wall-page .wp-brand { margin: 0 0 2px; font-weight: 900; font-size: 19px; }
+.wall-page .wp-clock { max-width: 46em; margin-top: 12px; padding: 22px 26px; border-radius: 18px; background: var(--card); scroll-margin-top: 80px; }
+.wall-page .wp-clock h3 { margin: 0 0 6px; font-size: 22px; }
+.wall-page .wp-clock p { margin: 0; text-align: left; }
+.wall-page .doc > section > .wp-note { margin-top: 12px; color: var(--ink-soft); }
+
+/* 常見問題、相關、頁尾 */
+.wall-page .doc .faq { max-width: none; margin: 20px 0 0; }
+.wall-page .faq details { margin: 0; border: 0; border-top: 1px solid var(--rule); border-radius: 0; background: none; box-shadow: none; }
+.wall-page .faq details:last-child { border-bottom: 1px solid var(--rule); }
+.wall-page .faq summary { padding-left: 4px; font-size: 21px; color: var(--ink); }
+.wall-page .faq details[open] summary { border-bottom: 0; }
+.wall-page .faq .ans { max-width: 42em; padding: 0 4px 22px; color: var(--ink-soft); font-size: 18px; }
+.wall-page .doc p a, .wall-page .doc .ans a { color: var(--red); }
+.wall-page .doc .btn-line { color: #fff; }
+.wall-page .rel-grid { margin-top: 24px; gap: 20px; }
+.wall-page .rel-card { padding: 0 0 10px; border: 0; border-radius: 18px; overflow: hidden; background: var(--card); color: var(--ink); }
+.wall-page .rel-card img { border-radius: 0; }
+.wall-page .rel-card span { word-break: keep-all; overflow-wrap: anywhere; }
+.wall-page .doc > section > .rel-more { max-width: none; margin-top: 22px; }
+.wall-dawn .site-footer { margin-top: 0; border-top: 0; background: #2d4a82; color: #e8eefb; }
+.wall-dawn .site-footer a, .wall-dawn .foot-brand b, .wall-dawn .site-footer .qr-desk p { color: #fff; }
+.wall-dawn .foot-brand .seal { color: #2a1a3c; }
+.wall-page :focus-visible { outline: 3px solid #f0913f; outline-offset: 3px; }
+
+@media (max-width: 1240px) and (min-width: 721px) {
+  .wall-page { --pad: 32px; }
+  .wall-page .wp-calendar .pic, .wall-page .wp-cute .pic { width: calc(33.33% - 24px); }
+  .wall-page .wp-calendar .pic-grid, .wall-page .wp-cute .pic-grid { gap: 44px 36px; }
+}
+@media (max-width: 999px) { .wall-page .wp-steps { grid-template-columns: 1fr; } }
+@media (max-width: 860px) { .wall-page .nav a { background: none; border-color: transparent; } }
+@media (max-width: 720px) {
+  .wall-page { --pad: 16px; }
+  .wall-page .nav { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0; }
+  .wall-page .nav a { padding: 4px 5px; min-height: 44px; border: 0; font-size: 16px; }
+  .wall-page .crumbs { padding: 8px 16px; }
+  .wp-hero img { aspect-ratio: 4 / 5; object-fit: cover; }
+  .wall-dawn .page-head h1 { display: block; font-size: 21.5vw; line-height: .96; -webkit-box-reflect: below .03em linear-gradient(transparent 68%, rgba(255, 255, 255, .26)); }
+  .wall-dawn .page-head h1 span { display: block; }
+  .wall-dawn .page-head h1 .y { font-size: 1.52em; line-height: .86; letter-spacing: -.03em; }
+  .wall-dawn .page-head h1 .t { line-height: .84; margin-top: .26em; }
+  .wall-dawn .topic .page-head { padding-bottom: 40px; }
+  .wall-dawn .page-head > .wp-hero + p { padding-top: 16px; font-size: 22px; }
+  .wall-dawn .page-head > p { font-size: 18px; }
+  .wall-dawn .topic-jump { gap: 10px; margin-top: 20px; }
+  .wall-dawn .topic-jump a { padding: 6px 16px; font-size: 17px; }
+  .wall-page .doc > section { padding-block: 44px; scroll-margin-top: 10px; }
+  .wall-dawn .doc > .wp-pick { padding-top: 12px; }
+  .wall-dawn .doc > .wp-next { padding-block: 0 44px; }
+  .wall-dawn .doc > .wp-calendar { padding-bottom: 64px; }
+  .wall-dawn .doc > .wp-plain { padding-top: 120px; padding-bottom: 64px; background: radial-gradient(ellipse 320px 130px at 50% 140px, #ffe9c4 0, #ffe3b800 100%), linear-gradient(var(--rose), var(--peach) 150px, #f8d3b4 420px, var(--day)); }
+  .wall-page .doc h2 { font-size: 29px; word-break: keep-all; overflow-wrap: anywhere; }
+  .wall-page .doc .pic-grid { gap: 30px 14px; margin-top: 26px; }
+  .wall-page .doc .pic { width: calc(50% - 7px); }
+  .wall-page .pic img { border-radius: 18px; }
+  .wall-page .pic figcaption { padding: 10px 0 8px; font-size: 18px; }
+  .wall-page .pic-tag { padding: 1px 10px; }
+  .wall-page .pic-line { padding: 8px 4px; border-radius: 16px; font-size: 16px; }
+  .wall-dawn .doc > section > .save-hint { padding: 14px 16px; font-size: 18px; }
+  .wall-page .topic-cta { padding: 36px 20px 48px; }
+  .wall-page .topic-cta .cta-title { font-size: 24px; word-break: keep-all; overflow-wrap: anywhere; }
+  .wall-page .faq summary { font-size: 19px; }
+  .wall-page .rel-grid { gap: 12px; }
+  .wall-page .float-cta { left: 14px; right: 14px; bottom: max(12px, env(safe-area-inset-bottom)); }
+  .wall-page .float-cta a { width: 100%; min-height: 56px; justify-content: center; }
+}

@@ -96,9 +96,13 @@ def pic(topic, f, t, d, eager=False, sec=None):
         w, ht = size_of(topic["slug"], f)
         tw = size_of(topic["slug"], f, "thumb")[0]
         cap = topic.get("captions", {}).get(f, t)
+        tg = topic.get("tags", {}).get(f)  # 選填：(class, 字)，圖說後面的小標籤（桌布頁：適合鎖定畫面／主畫面）
+        tg = f' <span class="pic-tag {tg[0]}">{esc(tg[1])}</span>' if tg else ""
+        if topic.get("tip", {}).get(f):  # 選填：淺色桌布的提醒，連到下面改時鐘顏色的說明
+            tg += f' <a class="pic-tip" href="#clock">{esc(topic["tip"][f])}</a>'
         return (f'<div class="pic"><figure><img src="img/{f}.webp" srcset="thumb/{f}.webp {tw}w, img/{f}.webp {w}w" sizes="{sec["sizes"]}" '
                 f'width="{w}" height="{ht}" loading="lazy" decoding="async" alt="{esc(alt_of(topic, d, t, f, sec["noun"]))}">'
-                f'<figcaption>{esc(cap)}</figcaption></figure>{pic_line(topic, f, t)}</div>')
+                f'<figcaption>{esc(cap)}{tg}</figcaption></figure>{pic_line(topic, f, t)}</div>')
     load = 'fetchpriority="high"' if eager else 'loading="lazy"'
     return (f'<div class="pic"><figure><img src="img/{f}.webp" width="800" height="800" {load} decoding="async" '
             f'alt="{esc(alt_of(topic, d, t))}"><figcaption>「{esc(t.replace(" ", "　"))}」</figcaption></figure>'

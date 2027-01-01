@@ -1,0 +1,149 @@
+/* 只有羊年手機桌布頁（body.wall-goat）載入；共用的 style.css 不動。.wall-page 開頭的規則和 new-year-wallpaper.css 相同。
+   版面＝一床羊毛：頁首是紅色山坡上的小羊，往下的淺色段落上緣都是一排羊毛捲（--wool），深色段落（墨綠、朱紅）夾在中間。 */
+.wall-goat {
+  --crimson: #a51c26; --deep: #7a111b; --green: #163a31; --wool-c: #fbf6ec; --butter: #ffe3a1;
+  --ink: #33191a; --ink-soft: #5d4443; --card: #fff; --rule: #e3d5c3; --red: #a51c26; --red-deep: #7a111b;
+  --pad: max(20px, calc(50% - 600px));
+  --wool: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='360' height='84' viewBox='0 0 360 84'%3E%3Ccircle cx='-360.0' cy='42.8' r='21.9' fill='%23fbf6ec'/%3E%3Ccircle cx='-330.4' cy='43.4' r='24.9' fill='%23fbf6ec'/%3E%3Ccircle cx='-296.9' cy='41.1' r='23.8' fill='%23fbf6ec'/%3E%3Ccircle cx='-264.7' cy='39.9' r='19.5' fill='%23fbf6ec'/%3E%3Ccircle cx='-238.3' cy='40.5' r='19.3' fill='%23fbf6ec'/%3E%3Ccircle cx='-212.2' cy='43.3' r='19.6' fill='%23fbf6ec'/%3E%3Ccircle cx='-185.7' cy='37.4' r='22.8' fill='%23fbf6ec'/%3E%3Ccircle cx='-154.9' cy='42.2' r='20.1' fill='%23fbf6ec'/%3E%3Ccircle cx='-127.8' cy='36.4' r='24.6' fill='%23fbf6ec'/%3E%3Ccircle cx='-94.5' cy='40.8' r='24.2' fill='%23fbf6ec'/%3E%3Ccircle cx='-61.8' cy='43.6' r='27.8' fill='%23fbf6ec'/%3E%3Ccircle cx='-24.3' cy='41.7' r='26.7' fill='%23fbf6ec'/%3E%3Ccircle cx='0.0' cy='42.8' r='21.9' fill='%23fbf6ec'/%3E%3Ccircle cx='29.6' cy='43.4' r='24.9' fill='%23fbf6ec'/%3E%3Ccircle cx='63.1' cy='41.1' r='23.8' fill='%23fbf6ec'/%3E%3Ccircle cx='95.3' cy='39.9' r='19.5' fill='%23fbf6ec'/%3E%3Ccircle cx='121.7' cy='40.5' r='19.3' fill='%23fbf6ec'/%3E%3Ccircle cx='147.8' cy='43.3' r='19.6' fill='%23fbf6ec'/%3E%3Ccircle cx='174.3' cy='37.4' r='22.8' fill='%23fbf6ec'/%3E%3Ccircle cx='205.1' cy='42.2' r='20.1' fill='%23fbf6ec'/%3E%3Ccircle cx='232.2' cy='36.4' r='24.6' fill='%23fbf6ec'/%3E%3Ccircle cx='265.5' cy='40.8' r='24.2' fill='%23fbf6ec'/%3E%3Ccircle cx='298.2' cy='43.6' r='27.8' fill='%23fbf6ec'/%3E%3Ccircle cx='335.7' cy='41.7' r='26.7' fill='%23fbf6ec'/%3E%3Ccircle cx='360.0' cy='42.8' r='21.9' fill='%23fbf6ec'/%3E%3Ccircle cx='389.6' cy='43.4' r='24.9' fill='%23fbf6ec'/%3E%3Ccircle cx='423.1' cy='41.1' r='23.8' fill='%23fbf6ec'/%3E%3Ccircle cx='455.3' cy='39.9' r='19.5' fill='%23fbf6ec'/%3E%3Ccircle cx='481.7' cy='40.5' r='19.3' fill='%23fbf6ec'/%3E%3Ccircle cx='507.8' cy='43.3' r='19.6' fill='%23fbf6ec'/%3E%3Ccircle cx='534.3' cy='37.4' r='22.8' fill='%23fbf6ec'/%3E%3Ccircle cx='565.1' cy='42.2' r='20.1' fill='%23fbf6ec'/%3E%3Ccircle cx='592.2' cy='36.4' r='24.6' fill='%23fbf6ec'/%3E%3Ccircle cx='625.5' cy='40.8' r='24.2' fill='%23fbf6ec'/%3E%3Ccircle cx='658.2' cy='43.6' r='27.8' fill='%23fbf6ec'/%3E%3Ccircle cx='695.7' cy='41.7' r='26.7' fill='%23fbf6ec'/%3E%3Crect y='42' width='360' height='42' fill='%23fbf6ec'/%3E%3Cpath d='M-346.4 45.8a13.6 13.6 0 1 0 -23.1 6.8a6.8 6.8 0 1 0 10.9 -6.8' fill='none' stroke='%23dfcfb6' stroke-width='2.4' stroke-linecap='round'/%3E%3Cpath d='M-345.8 46.4a15.4 15.4 0 1 1 26.2 7.7a7.7 7.7 0 1 1 -12.3 -7.7' fill='none' stroke='%23dfcfb6' stroke-width='2.4' stroke-linecap='round'/%3E%3Cpath d='M-282.1 44.1a14.8 14.8 0 1 0 -25.1 7.4a7.4 7.4 0 1 0 11.8 -7.4' fill='none' stroke='%23dfcfb6' stroke-width='2.4' stroke-linecap='round'/%3E%3Cpath d='M-276.8 42.9a12.1 12.1 0 1 1 20.6 6.1a6.1 6.1 0 1 1 -9.7 -6.1' fill='none' stroke='%23dfcfb6' stroke-width='2.4' stroke-linecap='round'/%3E%3Cpath d='M-226.4 43.5a12.0 12.0 0 1 0 -20.4 6.0a6.0 6.0 0 1 0 9.6 -6.0' fill='none' stroke='%23dfcfb6' stroke-width='2.4' stroke-linecap='round'/%3E%3Cpath d='M-224.4 46.3a12.2 12.2 0 1 1 20.7 6.1a6.1 6.1 0 1 1 -9.7 -6.1' fill='none' stroke='%23dfcfb6' stroke-width='2.4' stroke-linecap='round'/%3E%3Cpath d='M-171.6 40.4a14.1 14.1 0 1 0 -24.1 7.1a7.1 7.1 0 1 0 11.3 -7.1' fill='none' stroke='%23dfcfb6' stroke-width='2.4' stroke-linecap='round'/%3E%3Cpath d='M-167.4 45.2a12.5 12.5 0 1 1 21.2 6.2a6.2 6.2 0 1 1 -10.0 -6.2' fill='none' stroke='%23dfcfb6' stroke-width='2.4' stroke-linecap='round'/%3E%3Cpath d='M-112.5 39.4a15.3 15.3 0 1 0 -26.0 7.6a7.6 7.6 0 1 0 12.2 -7.6' fill='none' stroke='%23dfcfb6' stroke-width='2.4' stroke-linecap='round'/%3E%3Cpath d='M-109.5 43.8a15.0 15.0 0 1 1 25.5 7.5a7.5 7.5 0 1 1 -12.0 -7.5' fill='none' stroke='%23dfcfb6' stroke-width='2.4' stroke-linecap='round'/%3E%3Cpath d='M-44.6 46.6a17.2 17.2 0 1 0 -29.3 8.6a8.6 8.6 0 1 0 13.8 -8.6' fill='none' stroke='%23dfcfb6' stroke-width='2.4' stroke-linecap='round'/%3E%3Cpath d='M-40.9 44.7a16.6 16.6 0 1 1 28.2 8.3a8.3 8.3 0 1 1 -13.3 -8.3' fill='none' stroke='%23dfcfb6' stroke-width='2.4' stroke-linecap='round'/%3E%3Cpath d='M13.6 45.8a13.6 13.6 0 1 0 -23.1 6.8a6.8 6.8 0 1 0 10.9 -6.8' fill='none' stroke='%23dfcfb6' stroke-width='2.4' stroke-linecap='round'/%3E%3Cpath d='M14.2 46.4a15.4 15.4 0 1 1 26.2 7.7a7.7 7.7 0 1 1 -12.3 -7.7' fill='none' stroke='%23dfcfb6' stroke-width='2.4' stroke-linecap='round'/%3E%3Cpath d='M77.9 44.1a14.8 14.8 0 1 0 -25.1 7.4a7.4 7.4 0 1 0 11.8 -7.4' fill='none' stroke='%23dfcfb6' stroke-width='2.4' stroke-linecap='round'/%3E%3Cpath d='M83.2 42.9a12.1 12.1 0 1 1 20.6 6.1a6.1 6.1 0 1 1 -9.7 -6.1' fill='none' stroke='%23dfcfb6' stroke-width='2.4' stroke-linecap='round'/%3E%3Cpath d='M133.6 43.5a12.0 12.0 0 1 0 -20.4 6.0a6.0 6.0 0 1 0 9.6 -6.0' fill='none' stroke='%23dfcfb6' stroke-width='2.4' stroke-linecap='round'/%3E%3Cpath d='M135.6 46.3a12.2 12.2 0 1 1 20.7 6.1a6.1 6.1 0 1 1 -9.7 -6.1' fill='none' stroke='%23dfcfb6' stroke-width='2.4' stroke-linecap='round'/%3E%3Cpath d='M188.4 40.4a14.1 14.1 0 1 0 -24.1 7.1a7.1 7.1 0 1 0 11.3 -7.1' fill='none' stroke='%23dfcfb6' stroke-width='2.4' stroke-linecap='round'/%3E%3Cpath d='M192.6 45.2a12.5 12.5 0 1 1 21.2 6.2a6.2 6.2 0 1 1 -10.0 -6.2' fill='none' stroke='%23dfcfb6' stroke-width='2.4' stroke-linecap='round'/%3E%3Cpath d='M247.5 39.4a15.3 15.3 0 1 0 -26.0 7.6a7.6 7.6 0 1 0 12.2 -7.6' fill='none' stroke='%23dfcfb6' stroke-width='2.4' stroke-linecap='round'/%3E%3Cpath d='M250.5 43.8a15.0 15.0 0 1 1 25.5 7.5a7.5 7.5 0 1 1 -12.0 -7.5' fill='none' stroke='%23dfcfb6' stroke-width='2.4' stroke-linecap='round'/%3E%3Cpath d='M315.4 46.6a17.2 17.2 0 1 0 -29.3 8.6a8.6 8.6 0 1 0 13.8 -8.6' fill='none' stroke='%23dfcfb6' stroke-width='2.4' stroke-linecap='round'/%3E%3Cpath d='M319.1 44.7a16.6 16.6 0 1 1 28.2 8.3a8.3 8.3 0 1 1 -13.3 -8.3' fill='none' stroke='%23dfcfb6' stroke-width='2.4' stroke-linecap='round'/%3E%3Cpath d='M373.6 45.8a13.6 13.6 0 1 0 -23.1 6.8a6.8 6.8 0 1 0 10.9 -6.8' fill='none' stroke='%23dfcfb6' stroke-width='2.4' stroke-linecap='round'/%3E%3Cpath d='M374.2 46.4a15.4 15.4 0 1 1 26.2 7.7a7.7 7.7 0 1 1 -12.3 -7.7' fill='none' stroke='%23dfcfb6' stroke-width='2.4' stroke-linecap='round'/%3E%3Cpath d='M437.9 44.1a14.8 14.8 0 1 0 -25.1 7.4a7.4 7.4 0 1 0 11.8 -7.4' fill='none' stroke='%23dfcfb6' stroke-width='2.4' stroke-linecap='round'/%3E%3Cpath d='M443.2 42.9a12.1 12.1 0 1 1 20.6 6.1a6.1 6.1 0 1 1 -9.7 -6.1' fill='none' stroke='%23dfcfb6' stroke-width='2.4' stroke-linecap='round'/%3E%3Cpath d='M493.6 43.5a12.0 12.0 0 1 0 -20.4 6.0a6.0 6.0 0 1 0 9.6 -6.0' fill='none' stroke='%23dfcfb6' stroke-width='2.4' stroke-linecap='round'/%3E%3Cpath d='M495.6 46.3a12.2 12.2 0 1 1 20.7 6.1a6.1 6.1 0 1 1 -9.7 -6.1' fill='none' stroke='%23dfcfb6' stroke-width='2.4' stroke-linecap='round'/%3E%3Cpath d='M548.4 40.4a14.1 14.1 0 1 0 -24.1 7.1a7.1 7.1 0 1 0 11.3 -7.1' fill='none' stroke='%23dfcfb6' stroke-width='2.4' stroke-linecap='round'/%3E%3Cpath d='M552.6 45.2a12.5 12.5 0 1 1 21.2 6.2a6.2 6.2 0 1 1 -10.0 -6.2' fill='none' stroke='%23dfcfb6' stroke-width='2.4' stroke-linecap='round'/%3E%3Cpath d='M607.5 39.4a15.3 15.3 0 1 0 -26.0 7.6a7.6 7.6 0 1 0 12.2 -7.6' fill='none' stroke='%23dfcfb6' stroke-width='2.4' stroke-linecap='round'/%3E%3Cpath d='M610.5 43.8a15.0 15.0 0 1 1 25.5 7.5a7.5 7.5 0 1 1 -12.0 -7.5' fill='none' stroke='%23dfcfb6' stroke-width='2.4' stroke-linecap='round'/%3E%3Cpath d='M675.4 46.6a17.2 17.2 0 1 0 -29.3 8.6a8.6 8.6 0 1 0 13.8 -8.6' fill='none' stroke='%23dfcfb6' stroke-width='2.4' stroke-linecap='round'/%3E%3Cpath d='M679.1 44.7a16.6 16.6 0 1 1 28.2 8.3a8.3 8.3 0 1 1 -13.3 -8.3' fill='none' stroke='%23dfcfb6' stroke-width='2.4' stroke-linecap='round'/%3E%3C/svg%3E");
+  background: var(--wool-c); color: var(--ink); font-size: 18px; line-height: 1.8;
+}
+.wall-goat::before { display: none; }
+
+/* 頁首 */
+.wall-goat .topbar { background: #9a010e; border-bottom: 0; box-shadow: none; backdrop-filter: none; }
+.wall-goat .brand-name { color: #fff; }
+.wall-goat .brand-sub { color: #f3cfc4; }
+.wall-goat .seal { background: var(--butter); color: var(--deep); box-shadow: none; }
+.wall-goat .nav a { color: #fdeee4; background: none; border-color: transparent; }
+.wall-goat .nav a:hover { background: #7a111b; color: #fff; }
+.wall-goat .topic { background: #9a010e; } /* ＝頁首圖最上緣的顏色，換圖要重取 */
+.wall-goat .topic > .wrap { max-width: none; padding-inline: 0; }
+.wall-goat .crumbs { padding: 14px var(--pad); color: #f6d9cd; font-size: 16px; }
+.wall-goat .crumbs a { color: #f6d9cd; }
+.wall-goat .topic .page-head { padding: 0 0 56px; background: var(--wool-c); text-align: center; }
+.wall-goat .wp-hero::after { content: ""; position: absolute; inset: auto 0 -2px; height: 84px; background: var(--wool) 50% 100% repeat-x; }
+.wall-goat .hero-words { position: absolute; left: 0; right: 0; top: 13%; }
+.wall-goat .page-head h1 { margin: 0; font-family: var(--sans); font-weight: 900; font-size: clamp(54px, 8vw, 124px); line-height: 1.1; letter-spacing: .03em; color: #fff4dc; text-shadow: 0 .05em 0 #6d0d17; }
+.wall-goat .page-head h1::after { display: none; }
+.wall-goat .page-head > p { max-width: 42em; margin: 0 auto; padding: 0 20px; color: var(--ink); font-size: 19px; text-wrap: balance; }
+.wall-goat .page-head > .wp-hero + p { padding-top: 22px; font-weight: 900; font-size: 25px; line-height: 1.6; }
+.wall-goat .page-head > p + p { margin-top: 8px; }
+.wall-goat .page-head a { color: var(--crimson); }
+.wall-goat .topic-jump { margin-top: 24px; gap: 12px; }
+.wall-goat .topic-jump a { display: inline-flex; align-items: center; min-height: 48px; padding: 8px 24px; border: 0; border-radius: 999px; background: var(--crimson); color: #fff; font-size: 18px; box-shadow: none; }
+.wall-goat .topic-jump a:hover { background: var(--deep); color: #fff; }
+
+/* 段落底色與羊毛花邊 */
+.wall-goat .doc.wide { max-width: none; padding: 0; background: var(--wool-c); }
+.wall-goat .doc.wide > * { max-width: none; }
+.wall-goat .doc > section { position: relative; margin: 0; padding: 72px var(--pad); scroll-margin-top: 70px; }
+.wall-goat .doc > .wp-pick { padding-top: 16px; }
+.wall-goat .doc > .wp-design { padding-bottom: 150px; background: var(--green); color: #f4ead2; }
+.wall-goat .doc > .wp-words { padding-bottom: 150px; background: var(--crimson); color: #fff3e0; }
+.wall-goat .doc > .wp-words::after { content: ""; position: absolute; left: 0; right: 0; bottom: -2px; height: 84px; background: var(--wool) 50% 100% repeat-x; }
+.wall-goat .doc > .wp-design { padding-bottom: 88px; }
+.wall-goat #cta-top { background: var(--butter); }
+.wall-goat #cta-bottom { background: var(--butter); }
+.wall-goat .doc h2 { display: block; margin: 0 0 8px; padding: 0; border: 0; background: none; text-align: center; font-family: var(--sans); font-weight: 900; font-size: 40px; line-height: 1.35; letter-spacing: .02em; color: inherit; text-wrap: balance; }
+.wall-goat .doc > section > p { max-width: 38em; margin: 0 auto; text-align: center; text-wrap: balance; }
+
+/* 共用 */
+.wp-hero { position: relative; overflow: hidden; }
+.wp-hero picture { display: block; }
+.wp-hero img { display: block; width: 100%; height: auto; }
+.wall-page .pic-grid { display: flex; flex-wrap: wrap; justify-content: center; gap: 48px 32px; margin: 36px 0 0; }
+.wall-page .pic { flex: 0 0 auto; width: calc(25% - 24px); padding: 0; border: 0; border-radius: 0; background: none; box-shadow: none; }
+.wall-page .pic figure { margin: 0; }
+.wall-page .pic img { width: 100%; height: auto; aspect-ratio: 9 / 16; border-radius: 26px; object-fit: cover; }
+.wall-page .wp-calendar .pic, .wall-page .wp-cute .pic { width: calc(33.33% - 40px); max-width: 340px; }
+.wall-page .wp-calendar .pic-grid, .wall-page .wp-cute .pic-grid { gap: 52px 56px; }
+.wall-page .pic figcaption { padding: 16px 0 10px; font-family: var(--serif); font-size: 20px; line-height: 1.4; color: inherit; }
+.wall-page .pic-tag { display: table; margin: 6px auto 0; padding: 2px 12px; border: 1px solid currentColor; border-radius: 999px; font-family: var(--sans); font-weight: 500; font-size: 16px; line-height: 1.6; }
+.wall-page .pic-line { display: block; margin-top: auto; padding: 11px 8px; min-height: 50px; border: 0; border-radius: 999px; font-size: 17px; line-height: 1.5; text-align: center; text-decoration: none; }
+.wall-page .pic-line span { text-decoration: none; }
+.wall-page .pic-grid > .tl-grid, .wall-page .pic-grid > .after-save { flex: 0 0 100%; width: 100%; }
+.wall-page .pic-grid .tl-grid { margin-top: -8px; }
+.wall-page .doc .pic-tip { display: block; margin-top: 6px; font-family: var(--sans); font-weight: 500; font-size: 16px; line-height: 1.5; color: inherit; text-decoration: underline; text-underline-offset: 3px; text-wrap: balance; }
+.wall-page .after-save { width: auto; margin: 0; border: 0; border-radius: 18px; background: #fff; color: var(--ink); box-shadow: 0 14px 30px #0a0b2a40; }
+.wall-page .after-save .as-thumb { width: 90px; height: 160px; aspect-ratio: auto; border-radius: 12px; }
+.wall-page .topic-cta { margin: 0; padding: 48px var(--pad) 64px; border: 0; border-radius: 0; background: none; box-shadow: none; text-align: center; }
+.wall-page .topic-cta .cta-title { font-size: 31px; }
+.wall-page .wp-steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 32px 48px; margin-top: 28px; }
+.wall-page .wp-steps h3 { margin: 0 0 14px; padding-bottom: 12px; border-bottom: 3px solid currentColor; font-family: var(--serif); font-size: 26px; line-height: 1.4; }
+.wall-page .wp-steps .flow { margin: 0 0 20px; gap: 0; }
+.wall-page .flow li { padding: 10px 0 10px 50px; border: 0; border-radius: 0; background: none; box-shadow: none; font-size: 18px; line-height: 1.7; text-wrap: pretty; }
+.wall-page .flow li::before { left: 0; top: 10px; width: 34px; height: 34px; border-radius: 50%; font-size: 18px; line-height: 34px; background: var(--red); color: #fff; }
+.wall-page .wp-brand { margin: 0 0 2px; font-weight: 900; font-size: 19px; }
+.wall-page .wp-clock { max-width: 46em; margin-top: 12px; padding: 22px 26px; border-radius: 18px; background: var(--card); scroll-margin-top: 80px; }
+.wall-page .wp-clock h3 { margin: 0 0 6px; font-size: 22px; }
+.wall-page .wp-clock p { margin: 0; text-align: left; }
+.wall-page .doc > section > .wp-note { margin-top: 12px; color: var(--ink-soft); }
+.wall-page .doc .faq { max-width: none; margin: 20px 0 0; }
+.wall-page .faq details { margin: 0; border: 0; border-top: 1px solid var(--rule); border-radius: 0; background: none; box-shadow: none; }
+.wall-page .faq details:last-child { border-bottom: 1px solid var(--rule); }
+.wall-page .faq summary { padding-left: 4px; font-size: 21px; color: var(--ink); }
+.wall-page .faq details[open] summary { border-bottom: 0; }
+.wall-page .faq .ans { max-width: 42em; padding: 0 4px 22px; color: var(--ink-soft); font-size: 18px; }
+.wall-page .doc p a, .wall-page .doc .ans a { color: var(--red); }
+.wall-page .doc .btn-line { color: #fff; }
+.wall-page .rel-grid { margin-top: 24px; gap: 20px; }
+.wall-page .rel-card { padding: 0 0 10px; border: 0; border-radius: 18px; overflow: hidden; background: var(--card); color: var(--ink); }
+.wall-page .rel-card img { border-radius: 0; }
+.wall-page .rel-card span { word-break: keep-all; overflow-wrap: anywhere; }
+.wall-page .doc > section > .rel-more { max-width: none; margin-top: 22px; }
+.wall-page :focus-visible { outline: 3px solid #f0913f; outline-offset: 3px; }
+@media (max-width: 999px) { .wall-page .wp-steps { grid-template-columns: 1fr; } }
+@media (max-width: 860px) { .wall-page .nav a { background: none; border-color: transparent; } }
+
+/* 這頁的圖、按鈕、提示 */
+.wall-goat .topic-cta .cta-title, .wall-goat .wp-steps h3, .wall-goat .wp-clock h3, .wall-goat .pic figcaption, .wall-goat .faq summary { font-family: var(--sans); font-weight: 900; }
+.wall-goat .pic img { box-shadow: 0 16px 32px #3b0f1240; }
+.wall-goat .doc .pic-line { background: #fff; color: #17402c; box-shadow: inset 0 0 0 2px #0a7a44; }
+.wall-goat .doc .pic-line b { color: #0a5a33; }
+.wall-goat .doc .pic-line:hover { background: #e3f5ea; }
+.wall-goat .doc .wp-design .pic-line, .wall-goat .doc .wp-words .pic-line { box-shadow: none; }
+.wall-goat .doc > section > .save-hint { max-width: 820px; margin: 24px auto 0; padding: 16px 26px; border: 0; border-radius: 22px; background: var(--butter); box-shadow: none; color: var(--ink); font-size: 19px; text-align: center; text-wrap: balance; }
+.wall-goat .doc > section > .wp-note { text-align: left; margin-inline: 0; }
+.wall-goat .doc > #faq > h2, .wall-goat .doc > #save > h2, .wall-goat .doc > #related > h2 { text-align: left; }
+.wall-goat .site-footer { margin-top: 0; border-top: 0; background: var(--deep); color: #fbe3d6; }
+.wall-goat .site-footer a, .wall-goat .foot-brand b, .wall-goat .site-footer .qr-desk p { color: #fff; }
+
+@media (max-width: 1240px) and (min-width: 721px) {
+  .wall-page { --pad: 32px; }
+  .wall-page .wp-calendar .pic, .wall-page .wp-cute .pic { width: calc(33.33% - 24px); }
+  .wall-page .wp-calendar .pic-grid, .wall-page .wp-cute .pic-grid { gap: 44px 36px; }
+}
+@media (max-width: 720px) {
+  .wall-page { --pad: 16px; }
+  .wall-page .nav { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0; }
+  .wall-page .nav a { padding: 4px 5px; min-height: 44px; border: 0; font-size: 16px; }
+  .wall-page .crumbs { padding: 8px 16px; }
+  .wp-hero img { aspect-ratio: 4 / 5; object-fit: cover; }
+  .wall-page .doc > section { padding-block: 44px; scroll-margin-top: 10px; }
+  .wall-page .doc h2 { font-size: 29px; word-break: keep-all; overflow-wrap: anywhere; }
+  .wall-page .doc .pic-grid { gap: 30px 14px; margin-top: 26px; }
+  .wall-page .doc .pic { width: calc(50% - 7px); }
+  .wall-page .pic img { border-radius: 18px; }
+  .wall-page .pic figcaption { padding: 10px 0 8px; font-size: 18px; }
+  .wall-page .pic-tag { padding: 1px 10px; }
+  .wall-page .pic-line { padding: 8px 4px; border-radius: 16px; font-size: 16px; }
+  .wall-page .topic-cta { padding: 36px 20px 48px; }
+  .wall-page .topic-cta .cta-title { font-size: 24px; word-break: keep-all; overflow-wrap: anywhere; }
+  .wall-page .faq summary { font-size: 19px; }
+  .wall-page .rel-grid { gap: 12px; }
+  .wall-page .float-cta { left: 14px; right: 14px; bottom: max(12px, env(safe-area-inset-bottom)); }
+  .wall-page .float-cta a { width: 100%; min-height: 56px; justify-content: center; }
+}
+@media (max-width: 1240px) and (min-width: 721px) { .wall-goat .pic { width: calc(25% - 24px); } }
+@media (max-width: 720px) {
+  .wall-goat .hero-words { top: 9%; }
+  .wall-goat .page-head h1 { font-size: 19vw; line-height: 1.08; letter-spacing: .01em; word-break: keep-all; }
+  .wall-goat .topic .page-head { padding-bottom: 32px; }
+  .wall-goat .page-head > .wp-hero + p { padding-top: 14px; font-size: 22px; }
+  .wall-goat .page-head > p { font-size: 18px; text-wrap: pretty; }
+  .wall-goat .topic-jump { gap: 10px; }
+  .wall-goat .topic-jump a { padding: 6px 18px; font-size: 17px; }
+  .wall-goat .doc > .wp-pick { padding-top: 8px; }
+  .wall-goat .doc > .wp-words { padding-bottom: 110px; }
+  .wall-goat .doc > section > .save-hint { padding: 14px 18px; font-size: 18px; }
+}

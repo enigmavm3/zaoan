@@ -458,7 +458,7 @@ dict(
   ("元旦祝福語怎麼寫比較得體？",
    ["短短一句就好：新年快樂＋平安健康。例如「2027 新年快樂！祝您新的一年平安健康、萬事如意。」給長輩可以加一句「天冷多穿一點」。給朋友、同事、客戶、家族群組的句子，整理在<a href=\"#wishes\">元旦祝福語</a>，可以直接複製。"]),
  ],
- related=["christmas", "chinese-new-year", "dongzhi", "generator"],
+ related=["christmas", "chinese-new-year", "dongzhi", "generator"], more_extra=["new-year-wallpaper", "goat-wallpaper"],
 ),
 
 # ───────────────────────────── 5. 天冷早安圖 ─────────────────────────────
@@ -1204,7 +1204,7 @@ dict(
    ["看你要傳給誰，講幾句平常會說的關心就好。傳給長輩或爸媽，可以多關心身體，提醒過年後早晚還冷；傳給朋友，輕鬆問候有沒有吃湯圓、祝平安順心就很自然。",
     "如果一時想不到要打哪一句，這頁的<a href=\"#wishes\">元宵節祝福語</a>都幫你寫好了，點過去就能直接複製。"]),
  ],
- related=["chinese-new-year", "cny-day1", "dongzhi", "generator"],
+ related=["chinese-new-year", "cny-day1", "dongzhi", "generator"], more_extra=["goat-wallpaper"],
 ),
 
 # ═════════════════════════ 第三批（2026-12-04） ═════════════════════════
@@ -1844,6 +1844,9 @@ dict(
  more_only=["chinese-new-year", "birthday", "good-night", "weekday", "almanac"],
 ),
 ]
+
+from wallpapers import WALL_TOPICS  # 手機桌布兩頁（新年、羊年）：內容在 wallpapers.py
+SOLO_TOPICS += WALL_TOPICS
 
 TOPIC_BY_SLUG = {t["slug"]: t for t in TOPICS + SOLO_TOPICS}
 
