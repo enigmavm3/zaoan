@@ -104,6 +104,13 @@
 - 看數字：看到與點擊＝GA4 `cross_promo_view`、`cross_promo_click`（`promo`＝guanwei，`page`＝哪一頁）；新好友＝觀微閣 LINE 後台「分析 › 好友 › 加入管道」。`add_friend_click` 不含這些點擊
 - 撤下：`GUANWEI_LINE` 改回空字串再 build
 
+## 圖上印「早安圖王」的 A/B 測試（2026-12-31 負責人核准，2027-01-01 上線，跑到 2/11）
+
+- cold-weather 與過年五頁（chinese-new-year、cny-eve、cny-day1、caishen、kaigong）的範例圖：a 組看原圖，b 組看右下角印「早安圖王」小字的圖，各半；同一個瀏覽器固定同一組（localStorage `zaoan_ab_mark`）。程式與說明在 `_src/ab_mark.py`
+- 訪客第一次操作頁面才分組、換圖；HTML、sitemap、JSON-LD、領圖連結都是原圖，LINE 送出的也是原圖。印字版在 `{slug}/img-m/`（96 張、12.3 MB），build 自動補；加新圖要自己看右下角有沒有壓到字，有就加進 `AB_MARK_SKIP`
+- 看數字：GA4 事件的使用者人數，`ab_mark_a_view`／`ab_mark_b_view`（分母）、`ab_mark_*_save`（長按存圖）、`ab_mark_*_add`（按加好友）；每次開頁每種最多一次。b 組存的那張當時沒印字時，save 多帶 `mark_state`（pending／failed／skip）
+- 關掉：`AB_MARK_PAGES` 改成 `()` 再 build，頁面和測試前逐字相同；sitemap 的 lastmod 不會因為開關測試而變
+
 ## 頁面清單
 
 | # | 網址 | 主關鍵字 | title 年份 | 範例圖 | 狀態 |

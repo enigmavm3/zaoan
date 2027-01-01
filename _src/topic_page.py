@@ -14,6 +14,7 @@ import os
 
 from PIL import Image
 
+import ab_mark
 from line_claim import claim_url
 from parts import HOME, LINE_ICON, LINE_URL, line_btn, qr_desk, trust_line
 from topics import LINE_CTA, TOPIC_BY_SLUG, TOPICS, iter_images
@@ -513,6 +514,7 @@ document.addEventListener('click', function (e) {
 })();
 </script>
 ''')
+    out.append(ab_mark.script(topic, images_of(topic)))
     return "".join(out)
 
 
