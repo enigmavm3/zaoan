@@ -62,6 +62,7 @@ with sync_playwright() as p:
     for name, vp in [("mobile", {"width": 375, "height": 812}), ("desktop", {"width": 1366, "height": 900})]:
         ctx = b.new_context(viewport=vp, device_scale_factor=1 if name == "desktop" else 2,
                             is_mobile=(name == "mobile"), has_touch=(name == "mobile"))
+        ctx.route("**/*", lambda r: r.continue_() if r.request.url.startswith((f"http://localhost:{PORT}/", "data:", "blob:")) else r.abort())  # 擋外連：檢查不可以算進 GA4
         for pg in PAGES:
             page = ctx.new_page()
             page.on("response", lambda r: bad_resp.append((r.status, r.url)) if r.status >= 400 else None)
