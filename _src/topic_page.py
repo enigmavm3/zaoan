@@ -166,11 +166,11 @@ def wish_section(topic):
 
 
 def poems(topic):
-    """圖上的詩句出自哪裡（質感早安圖）：poems＝dict(id, h2, intro, rows=[(圖檔名, 詩句, 出處)])；點詩句跳到那張圖。沒有就不輸出。"""
+    """圖上的詩句出自哪裡（質感早安圖）：poems＝dict(id, h2, intro, rows=[(圖檔名, 詩句, 出處[, 補充說明])])；點詩句跳到那張圖。沒有就不輸出。"""
     z = topic.get("poems")
     if not z:
         return ""
-    lis = "\n".join(f'      <li><a href="#pic-{f}">{esc(line)}</a><span>{esc(src)}</span></li>' for f, line, src in z["rows"])
+    lis = "\n".join(f'      <li{chr(32) + chr(99) + "lass=" + chr(34) + "has-note" + chr(34) if note else ""}><a href="#pic-{f}">{esc(line)}</a><span>{esc(src)}{"<br>" + esc(note[0]) if note else ""}</span></li>' for f, line, src, *note in z["rows"])
     return f'''  <section id="{z["id"]}">
     <h2>{esc(z["h2"])}</h2>
     <p>{z["intro"]}</p>
@@ -645,7 +645,7 @@ document.addEventListener('click', function (e) {
     return "".join(out)
 
 
-HOT_FIRST = ["new-year", "chinese-new-year", "cny-art", "valentine", "womens-day", "morning-art", "christmas"]  # 首頁主打：排在「熱門主題」最前面（節日過了就換），其餘照 topics.py 的順序
+HOT_FIRST = ["new-year", "chinese-new-year", "cny-art", "cold-art", "valentine", "womens-day", "morning-art", "christmas"]  # 首頁主打：排在「熱門主題」最前面（節日過了就換），其餘照 topics.py 的順序
 
 
 def hot_topics():
