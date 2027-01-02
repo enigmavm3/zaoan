@@ -166,11 +166,11 @@ def wish_section(topic):
 
 
 def poems(topic):
-    """圖上的詩句出自哪裡（質感早安圖）：poems＝dict(id, h2, intro, rows=[(圖檔名, 詩句, 出處[, 補充說明])])；點詩句跳到那張圖。沒有就不輸出。"""
+    """圖上的詩句出自哪裡（多畫風早安圖）：poems＝dict(id, h2, intro, rows=[(圖檔名, 詩句, 出處[, 補充說明])])；點詩句跳到那張圖。沒有就不輸出。"""
     z = topic.get("poems")
     if not z:
         return ""
-    wide = ' class="has-note"'  # 有補充說明的那格放寬（天冷質感圖的「狸奴」）
+    wide = ' class="has-note"'  # 有補充說明的那格放寬（冬天問候圖的「狸奴」）
     lis = "\n".join(f'      <li{wide if note else ''}><a href="#pic-{f}">{esc(line)}</a><span>{esc(src)}{"<br>" + esc(note[0]) if note else ""}</span></li>' for f, line, src, *note in z["rows"])
     return f'''  <section id="{z["id"]}">
     <h2>{esc(z["h2"])}</h2>
@@ -440,7 +440,7 @@ def room_head(topic):
         s, (f, t, _, d, *_) = next((s, x) for s in topic["sections"] for x in s["images"] if x[0] == v["hero_pic"])
         hero = (f'\n  <a class="hall-hero" href="#{s["id"]}"><img src="img/{f}.webp" srcset="thumb/{f}.webp {size_of(topic["slug"], f, "thumb")[0]}w, img/{f}.webp {size_of(topic["slug"], f)[0]}w" '
                 f'sizes="(max-width: 860px) 88vw, 480px" width="800" height="800" fetchpriority="high" decoding="async" alt="{esc(alt_of(topic, d, t, f, s["noun"]))}"></a>')
-    if v.get("hero_pics"):  # 封面放好幾張（質感早安圖），每張跳到自己那一區
+    if v.get("hero_pics"):  # 封面放好幾張（多畫風早安圖），每張跳到自己那一區
         cells4 = []
         for f4 in v["hero_pics"]:
             s, (f, t, _, d, *_) = next((s, x) for s in topic["sections"] for x in s["images"] if x[0] == f4)

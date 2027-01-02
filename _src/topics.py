@@ -1308,7 +1308,7 @@ dict(
     ("morning-flower-02", "早安 陽光滿滿", "a wide sunflower field under a clear blue sky with a few white clouds", "藍天白雲下一整片盛開的向日葵花田", "codex:photo"),
     ("morning-flower-03", "早安 美好一天", "blue and purple hydrangeas with dew drops", "水彩畫的藍色、紫色繡球花，花瓣和葉子上有露珠", "codex:watercolor"),
     ("morning-flower-04", "早安 心情美麗", "a field of white calla lilies with green stems, morning mist", "油畫風的白色海芋花田，遠山有晨霧與日出", "codex:oil"),
-    ("morning-flower-05", "早安 花開見喜", "red camellias and two small butterflies on ivory satin", "刺繡質感的紅色山茶花，旁邊兩隻小蝴蝶", "codex:embroidery"),
+    ("morning-flower-05", "早安 花開見喜", "red camellias and two small butterflies on ivory satin", "刺繡的紅色山茶花，旁邊兩隻小蝴蝶", "codex:embroidery"),
     ("morning-flower-06", "早安 春風滿面", "pink cherry blossom branches and swallows, turquoise paper background", "剪紙風的粉紅櫻花與兩隻燕子，襯著土耳其藍底色", "codex:papercut"),
    ],
    wishes=["早安！送您一朵花，今天的好心情從這裡開始。",
@@ -1329,7 +1329,7 @@ dict(
   dict(id="pet", h2="可愛早安圖：狗狗、貓咪、小動物", intro="慢跑的柴犬、伸懶腰的橘貓、排隊的小鴨，傳給孫子或姐妹淘，一早就有笑容。",
    images=[
     ("morning-pet-01", "早安 精神飽滿", "a cheerful shiba dog jogging with a red headband, yellow background", "可愛插畫，綁著紅頭巾的柴犬開心慢跑", "codex:cute"),
-    ("morning-pet-02", "早安 伸個懶腰", "an orange tabby felt cat stretching on a round green rug", "羊毛氈質感的橘色虎斑貓，在綠色圓地毯上伸懶腰", "codex:felt"),
+    ("morning-pet-02", "早安 伸個懶腰", "an orange tabby felt cat stretching on a round green rug", "羊毛氈的橘色虎斑貓，在綠色圓地毯上伸懶腰", "codex:felt"),
     ("morning-pet-03", "早安 鳥語花香", "two small green white-eye birds on a branch of pink blossoms, soft green background", "兩隻綠繡眼停在粉紅色的櫻花枝上", "codex:photo"),
     ("morning-pet-04", "早安 排隊出發", "a mother duck followed by four yellow ducklings on a blue pond", "黏土風的鴨媽媽戴著花帽，帶四隻黃色小鴨在池塘排隊游水", "codex:clay"),
     ("morning-pet-05", "早安 開心就好", "two brown rabbits among white daisies and clover", "水彩畫的兩隻棕色兔子，坐在白色雛菊和幸運草裡", "codex:watercolor"),
@@ -1341,7 +1341,7 @@ dict(
   dict(id="peace", h2="早安圖：平安健康、平安喜樂", intro="傳給長輩，最實在的還是「平安」和「健康」。蘭花、松鶴、葫蘆、蘋果、枇杷，都有好意頭。想要觀音、媽祖、土地公保佑的，請看<a href=\"../deity/\">神明早安圖</a>。",
    images=[
     ("morning-peace-01", "早安 平安喜樂", "a white porcelain teapot and cup next to a pot of white orchids on a light wooden table", "木桌上的白瓷茶壺、一杯熱茶與一盆白色蝴蝶蘭", "codex:photo"),
-    ("morning-peace-02", "早安 健康長壽", "two red-crowned cranes under a green pine, on dusty-blue silk", "刺繡質感的兩隻丹頂鶴，站在青松下的岩石上", "codex:embroidery"),
+    ("morning-peace-02", "早安 健康長壽", "two red-crowned cranes under a green pine, on dusty-blue silk", "刺繡的兩隻丹頂鶴，站在青松下的岩石上", "codex:embroidery"),
     ("morning-peace-03", "早安 福祿平安", "three golden gourds on a curling green vine, red paper background", "剪紙風的三個金黃葫蘆與綠色藤蔓，大紅底色", "codex:papercut"),
     ("morning-peace-04", "早安 平平安安", "a bowl of red apples on a white cloth", "油畫風的一碗紅蘋果，裝在青花瓷碗裡", "codex:oil"),
     ("morning-peace-05", "早安 健康第一", "a carrot, a broccoli and a tomato with happy little faces doing exercise, light blue background", "可愛插畫，紅蘿蔔、花椰菜和番茄笑著一起做運動", "codex:cute"),
@@ -1357,7 +1357,7 @@ dict(
     ("morning-energy-03", "早安 活力滿滿", "a red bicycle with a basket of flowers on a riverside path", "復古海報風的紅色腳踏車，車籃裝滿花，停在河邊鳳凰木下", "codex:retro"),
     ("morning-energy-04", "早安 好事會來", "three colourful hot-air balloons over small green hills", "黏土風的三顆彩色熱氣球，飛在綠色小山丘上", "codex:clay"),
     ("morning-energy-05", "雨過天晴 早安", "a soft rainbow over green fields after rain", "水彩畫的雨後彩虹，跨過綠色稻田，旁邊開著粉紅繡球花", "codex:watercolor"),
-    ("morning-energy-06", "早安 笑一個", "a smiling felt sun between two fluffy white clouds, sky-blue background", "羊毛氈質感的笑臉太陽，兩旁有白白的雲", "codex:felt"),
+    ("morning-energy-06", "早安 笑一個", "a smiling felt sun between two fluffy white clouds, sky-blue background", "羊毛氈的笑臉太陽，兩旁有白白的雲", "codex:felt"),
    ],
    wishes=["早安！昨天的煩惱放下，今天重新開始。",
            "慢一點沒關係，有在往前走就很好。早安！",
@@ -1425,7 +1425,7 @@ dict(
   dict(id="wednesday", h2="星期三早安圖", intro="一週走到中間，提醒親友停下來喝口茶、喘口氣。",
    images=[
     ("weekday-wed-01", "星期三早安 事事順心", "white magnolia branch with a blue bird", "工筆畫的白色玉蘭花，枝頭停著一隻藍色小鳥", "codex:gongbi"),
-    ("weekday-wed-02", "星期三早安 喝口好茶", "a felt teapot and two small cups on a pink cloth", "羊毛氈質感的茶壺和兩杯熱茶，繡著粉紅色小花", "codex:felt"),
+    ("weekday-wed-02", "星期三早安 喝口好茶", "a felt teapot and two small cups on a pink cloth", "羊毛氈的茶壺和兩杯熱茶，繡著粉紅色小花", "codex:felt"),
     ("weekday-wed-03", "星期三 過一半了", "one half-full plain coffee cup seen from the side, teal background, white lettering", "藍綠色底、白色大字，下方一個玻璃杯剛好剩半杯果汁", "codex:minimal"),
    ],
    wishes=["星期三早安！這禮拜過一半了，喝口茶休息一下。",
@@ -1444,7 +1444,7 @@ dict(
    images=[
     ("weekday-fri-01", "星期五早安 週末快到了", "a sailing boat on a sparkling blue sea", "油畫風的白色帆船，航行在陽光閃耀的藍色大海上", "codex:oil"),
     ("weekday-fri-02", "星期五 辛苦了", "a cup of latte and a small bunch of yellow flowers on a windowsill", "窗邊木桌上的一杯拉花咖啡，旁邊一瓶黃色小花", "codex:photo"),
-    ("weekday-fri-03", "星期五早安 開開心心", "colourful wild flowers and a bee on white linen", "刺繡質感的粉紅波斯菊與小野花，一隻蜜蜂飛過來", "codex:embroidery"),
+    ("weekday-fri-03", "星期五早安 開開心心", "colourful wild flowers and a bee on white linen", "刺繡的粉紅波斯菊與小野花，一隻蜜蜂飛過來", "codex:embroidery"),
    ],
    wishes=["星期五早安！忙了一個禮拜，今天早點下班。",
            "禮拜五，這週辛苦了，晚上吃點好的。",
@@ -1452,7 +1452,7 @@ dict(
   dict(id="saturday", h2="星期六早安圖、週末早安圖", intro="週末早安圖不用催人早起，祝對方出去走走，或在家好好休息。寫著「週末愉快」那張，星期六、星期日都能傳。",
    images=[
     ("weekday-sat-01", "星期六早安 出去走走", "a green hiking backpack and a straw hat on a hilltop, wide mountain view", "復古海報風的綠色登山背包和草帽，前方是層層高山與雲霧", "codex:retro"),
-    ("weekday-sat-02", "星期六早安 好好休息", "a grey felt cat asleep in a small hammock", "羊毛氈質感的灰色虎斑貓，在吊床上睡得很甜", "codex:felt"),
+    ("weekday-sat-02", "星期六早安 好好休息", "a grey felt cat asleep in a small hammock", "羊毛氈的灰色虎斑貓，在吊床上睡得很甜", "codex:felt"),
     ("weekday-sat-03", "週末愉快", "a picnic blanket with a basket, watermelon slices and sandwiches on green grass", "黏土風的草地野餐，有竹籃、西瓜和三明治", "codex:clay"),
    ],
    wishes=["星期六早安！天氣好就出去走走，曬曬太陽。",
@@ -1506,7 +1506,7 @@ dict(
   dict(id="pet", h2="可愛晚安圖：睡著的小動物", intro="戴睡帽的貓頭鷹、睡在雲上的小象、沙發上的貓咪，傳給孫子和朋友都討喜。",
    images=[
     ("night-pet-01", "晚安 睡個好覺", "a sleepy little owl with a nightcap on a branch, purple night sky", "可愛插畫，戴著藍色睡帽的貓頭鷹在樹枝上打瞌睡", "codex:cute"),
-    ("night-pet-02", "晚安 早點休息", "a white felt puppy asleep on a crescent moon cushion, dark blue background", "羊毛氈質感的小白狗，趴在黃色彎月上睡著了", "codex:felt"),
+    ("night-pet-02", "晚安 早點休息", "a white felt puppy asleep on a crescent moon cushion, dark blue background", "羊毛氈的小白狗，趴在黃色彎月上睡著了", "codex:felt"),
     ("night-pet-03", "晚安 做個好夢", "a baby elephant sleeping on a fluffy cloud", "黏土風的小象蓋著星星被子，睡在白雲上", "codex:clay"),
     ("night-pet-04", "晚安 放鬆一下", "a tabby cat asleep on a sofa beside a warm lamp", "虎斑貓在沙發上睡覺，旁邊亮著一盞暖黃色的檯燈", "codex:photo"),
     ("night-pet-05", "晚安 甜甜入睡", "two dormice curled up asleep in a leaf nest", "水彩畫的兩隻睡鼠，窩在秋天的落葉堆裡睡得很甜", "codex:watercolor"),
@@ -1520,7 +1520,7 @@ dict(
     ("night-home-02", "夜深了 早點睡", "one simple bedside lamp casting a yellow cone of light, dark green background", "深綠底白色大字，右下角一盞亮著的檯燈", "codex:minimal"),
     ("night-home-03", "晚安 今天辛苦了", "a cup of warm milk, a closed book with a blank cover and a small candle on a bedside table", "床邊小桌上的一杯熱牛奶、一本書和一盞小蠟燭", "codex:photo"),
     ("night-home-04", "晚安 喝杯熱牛奶", "a smiling mug of warm milk wearing a sleeping cap, deep blue background", "可愛插畫，戴著睡帽、笑咪咪的一杯熱牛奶", "codex:cute"),
-    ("night-home-05", "晚安 一夜好眠", "a small bed of moonflowers and fireflies on midnight-blue velvet", "刺繡質感的白色月光花，三隻螢火蟲在旁邊發光", "codex:embroidery"),
+    ("night-home-05", "晚安 一夜好眠", "a small bed of moonflowers and fireflies on midnight-blue velvet", "刺繡的白色月光花，三隻螢火蟲在旁邊發光", "codex:embroidery"),
    ],
    wishes=["今天辛苦了，洗個熱水澡，早點休息。晚安。",
            "平安到家了嗎？到家跟我說一聲，晚安。",
@@ -1567,8 +1567,8 @@ dict(
 # 獨立頁：照樣產生頁面、進 sitemap，但不會出現在首頁熱門主題與其他頁的「其他主題」，字型也另外切
 # （既有頁的 HTML 不會因為它們改變）。要讓全站列出來，就把 dict 移到上面的 TOPICS。
 SIZES, LEAD_SIZES = "(max-width: 860px) 46vw, 290px", "(max-width: 860px) 92vw, 590px"  # 羊年賀圖頁的 srcset 用
-MAG_SIZES, MAG_LEAD = "(max-width: 860px) 46vw, 380px", "(max-width: 860px) 100vw, 790px"  # 質感早安圖頁的 srcset 用
-LEAF_SIZES, LEAF_LEAD = "(max-width: 860px) 46vw, 280px", "(max-width: 860px) 80vw, 580px"  # 天冷質感圖頁的 srcset 用
+MAG_SIZES, MAG_LEAD = "(max-width: 860px) 46vw, 380px", "(max-width: 860px) 100vw, 790px"  # 多畫風早安圖頁的 srcset 用
+LEAF_SIZES, LEAF_LEAD = "(max-width: 860px) 46vw, 280px", "(max-width: 860px) 80vw, 580px"  # 冬天問候圖頁的 srcset 用
 SOLO_TOPICS = [
 # ───────────────────────────── 16. 農民曆早安圖（每天一張，_src/almanac.py 印字） ─────────────────────────────
 dict(
@@ -2298,7 +2298,7 @@ dict(
   ("可以傳給朋友，或當成電子聖誕卡嗎？",
    ["可以，自己用、傳給親友都歡迎。圖片提供個人、非商業的祝福與分享使用，詳細說明在<a href=\"../terms.html\">服務條款</a>。"]),
   ("這些圖是怎麼做的？",
-   ["這頁的圖都是早安圖王用 AI 做的，紙雕的質感也是畫出來的，不是照片。"]),
+   ["這頁的圖都是早安圖王用 AI 做的，紙雕也是畫出來的，不是照片。"]),
   ("可以在聖誕圖上加名字嗎？",
    ["這頁的圖是先做好的。想要有名字的，加 LINE 好友「早安圖王」，點「節慶圖」選聖誕，再打上名字，幾秒鐘就做好，加好友先送 5 張免費。想看中文祝福語的款式，請到<a href=\"../christmas/\">聖誕節祝福圖片</a>。"]),
  ],
@@ -2462,7 +2462,7 @@ dict(
 ),
 # </cny-art>
 # <morning-art>
-# ───────────────────────────── 19. 質感早安圖 ─────────────────────────────
+# ───────────────────────────── 19. 多畫風早安圖 ─────────────────────────────
 # 使用者看得到的字走 Gemini 擬稿、codex 審稿的流程；圖是訂閱額度生的。由 C:\\Users\\User\\zaoan-gen\\morning-art\\page.py 產生。
 # rooms=True 借用羊年賀圖頁的骨架（頁首大圖、快速選單），版面全部在 morning-art.css（body.mag-page）
 dict(
@@ -2470,13 +2470,13 @@ dict(
   kicker="8 種風格 40 張，淡色亮色都挑得到",
   nav_title="點一種畫風直接看",
   lead_after=["看中哪張，點「加 LINE 好友，送你這張圖」，在 LINE 按送出就收到，不用錢。字來自 23 句古詩詞、3 句論語老子莊子和 14 句現代短句；想多打一句可看<a href=\"#wishes\">早安問候</a>。"]),
- slug="morning-art", kind="morning", crumb="質感早安圖", short="質感早安圖", emoji="🍳",
- title="質感早安圖 40 張：淡色與古詩詞都有，加 LINE 免費領｜早安圖王",
+ slug="morning-art", kind="morning", crumb="多畫風早安圖", short="多畫風早安圖", emoji="🍳",
+ title="多畫風早安圖 40 張：淡色與古詩詞都有，加 LINE 免費領｜早安圖王",
  desc="整理 40 張帶點文青感的早安問候圖，涵蓋台灣街景早晨、有趣動物、油畫花朵、底片攝影感等 8 種風格。26 句出自古詩詞與論語、老子、莊子原文，其餘 14 張配現代短句，點下去加 LINE 好友就送圖，傳親友很順手。",
- h1="質感早安圖", h1_html="<span>質感</span><span>早安圖</span>",
+ h1="多畫風早安圖", h1_html="<span>多畫風</span><span>早安圖</span>",
  lead=["早上傳圖給親友，不想一直傳大紅大紫嗎？這頁有 40 張早安圖，米色、淡粉、灰藍這種淡色都有，也有亮一點的顏色能挑。"],
  sections=[
-  dict(id="street", cls="spread sp-a spread-street", name=("台灣街景", "早晨"), noun="質感早安圖・台灣街景早晨", sizes=MAG_SIZES, lead_sizes=MAG_LEAD,
+  dict(id="street", cls="spread sp-a spread-street", name=("台灣街景", "早晨"), noun="多畫風早安圖・台灣街景早晨", sizes=MAG_SIZES, lead_sizes=MAG_LEAD,
    h2="台灣街景早晨：巷口日常早安圖",
    intro="傳給爸媽或常聊天的鄰居很剛好，畫面是老街、菜攤跟公園這類台灣街景，天冷也有暖呼呼的包子攤能用。",
    images=[
@@ -2486,7 +2486,7 @@ dict(
     ("street-04", "早安 坐看雲起時", "", "淡米黃色的清晨天空，兩旁是紅磚老房子的街道，一樓有圓拱形的騎樓，門口擺著盆栽，左邊矮牆上趴著一隻白貓，遠處有四個人在走路", "sub:street"),
     ("street-05", "早安 小燈照亮一團暖", "", "深藍色的天空，路邊包子攤亮著一顆燈泡，蒸籠冒出大團白煙，一個穿厚外套、戴毛帽的人背對著站在攤子前", "sub:street"),
    ]),
-  dict(id="fun", cls="spread sp-b spread-fun", name=("有趣", "動物"), noun="質感早安圖・有趣動物", sizes=MAG_SIZES, lead_sizes=MAG_LEAD,
+  dict(id="fun", cls="spread sp-b spread-fun", name=("有趣", "動物"), noun="多畫風早安圖・有趣動物", sizes=MAG_SIZES, lead_sizes=MAG_LEAD,
    h2="有趣動物：貓狗企鵝陪你打招呼",
    intro="背書包的小企鵝、伸懶腰的巴哥犬都很逗趣，不管週一上班前或假日傳同學群、朋友群，大家看了心情會鬆一點。",
    images=[
@@ -2496,7 +2496,7 @@ dict(
     ("fun-02", "早安 睡覺東窗日已紅", "", "杏色素面背景，一隻巴哥犬戴淡黃色頭帶，在橄欖綠的瑜伽墊上壓低前腳、翹起屁股伸懶腰", "sub:fun"),
     ("fun-05", "早安 萬物靜觀皆自得", "", "深藍綠色素面背景，三隻水豚泡在冒熱氣的圓木桶裡，頭上各放一條白毛巾，閉著眼睛", "sub:fun"),
    ]),
-  dict(id="flower", cls="spread sp-c spread-flower", name=("油畫", "花朵"), noun="質感早安圖・油畫花朵", sizes=MAG_SIZES, lead_sizes=MAG_LEAD,
+  dict(id="flower", cls="spread sp-c spread-flower", name=("油畫", "花朵"), noun="多畫風早安圖・油畫花朵", sizes=MAG_SIZES, lead_sizes=MAG_LEAD,
    h2="油畫花朵早安圖：耐看的經典花卉",
    intro="厚實溫潤的油畫感，放的是山茶花、牡丹、向日葵、櫻花和梅花。傳給長輩、媽媽或阿姨輩，穩妥又有禮貌。",
    images=[
@@ -2506,7 +2506,7 @@ dict(
     ("flower-04", "早安 春風花草香", "", "淡淡的粉米色底，厚厚的油畫顏料感，一根樹枝從左邊伸過來，開滿粉紅色櫻花，有幾片花瓣正飄下來", "sub:flower"),
     ("flower-05", "早安 為有暗香來", "", "土黃色底，厚厚的油畫顏料感，一根深咖啡色的老枝從左邊伸過來，開著紅色梅花，枝頭還有小花苞", "sub:flower"),
    ]),
-  dict(id="paper", cls="spread sp-a sp-flip spread-paper", name=("紙雕",), noun="質感早安圖・紙雕", sizes=MAG_SIZES, lead_sizes=MAG_LEAD,
+  dict(id="paper", cls="spread sp-a sp-flip spread-paper", name=("紙雕",), noun="多畫風早安圖・紙雕", sizes=MAG_SIZES, lead_sizes=MAG_LEAD,
    h2="紙雕風格：有立體層次的畫面",
    intro="從紙飛機、小鳥信箱到雪地小屋，畫面乾淨又有層次感，很適合在工作群組或傳給晚輩、年輕朋友。",
    images=[
@@ -2516,7 +2516,7 @@ dict(
     ("paper-04", "早安 更上一層樓", "", "天空藍底，右下角一座摩天輪，車廂有紅、黃、粉紅、綠、藍五種顏色，底下是綠色小山和圓圓的樹", "sub:paper"),
     ("paper-05", "早安 雪裡紅屋一窗燈", "", "淺藍色天空，雪地上一間紅屋頂小屋，窗戶亮著黃色的燈，屋前一隻橘色小狐狸縮成一團睡覺，旁邊有蓋著雪的樹和紅果子", "sub:paper"),
    ]),
-  dict(id="botany", cls="spread sp-b sp-flip spread-botany", name=("植物", "圖鑑"), noun="質感早安圖・植物圖鑑", sizes=MAG_SIZES, lead_sizes=MAG_LEAD,
+  dict(id="botany", cls="spread sp-b sp-flip spread-botany", name=("植物", "圖鑑"), noun="多畫風早安圖・植物圖鑑", sizes=MAG_SIZES, lead_sizes=MAG_LEAD,
    h2="植物圖鑑早安圖：清爽花草與蔬果",
    intro="牽牛花、朱槿、銀杏，連番茄、秋葵和烤地瓜都收進來了，像翻開百科圖鑑一樣清楚。傳給愛種花或愛下廚的親友正好。",
    images=[
@@ -2526,9 +2526,9 @@ dict(
     ("botany-02", "早安 我言秋日勝春朝", "", "米色紙上，一枝金黃色的銀杏從左上角垂下來，掛著三顆圓圓的果子，兩片葉子正飄下來", "sub:botany"),
     ("botany-05", "早安 烤地瓜掰半正好分", "", "米色紙上，左邊是連著葉子和一朵淡紫色花的紅皮地瓜，右邊一條烤地瓜掰成兩半，橘色的肉冒著熱氣", "sub:botany"),
    ]),
-  dict(id="print", cls="spread sp-c spread-print", name=("木版畫",), noun="質感早安圖・木版畫", sizes=MAG_SIZES, lead_sizes=MAG_LEAD,
+  dict(id="print", cls="spread sp-c spread-print", name=("木版畫",), noun="多畫風早安圖・木版畫", sizes=MAG_SIZES, lead_sizes=MAG_LEAD,
    h2="木版畫風格：山海風景與藍鵲",
-   intro="要傳給愛爬山、愛看海的人，可以挑這組。木版畫質感線條乾脆，有吊橋、漁船、飛魚、藍鵲和雪山，很有精神。",
+   intro="要傳給愛爬山、愛看海的人，可以挑這組。木版畫線條乾脆，有吊橋、漁船、飛魚、藍鵲和雪山，很有精神。",
    images=[
     ("print-03", "早安 山色有無中", "", "一座紅色吊橋橫在深綠色的山谷上，後面是一層一層的藍色山和白霧", "sub:print"),
     ("print-01", "早安 燈塔遠遠看著漁船", "", "從長草的岸邊看出去，彎彎的海灣有白色浪花，海上三艘小漁船，遠處有一座小燈塔，天空從藍色變成淡黃色", "sub:print"),
@@ -2536,7 +2536,7 @@ dict(
     ("print-04", "早安 好鳥枝頭亦朋友", "", "土黃色底，一隻長尾巴的藍鵲停在開滿小白花的樹枝上，頭是黑色、嘴和腳是紅色，正回頭看", "sub:print"),
     ("print-05", "早安 曙光輕染雪峰", "", "深藍色到粉紅色的天空，積雪的高山山頂映著粉紅色的光，前面一排蓋著雪的樹和雪地", "sub:print"),
    ]),
-  dict(id="mag", cls="spread sp-a spread-mag", name=("日式雜誌", "排版"), noun="質感早安圖・日式雜誌排版", sizes=MAG_SIZES, lead_sizes=MAG_LEAD,
+  dict(id="mag", cls="spread sp-a spread-mag", name=("日式雜誌", "排版"), noun="多畫風早安圖・日式雜誌排版", sizes=MAG_SIZES, lead_sizes=MAG_LEAD,
    h2="日式雜誌排版：清爽的晨間小物",
    intro="版面乾淨整齊，畫面是吐司荷包蛋、笑臉蛋、水果、運動鞋和南瓜湯，上班前傳給同事或朋友看起來很清爽。",
    images=[
@@ -2546,7 +2546,7 @@ dict(
     ("mag-04", "早安 始於足下", "", "淺藍色底，一雙白色運動鞋、一條摺好的黃色毛巾、一根香蕉和一瓶水排得整整齊齊", "sub:mag"),
     ("mag-05", "早安 喝碗熱湯再繫圍巾", "", "奶油色底，一碗冒著熱氣的南瓜湯，旁邊有一塊麵包、一支木湯匙和橘紅色的針織圍巾", "sub:mag"),
    ]),
-  dict(id="film", cls="spread sp-b spread-film", name=("底片", "攝影感"), noun="質感早安圖・底片攝影感", sizes=MAG_SIZES, lead_sizes=MAG_LEAD,
+  dict(id="film", cls="spread sp-b spread-film", name=("底片", "攝影感"), noun="多畫風早安圖・底片攝影感", sizes=MAG_SIZES, lead_sizes=MAG_LEAD,
    h2="底片攝影感早安圖：安靜的日常片刻",
    intro="假日睡飽或不想講太多話的時候，傳這組剛好。火車窗外的海、河邊遛狗、頂樓晾衣跟窗邊睡貓，色調柔和耐看。",
    images=[
@@ -2604,13 +2604,13 @@ dict(
   ("長輩、朋友跟群組，分別適合傳哪種風格？", ["長輩挑「油畫花朵」、「植物圖鑑」和「台灣街景早晨」不會出錯；朋友間傳「有趣動物」或「底片攝影感」比較有互動；群組則推薦畫面乾淨的「日式雜誌排版」、「紙雕」與「木版畫」。", "這批圖上面都沒有年份和節日，平時可以輪流傳，天冷的時候也有 8 張偏冬天的圖能換著用。"]),
   ("圖上的句子是誰寫的？有沒有改過？", ["40 張裡有 26 張是古人的句子，全都照原文、沒改字；另外 14 張是新寫的現代短句，沒有出處。", "那 26 句裡，23 句是詩詞，有李白、杜甫、蘇軾等人寫的，也有出自《詩經》的；另外 3 句出自《論語》《老子》《莊子》。上面有張表列出這 26 句出自哪裡，點句子會跳到那張圖。"]),
   ("這些是誰做的？油畫、紙雕和底片風格都是真的嗎？", ["都不是真的，這 40 張全都是早安圖王用 AI 做出來的。", "8 種風格只是幫大家分辨畫面看起來的樣子，不管是油畫、木版畫、紙雕、底片感，還是裡面的動物，都不是真的實體成品或照片。"]),
-  ("這頁「質感早安圖」和官網另一頁的「早安圖」差在哪裡？", ["主要差在分類方式、張數和畫面風格。這頁放了 40 張，依台灣街景早晨、油畫花朵、底片攝影感等 8 種畫面風格整理，淡色和搶眼色都有，圖上的字是古人原文搭配現代短句。", "官網另一頁的<a href=\"../morning/\">早安圖</a>則有 30 張，是照花卉、風景、可愛動物、平安健康、正能量五類來分，兩邊都不用錢，看今天想傳哪種感覺，兩頁都能輪著挑。"]),
+  ("這頁「多畫風早安圖」和官網另一頁的「早安圖」差在哪裡？", ["主要差在分類方式、張數和畫面風格。這頁放了 40 張，依台灣街景早晨、油畫花朵、底片攝影感等 8 種畫面風格整理，淡色和搶眼色都有，圖上的字是古人原文搭配現代短句。", "官網另一頁的<a href=\"../morning/\">早安圖</a>則有 30 張，是照花卉、風景、可愛動物、平安健康、正能量五類來分，兩邊都不用錢，看今天想傳哪種感覺，兩頁都能輪著挑。"]),
  ],
  related=["morning", "cold-weather", "weekday", "good-night"], more_extra=["cold-art", "valentine", "womens-day", "qingming", "mothers-day", "dragon-boat"],
 ),
 # </morning-art>
 # <cold-art>
-# ───────────────────────────── 20. 天冷質感圖 ─────────────────────────────
+# ───────────────────────────── 20. 冬天問候圖 ─────────────────────────────
 # 使用者看得到的字走 Gemini 擬稿、codex 審稿的流程；圖是訂閱額度生的。由 C:\\Users\\User\\zaoan-gen\\cold-art\\page.py 產生。
 # rooms=True 借用羊年賀圖頁的骨架（頁首大圖、快速選單），版面全部在 cold-art.css（body.cold-page）
 dict(
@@ -2618,13 +2618,13 @@ dict(
   kicker="天冷想換種圖傳，這裡有六種風格",
   nav_title="點一種畫風直接看",
   lead_after=["圖上 11 句是沒改字的古人句子，19 句是新寫的現代短句。喜歡哪張就按「加 LINE 好友，送你這張圖」，在 LINE 按一下送出就會收到，不用錢。要多打字可以看 <a href=\"#wishes\">天冷問候語</a>。"]),
- slug="cold-art", kind="morning", crumb="天冷質感圖", short="天冷質感圖", emoji="🍲",
- title="天冷質感圖－6 種風格冬天問候圖，含古詩詞與現代短句｜早安圖王",
+ slug="cold-art", kind="morning", crumb="冬天問候圖", short="冬天問候圖", emoji="🍲",
+ title="冬天問候圖－6 種風格，含古詩詞與現代短句｜早安圖王",
  desc="天氣一冷想在 LINE 關心親友，這裡有 30 張正方形圖可以挑，風格包含黏土小鎮、色鉛筆繪本、膠彩花鳥等。除了早安圖也有整天能用的天冷問候圖，搭配 11 句古人句子和現代短句，加 LINE 好友就送圖。",
- h1="天冷質感圖", h1_html="<span>天冷</span><span>質感圖</span>",
+ h1="冬天問候圖", h1_html="<span>冬天</span><span>問候圖</span>",
  lead=["這頁有 30 張圖、6 種風格，15 張寫早安、15 張是天冷問候，不是早上也能傳，整個冬天都合用。"],
  sections=[
-  dict(id="table", cls="spread spread-table", name=("暖桌", "攝影"), noun="天冷質感圖・暖桌攝影", sizes=LEAF_SIZES, lead_sizes=LEAF_LEAD,
+  dict(id="table", cls="spread spread-table", name=("暖桌", "攝影"), noun="冬天問候圖・暖桌攝影", sizes=LEAF_SIZES, lead_sizes=LEAF_LEAD,
    h2="暖桌攝影：熱茶火鍋天冷問候圖",
    intro="傍晚或氣溫驟降的時候，傳張桌上的火鍋、薑茶、烤地瓜或紅豆湯圓給家人和同事，看起來像實景照片，很有生活感。",
    images=[
@@ -2634,9 +2634,9 @@ dict(
     ("table-02", "喝點熱的 老薑的烈 交給黑糖", "", "深綠色的桌上，一杯琥珀色的薑茶冒著熱氣，旁邊有一塊老薑、三片切好的薑和幾塊黑糖", "sub:table"),
     ("table-05", "早安 慢熬一碗 浮起圓滿", "", "灰粉色的桌面，一碗紅豆湯浮著六顆白色小湯圓，旁邊有木湯匙、淺藍色的布和一瓶紅果子", "sub:table"),
    ]),
-  dict(id="pigment", cls="spread sp-flip spread-pigment", name=("膠彩", "花鳥"), noun="天冷質感圖・膠彩花鳥", sizes=LEAF_SIZES, lead_sizes=LEAF_LEAD,
+  dict(id="pigment", cls="spread sp-flip spread-pigment", name=("膠彩", "花鳥"), noun="冬天問候圖・膠彩花鳥", sizes=LEAF_SIZES, lead_sizes=LEAF_LEAD,
    h2="膠彩花鳥早安圖，花果飛鳥陪你道早",
-   intro="想傳給師長、父母或親戚，這區很穩妥。看起來像細緻的膠彩質感，有花有果還有飛鳥，清早傳剛剛好。",
+   intro="想傳給師長、父母或親戚，這區很穩妥。看起來像細緻的膠彩，有花有果還有飛鳥，清早傳剛剛好。",
    images=[
     ("pigment-02", "天寒安好 一樹寒梅白玉條", "", "酒紅色底，右邊一枝咖啡色老梅往上伸，開滿白色梅花，還有許多粉紅色花苞", "sub:pigment"),
     ("pigment-01", "早安 惟有山茶偏耐久", "", "深綠色底，三朵盛開的大紅色山茶花和一個花苞，黃色花蕊，厚厚亮亮的深綠色葉子，底上有一點一點的金箔", "sub:pigment"),
@@ -2644,7 +2644,7 @@ dict(
     ("pigment-04", "早安 排成一行 飛進天亮", "", "橘紅色的天空，五隻白色的黑面琵鷺排成斜線往右上方飛，下面是長著芒草的淺水濕地", "sub:pigment"),
     ("pigment-03", "早安 芒尖微彎 接住晨光", "", "灰藍色底，左邊一大叢銀白色芒草被風吹彎，後面一顆橘黃色的圓太陽", "sub:pigment"),
    ]),
-  dict(id="clay", cls="spread spread-clay", name=("黏土", "小鎮"), noun="天冷質感圖・黏土小鎮", sizes=LEAF_SIZES, lead_sizes=LEAF_LEAD,
+  dict(id="clay", cls="spread spread-clay", name=("黏土", "小鎮"), noun="冬天問候圖・黏土小鎮", sizes=LEAF_SIZES, lead_sizes=LEAF_LEAD,
    h2="黏土小鎮：老屋麵攤的冬天日常",
    intro="喜歡帶點懷舊味的小場景嗎？這區看起來像立體模型，有亮燈老屋、溫泉和麵攤，不論早安或晚間問候都適合丟群組。",
    images=[
@@ -2654,7 +2654,7 @@ dict(
     ("clay-04", "早安 一抹鮮紅穿霧來", "", "灰綠色的天空，一列三節的紅色小火車彎過杉樹林，後面是白霧和積雪的高山，鐵軌旁站著一隻小鹿", "sub:clay"),
     ("clay-03", "早安 一池熱湯 泡開清晨", "", "米黃色的天空，山谷裡的露天溫泉池，一圈灰色石頭，藍綠色的水冒著白煙，左邊一棵紅楓樹，右邊一座小木橋", "sub:clay"),
    ]),
-  dict(id="knit", cls="spread sp-flip spread-knit", name=("毛線", "織品"), noun="天冷質感圖・毛線織品", sizes=LEAF_SIZES, lead_sizes=LEAF_LEAD,
+  dict(id="knit", cls="spread sp-flip spread-knit", name=("毛線", "織品"), noun="冬天問候圖・毛線織品", sizes=LEAF_SIZES, lead_sizes=LEAF_LEAD,
    h2="毛線織品：軟綿綿的保暖問候圖",
    intro="要叮嚀家人穿厚一點、圍巾圍好，挑這區很有畫面感。柔和的針織紋路配著大太陽、橘貓和松鼠，一看就覺得暖呼呼。",
    images=[
@@ -2664,7 +2664,7 @@ dict(
     ("knit-02", "早起穿暖 蒼山負雪", "", "橘紅色的毛線天空，深藍色的高山山頂有白雪，一顆金黃色太陽從山後面升起，前面是深綠色的小山", "sub:knit"),
     ("knit-05", "圍巾圍好 抱緊收成 安心過冬", "", "灰色的毛線底，一隻紅棕色大尾巴松鼠圍著黃色圍巾，坐在樹枝上抱著一顆橡實", "sub:knit"),
    ]),
-  dict(id="pencil", cls="spread spread-pencil", name=("色鉛筆", "繪本"), noun="天冷質感圖・色鉛筆繪本", sizes=LEAF_SIZES, lead_sizes=LEAF_LEAD,
+  dict(id="pencil", cls="spread spread-pencil", name=("色鉛筆", "繪本"), noun="冬天問候圖・色鉛筆繪本", sizes=LEAF_SIZES, lead_sizes=LEAF_LEAD,
    h2="色鉛筆繪本問候圖，溫柔好親近",
    intro="淡雅柔和的筆觸感，裡頭有窩棉被的貓、柴犬、戴黃圍巾的黑土狗跟長椅老友，平常傳給好朋友或愛毛孩的同事很合拍。",
    images=[
@@ -2674,7 +2674,7 @@ dict(
     ("pencil-02", "早安 影子拉長 日子放慢", "", "紅磚老屋的門口，一隻柴犬坐在石階上閉著眼睛曬太陽，旁邊有兩盆綠色植物", "sub:pencil"),
     ("pencil-04", "早安 窗含西嶺千秋雪", "", "山屋的木窗，窗外遠遠一排積雪的高山，窗台上一杯冒著熱氣的茶，下面一隻橘白色的貓睡在藍格子毯上", "sub:pencil"),
    ]),
-  dict(id="aqua", cls="spread sp-flip spread-aqua", name=("水彩", "風景"), noun="天冷質感圖・水彩風景", sizes=LEAF_SIZES, lead_sizes=LEAF_LEAD,
+  dict(id="aqua", cls="spread sp-flip spread-aqua", name=("水彩", "風景"), noun="冬天問候圖・水彩風景", sizes=LEAF_SIZES, lead_sizes=LEAF_LEAD,
    h2="水彩風景：山海與落羽松早安圖",
    intro="偏好風景、不喜歡畫面太擠的話，這區很適合。淡淡的暈染感配上雪山、茶園、落羽松和北海岸，傳給客戶或公事群組都得體。",
    images=[
@@ -2718,7 +2718,7 @@ dict(
   ("傳給長輩、朋友或不同群組，建議怎麼挑風格？", ["傳給爸媽或長輩，可以挑「膠彩花鳥」或「水彩風景」，花鳥山海耐看大方，而且正方形在手機上看，字都清清楚楚。", "平常傳給老同學、好朋友或平輩，挑「色鉛筆繪本」「毛線織品」比較輕鬆親切；如果是家庭群組、同事群組，「暖桌攝影」和「黏土小鎮」這種日常熱食跟小鎮畫面，大家看了都有共鳴。"]),
   ("圖上的句子都是古詩嗎？有沒有改過字？", ["圖上收了兩種來源：11 句是古人原文、完全沒有改字，另外 19 句是配合畫面新寫的現代短句，本身沒有出處。", "11 句古人句子不是全部都出自詩，其中 10 句來自《詩經》與杜甫、白居易、杜牧、祖詠、張謂、蘇軾、陸游、杜耒的詩作，還有 1 句出自姚鼐的文章〈登泰山記〉，在頁面下方的出處表都看得到。"]),
   ("這些圖是實際拍的照片，還是真的畫作？", ["都不是，這 30 張圖全部都是早安圖王用 AI 做的。", "頁面上寫的膠彩花鳥、暖桌攝影、黏土小鎮、毛線織品、色鉛筆繪本、水彩風景，講的是圖片看起來的視覺風格，並不是真的膠彩畫、實拍照片、黏土、毛線織品、色鉛筆畫或水彩畫。"]),
-  ("網站上還有「天冷早安圖」和「質感早安圖」，我該看哪一頁？", ["看你現在想傳哪一種感覺。想找冬天限定、有 6 種風格又帶古人句子或現代短句的，挑這頁 30 張就對了。", "喜歡文字直接一點、照寒流或保暖主題挑圖，推薦逛 <a href=\"../cold-weather/\">天冷早安圖</a>（共 24 張，分五區）；如果平常春夏秋冬都想換圖傳，不限冬天，那就看有 40 張、8 種風格的 <a href=\"../morning-art/\">質感早安圖</a>。"]),
+  ("網站上還有「天冷早安圖」和「多畫風早安圖」，我該看哪一頁？", ["看你現在想傳哪一種感覺。想找冬天限定、有 6 種風格又帶古人句子或現代短句的，挑這頁 30 張就對了。", "喜歡文字直接一點、照寒流或保暖主題挑圖，推薦逛 <a href=\"../cold-weather/\">天冷早安圖</a>（共 24 張，分五區）；如果平常春夏秋冬都想換圖傳，不限冬天，那就看有 40 張、8 種風格的 <a href=\"../morning-art/\">多畫風早安圖</a>。"]),
  ],
  related=["cold-weather", "morning-art", "morning", "good-night"], more_extra=["almanac", "cny-art", "valentine", "womens-day", "qingming", "mothers-day", "dragon-boat"],
 ),
