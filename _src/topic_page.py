@@ -414,13 +414,13 @@ def h2_html(topic, h2):
 def og_of(topic, base):
     """分享預覽圖：有 visual.hero_pic 的頁用自己那張（800×800 的 jpg），其他頁回 None＝全站共用那張。"""
     v = topic.get("visual", {})
-    own = v.get("og")  # (檔名, 寬, 高, 圖檔名)：另外做好的 1200×630，alt 用那張圖的
+    own = v.get("og")  # (檔名, 寬, 高, 圖檔名)：另外做好的 1200×630，alt 用那張圖的；有第 5 格就用第 5 格（拼圖用）
     f = own[3] if own else v.get("hero_pic")
     if not f or not has_img(topic, f):
         return None
     s, (_, t, _, d, *_) = next((s, x) for s in topic["sections"] for x in s["images"] if x[0] == f)
     if own:
-        return f'{base}{topic["slug"]}/{own[0]}', own[1], own[2], esc(alt_of(topic, d, t, f, s["noun"]))
+        return f'{base}{topic["slug"]}/{own[0]}', own[1], own[2], esc(own[4] if len(own) > 4 else alt_of(topic, d, t, f, s["noun"]))
     return f'{base}{topic["slug"]}/img/{f}.jpg', 800, 800, esc(alt_of(topic, d, t, f, s["noun"]))
 
 
@@ -646,7 +646,7 @@ document.addEventListener('click', function (e) {
     return "".join(out)
 
 
-HOT_FIRST = ["new-year", "chinese-new-year", "cny-art", "cold-art", "valentine", "womens-day", "qingming", "mothers-day", "dragon-boat", "morning-art", "christmas"]  # 首頁主打：排在「熱門主題」最前面（節日過了就換），其餘照 topics.py 的順序
+HOT_FIRST = ["new-year", "chinese-new-year", "cny-art", "cold-art", "valentine", "womens-day", "qingming", "mothers-day", "dragon-boat", "birthday-art", "morning-art", "christmas"]  # 首頁主打：排在「熱門主題」最前面（節日過了就換），其餘照 topics.py 的順序
 
 
 def hot_topics():

@@ -162,7 +162,7 @@ dict(
   ("冬至祝福語怎麼寫比較得體？",
    ["短短一句就好：問候＋湯圓＋平安健康。例如「冬至快樂！吃碗熱湯圓，全家團團圓圓、平平安安。」給長輩可以加一句「天冷多穿一件」。給朋友、同事、客戶的句子，整理在<a href=\"#wishes\">冬至祝福語</a>，可以直接複製。"]),
  ],
- related=["christmas", "new-year", "cold-weather", "generator"], more_extra=["valentine", "womens-day", "qingming", "mothers-day", "dragon-boat"],
+ related=["christmas", "new-year", "cold-weather", "generator"], more_extra=["valentine", "womens-day", "qingming", "mothers-day", "dragon-boat", "birthday-art"],
 ),
 
 # ───────────────────────────── 2. 長輩圖產生器 ─────────────────────────────
@@ -212,7 +212,7 @@ dict(
   ("做好的圖怎麼傳給親友？",
    ["圖做好會傳到 LINE 聊天室，按住圖片選「轉傳」就能傳給親友或群組。圖片只暫存供傳送，喜歡的圖請自己存到手機。"]),
  ],
- related=["morning", "good-night", "chinese-new-year", "deity"], more_extra=["valentine", "womens-day", "qingming", "mothers-day", "dragon-boat"],
+ related=["morning", "good-night", "chinese-new-year", "deity"], more_extra=["valentine", "womens-day", "qingming", "mothers-day", "dragon-boat", "birthday-art"],
 ),
 
 # ───────────────────────────── 3. 聖誕節 ─────────────────────────────
@@ -340,8 +340,7 @@ dict(
   ("給長輩的聖誕祝福語怎麼寫？",
    ["用中文、講平安和健康最得體，例如「聖誕快樂！祝您平安喜樂、天天開心。」平安夜可以說「祝您平平安安、一夜好眠」。"]),
  ],
- related=["dongzhi", "new-year", "cold-weather", "generator"],
- more_extra=["christmas-wallpaper", "valentine", "womens-day", "qingming", "mothers-day", "dragon-boat"],
+ related=["dongzhi", "new-year", "cold-weather", "generator"], more_extra=["christmas-wallpaper", "valentine", "womens-day", "qingming", "mothers-day", "dragon-boat", "birthday-art"],
 ),
 
 # ───────────────────────────── 4. 元旦 ─────────────────────────────
@@ -458,7 +457,7 @@ dict(
   ("元旦祝福語怎麼寫比較得體？",
    ["短短一句就好：新年快樂＋平安健康。例如「2027 新年快樂！祝您新的一年平安健康、萬事如意。」給長輩可以加一句「天冷多穿一點」。給朋友、同事、客戶、家族群組的句子，整理在<a href=\"#wishes\">元旦祝福語</a>，可以直接複製。"]),
  ],
- related=["christmas", "chinese-new-year", "dongzhi", "generator"], more_extra=["new-year-wallpaper", "goat-wallpaper", "cny-art", "valentine", "womens-day", "qingming", "mothers-day", "dragon-boat"],
+ related=["christmas", "chinese-new-year", "dongzhi", "generator"], more_extra=["new-year-wallpaper", "goat-wallpaper", "cny-art", "valentine", "womens-day", "qingming", "mothers-day", "dragon-boat", "birthday-art"],
 ),
 
 # ───────────────────────────── 5. 天冷早安圖 ─────────────────────────────
@@ -1204,7 +1203,7 @@ dict(
    ["看你要傳給誰，講幾句平常會說的關心就好。傳給長輩或爸媽，可以多關心身體，提醒過年後早晚還冷；傳給朋友，輕鬆問候有沒有吃湯圓、祝平安順心就很自然。",
     "如果一時想不到要打哪一句，這頁的<a href=\"#wishes\">元宵節祝福語</a>都幫你寫好了，點過去就能直接複製。"]),
  ],
- related=["chinese-new-year", "cny-day1", "dongzhi", "generator"], more_extra=["goat-wallpaper", "cny-art", "valentine", "womens-day", "qingming", "mothers-day", "dragon-boat"],
+ related=["chinese-new-year", "cny-day1", "dongzhi", "generator"], more_extra=["goat-wallpaper", "cny-art", "valentine", "womens-day", "qingming", "mothers-day", "dragon-boat", "birthday-art"],
 ),
 
 # ═════════════════════════ 第三批（2026-12-04） ═════════════════════════
@@ -1288,7 +1287,7 @@ dict(
   ("有生日快樂長輩圖產生器嗎？",
    ["早安圖王就是 LINE 裡的 AI 長輩圖產生器：不用下載 App，打上名字就能做生日圖。和長輩圖 App、線上工具的比較，請看<a href=\"../generator/\">長輩圖產生器</a>。"]),
  ],
- related=["morning", "generator", "deity", "good-night"], more_extra=["valentine", "womens-day", "qingming", "mothers-day", "dragon-boat"],
+ related=["birthday-art", "morning", "generator", "good-night"], more_extra=["valentine", "womens-day", "qingming", "mothers-day", "dragon-boat"],
 ),
 
 # ═════════════════════════ 第四批（2026-12-22）：常青頁 ═════════════════════════
@@ -1391,7 +1390,7 @@ dict(
   ("幾點傳早安圖比較好？",
    ["沒有一定，早上起床到九點左右都很自然。對方如果習慣睡晚一點，等他起床再傳，或晚一點傳到群組，比較不會吵到人。"]),
  ],
- related=["weekday", "good-night", "deity", "birthday"], more_extra=["cold-art", "morning-art", "almanac", "valentine", "womens-day", "qingming", "mothers-day", "dragon-boat"],
+ related=["weekday", "good-night", "deity", "birthday"], more_extra=["cold-art", "morning-art", "almanac", "valentine", "womens-day", "qingming", "mothers-day", "dragon-boat", "birthday-art"],
 ),
 
 # ───────────────────────────── 14. 星期一到星期日早安圖（一頁七個錨點） ─────────────────────────────
@@ -1560,7 +1559,7 @@ dict(
   ("晚安祝福語怎麼寫，長輩看了會開心？",
    ["一句關心加一句祝福就夠，例如「今天辛苦了，祝您一夜好眠」。不用寫長，睡前看得輕鬆最好。更多句子整理在<a href=\"#wishes\">晚安祝福語</a>，可以直接複製。"]),
  ],
- related=["morning", "weekday", "deity", "generator"], more_extra=["cold-art", "valentine", "womens-day", "qingming", "mothers-day", "dragon-boat"],
+ related=["morning", "weekday", "deity", "generator"], more_extra=["cold-art", "valentine", "womens-day", "qingming", "mothers-day", "dragon-boat", "birthday-art"],
 ),
 ]
 
@@ -1770,7 +1769,7 @@ dict(
   ("圖上的句子是誰寫的？古人的話有改過字嗎？", ["圖上的字分成兩種，一共有 6 句是古人的原文，一個字都沒改；其他都是為了這些圖新寫的現代短句，沒有另外的出處。", "這些古人句子並不全是詩詞，除了李白、盧照鄰、劉方平、高駢和《詩經》的詩詞，其中一句「陌上花開 可緩緩歸矣」是吳越王錢鏐寫給王妃的信。想看這 6 句各出自哪裡，往上拉到上面的表格，點句子就會跳到那張圖。"]),
   ("這些圖是真的油畫或刺繡作品嗎？是誰做的？", ["不是真的油畫、刺繡或海報，這頁全部都是早安圖王用 AI 做的圖。", "頁面上提到油畫感、刺繡和羊毛氈的樣子、紙拼貼的樣子或老海報，講的是圖面看起來的感覺，不是真的手工作品，也不是實物拍出來的。"]),
  ],
- related=["morning", "good-night", "birthday", "chinese-new-year"], more_extra=["womens-day", "qingming", "mothers-day", "dragon-boat"],
+ related=["morning", "good-night", "birthday", "chinese-new-year"], more_extra=["womens-day", "qingming", "mothers-day", "dragon-boat", "birthday-art"],
 ),
 # </valentine>
 # <womens-day>
@@ -1868,7 +1867,7 @@ dict(
   ("圖片裡那些詩詞是誰寫的？是原文嗎？", ["有 9 句出自杜甫、韓愈、王之渙、蘇軾、朱熹、秦觀的詩詞，全都是原文，一個字都沒改；另一部分則是新寫的現代短句。", "另外補充一下，「小園幾許 收盡春光」那句除了秦觀，也有人說是明代張綖寫的。想看哪句對應哪張圖，滑到出處表點一下就行。"]),
   ("這些圖是真的油畫或刺繡拍出來的嗎？是誰做的？", ["都不是，這頁所有的圖都是早安圖王用 AI 做的。", "上面寫的油畫感、刺繡和羊毛氈的樣子，還有老海報、花草裝飾風跟漫畫，指的都是畫面看起來的感覺，不是真的作品或拿實物拍的。"]),
  ],
- related=["morning", "birthday", "good-night", "weekday"], more_extra=["valentine", "qingming", "mothers-day", "dragon-boat"],
+ related=["morning", "birthday", "good-night", "weekday"], more_extra=["valentine", "qingming", "mothers-day", "dragon-boat", "birthday-art"],
 ),
 # </womens-day>
 # <qingming>
@@ -1946,7 +1945,7 @@ dict(
   ("圖片裡的字是誰寫的？詩詞有沒有改過？", ["一部分是為這些圖新寫的短句，沒有別的出處。其餘 5 句是古人詩詞，全都照原文，沒改過字。", "這些詩詞出自王維、賀知章、志南、杜甫和張栻，其中「桃紅復含宿雨 柳綠更帶朝煙」也有人說是皇甫冉寫的。出處表有把這 5 句列出來，想看配哪張圖，點句子就能直接跳過去。"]),
   ("這些圖是真的油畫或刺繡嗎？是誰做的？", ["不是，這些圖全部都是早安圖王用 AI 做的。", "頁面上寫的油畫感、版畫感，或是像刺繡、紙拼貼、植物圖鑑的樣子，都是在說畫面看起來的風格，並不是真的拿畫布去畫、拿針線去繡，也不是真的照片或實體海報。"]),
  ],
- related=["morning", "morning-art", "weekday", "good-night"], more_extra=["womens-day", "mothers-day", "dragon-boat"],
+ related=["morning", "morning-art", "weekday", "good-night"], more_extra=["womens-day", "mothers-day", "dragon-boat", "birthday-art"],
 ),
 # </qingming>
 # <mothers-day>
@@ -2045,7 +2044,7 @@ dict(
   ("圖上的句子是誰寫的？古詩有改字嗎？", ["圖上的字分兩種，其中 6 句是古人詩詞，完全照原文放上去、沒有改字；其餘是為了這批圖新寫的現代短句。", "古詩的作者有孟郊、于良史、皮日休、劉禹錫、蘇軾，還有一句出自《詩經》。詳細出處就列在圖片下面、常見問題上面的出處表，點句子還能直接跳到那張圖。"]),
   ("這些圖是真的花布或油畫拍的嗎？是誰做的？", ["不是真的花布、油畫、刺繡或海報，這些圖全部都是早安圖王用 AI 做出來的。", "頁面上寫的台灣花布、油畫感、版畫或紙摺，都是在形容圖片看起來的風格，方便你照喜歡的樣子挑選。"]),
  ],
- related=["morning-art", "birthday", "morning", "good-night"], more_extra=["womens-day", "qingming", "dragon-boat"],
+ related=["morning-art", "birthday", "morning", "good-night"], more_extra=["womens-day", "qingming", "dragon-boat", "birthday-art"],
 ),
 # </mothers-day>
 # <dragon-boat>
@@ -2134,7 +2133,7 @@ dict(
   ("圖上的文字是誰寫的？古詩有改字嗎？", ["圖上的字分兩種，一種是古人詩詞，一種是為這些圖新寫的現代短句。古人句子一共 8 句，全都照原文放上去，一個字都沒有改。", "作者有歐陽修、唐玄宗李隆基、李白、晏殊、蘇軾，還有一句出自《詩經》，有的寫端午，有的寫山水或別的事。詳細出處表就在圖的下面、常見問題的上面，點句子就能跳到那張圖。"]),
   ("這些圖片是真的花布或版畫拍的嗎？是誰做的？", ["不是真的布料或作品，這頁所有圖都是早安圖王用 AI 做出來的。", "像台灣花布、版畫、紙拼貼或植物圖鑑這些，說的都是畫面看起來的樣子，不是真的刺繡、手繪或實品拍照。"]),
  ],
- related=["morning-art", "morning", "weekday", "good-night"], more_extra=["mothers-day", "qingming"],
+ related=["morning-art", "morning", "weekday", "good-night"], more_extra=["mothers-day", "qingming", "birthday-art"],
 ),
 # </dragon-boat>
 # ───────────────────────────── 17. 聖誕桌布與聖誕卡片（年輕人找手機桌布、英文聖誕卡） ─────────────────────────────
@@ -2606,7 +2605,7 @@ dict(
   ("這些是誰做的？油畫、紙雕和底片風格都是真的嗎？", ["都不是真的，這 40 張全都是早安圖王用 AI 做出來的。", "8 種風格只是幫大家分辨畫面看起來的樣子，不管是油畫、木版畫、紙雕、底片感，還是裡面的動物，都不是真的實體成品或照片。"]),
   ("這頁「多畫風早安圖」和官網另一頁的「早安圖」差在哪裡？", ["主要差在分類方式、張數和畫面風格。這頁放了 40 張，依台灣街景早晨、油畫花朵、底片攝影感等 8 種畫面風格整理，淡色和搶眼色都有，圖上的字是古人原文搭配現代短句。", "官網另一頁的<a href=\"../morning/\">早安圖</a>則有 30 張，是照花卉、風景、可愛動物、平安健康、正能量五類來分，兩邊都不用錢，看今天想傳哪種感覺，兩頁都能輪著挑。"]),
  ],
- related=["morning", "cold-weather", "weekday", "good-night"], more_extra=["cold-art", "valentine", "womens-day", "qingming", "mothers-day", "dragon-boat"],
+ related=["morning", "birthday-art", "cold-weather", "good-night"], more_extra=["cold-art", "valentine", "womens-day", "qingming", "mothers-day", "dragon-boat"],
 ),
 # </morning-art>
 # <cold-art>
@@ -2723,6 +2722,141 @@ dict(
  related=["cold-weather", "morning-art", "morning", "good-night"], more_extra=["almanac", "cny-art", "valentine", "womens-day", "qingming", "mothers-day", "dragon-boat"],
 ),
 # </cold-art>
+# <birthday-art>
+# ───────────────────────────── 21. 多畫風生日圖 ─────────────────────────────
+# 由 D:\\zaoan-gen\\bd\\web\\page.py 產生（改字、換圖都重跑它，不要直接改這裡）。使用者看得到的字走 Gemini 擬稿、codex 審稿；圖是訂閱額度生的。
+# rooms=True 借用羊年賀圖頁的骨架，版面全部在 birthday-art.css（body.cake-page）：十種畫風＝十層蛋糕，快速選單就是那座蛋糕
+dict(
+ visual=dict(body_class="cake-page", stylesheet="birthday-art.css", any_size=True, rooms=True, og=("og.jpg", 1200, 630, "cloth-02", "多畫風生日圖"),
+  kicker="十層畫風蛋糕，挑張順眼的傳給壽星",
+  nav_title="點一層蛋糕，直接看那種畫風",
+  lead_after=["圖上沒寫稱呼，誰都能收，全都不用錢。喜歡哪張就按圖下面的「加 LINE 好友，送你這張圖」，到 LINE 按送出，圖先送到自己 LINE 再轉傳給別人；想多配一句話，也能看<a href=\"#wishes\">祝福語</a>。"]),
+ slug="birthday-art", kind="generic", crumb="多畫風生日圖", short="多畫風生日圖", emoji="🍰",
+ title="多畫風生日圖：10 種風格生日祝福圖，長輩朋友都好傳｜早安圖王",
+ desc="這裡整理了 30 張生日祝福圖，分成台灣花布、溫暖漫畫、底片攝影感等 10 種畫風，圖上沒寫稱呼、隨時都能傳，長輩、家人、朋友和同事都能收。挑到喜歡的生日賀圖，加 LINE 好友就送圖，不用錢也能直接存手機。",
+ h1="多畫風生日圖", h1_html="<span>多畫風</span><span>生日圖</span>",
+ lead=["這頁有 30 張生日圖，10 種畫風疊成十層蛋糕，顏色有濃有淡，傳給長輩、家人、朋友或同事都好挑。"],
+ info=[dict(id="who", h2="照要傳給誰來挑，直接看小圖", body=["下面分三排小圖給你參考，點一下就跳回那張大圖，喜歡別排的混著傳也沒問題。", ("ul", ["<b>給爸媽或長輩</b><span class=\"who-pics\"><a href=\"#pic-cloth-01\"><img src=\"who/cloth-01.webp\" width=\"168\" height=\"168\" loading=\"lazy\" decoding=\"async\" alt=\"生日快樂，如南山之壽\"></a><a href=\"#pic-cloth-03\"><img src=\"who/cloth-03.webp\" width=\"168\" height=\"168\" loading=\"lazy\" decoding=\"async\" alt=\"生日快樂，端盤紅龜粿添口福\"></a><a href=\"#pic-zen-01\"><img src=\"who/zen-01.webp\" width=\"168\" height=\"168\" loading=\"lazy\" decoding=\"async\" alt=\"生日快樂，好福氣在枝頭泛紅\"></a><a href=\"#pic-comic-01\"><img src=\"who/comic-01.webp\" width=\"168\" height=\"168\" loading=\"lazy\" decoding=\"async\" alt=\"生日快樂，吃麵線把福氣拉長\"></a><a href=\"#pic-oil-01\"><img src=\"who/oil-01.webp\" width=\"168\" height=\"168\" loading=\"lazy\" decoding=\"async\" alt=\"生日快樂，剝開石榴嚐盡甘美\"></a><a href=\"#pic-pomo-04\"><img src=\"who/pomo-04.webp\" width=\"168\" height=\"168\" loading=\"lazy\" decoding=\"async\" alt=\"生日快樂，大碗盛著快活\"></a><a href=\"#pic-paper-02\"><img src=\"who/paper-02.webp\" width=\"168\" height=\"168\" loading=\"lazy\" decoding=\"async\" alt=\"生日快樂，如松柏之茂\"></a><a href=\"#pic-showa-04\"><img src=\"who/showa-04.webp\" width=\"168\" height=\"168\" loading=\"lazy\" decoding=\"async\" alt=\"生日快樂，提整籃清甜回家\"></a><a href=\"#pic-block-01\"><img src=\"who/block-01.webp\" width=\"168\" height=\"168\" loading=\"lazy\" decoding=\"async\" alt=\"生日快樂，好事熟得恰到好處\"></a><a href=\"#pic-film-03\"><img src=\"who/film-03.webp\" width=\"168\" height=\"168\" loading=\"lazy\" decoding=\"async\" alt=\"生日快樂，家常滋味伴長壽\"></a></span>", "<b>給朋友和同事</b><span class=\"who-pics\"><a href=\"#pic-zen-03\"><img src=\"who/zen-03.webp\" width=\"168\" height=\"168\" loading=\"lazy\" decoding=\"async\" alt=\"生日快樂，竹下忘言對紫茶\"></a><a href=\"#pic-comic-02\"><img src=\"who/comic-02.webp\" width=\"168\" height=\"168\" loading=\"lazy\" decoding=\"async\" alt=\"生日快樂，有朋自遠方來，不亦樂乎\"></a><a href=\"#pic-oil-03\"><img src=\"who/oil-03.webp\" width=\"168\" height=\"168\" loading=\"lazy\" decoding=\"async\" alt=\"生日快樂，可愛深紅愛淺紅\"></a><a href=\"#pic-animal-02\"><img src=\"who/animal-02.webp\" width=\"168\" height=\"168\" loading=\"lazy\" decoding=\"async\" alt=\"生日快樂，戴上紙帽笑開懷\"></a><a href=\"#pic-animal-03\"><img src=\"who/animal-03.webp\" width=\"168\" height=\"168\" loading=\"lazy\" decoding=\"async\" alt=\"生日快樂，怡然自得\"></a><a href=\"#pic-pomo-02\"><img src=\"who/pomo-02.webp\" width=\"168\" height=\"168\" loading=\"lazy\" decoding=\"async\" alt=\"生日快樂，驚喜疊得高又穩\"></a><a href=\"#pic-paper-04\"><img src=\"who/paper-04.webp\" width=\"168\" height=\"168\" loading=\"lazy\" decoding=\"async\" alt=\"生日快樂，風船解與月徘徊\"></a><a href=\"#pic-showa-01\"><img src=\"who/showa-01.webp\" width=\"168\" height=\"168\" loading=\"lazy\" decoding=\"async\" alt=\"生日快樂，歡喜像氣泡往上冒\"></a><a href=\"#pic-showa-03\"><img src=\"who/showa-03.webp\" width=\"168\" height=\"168\" loading=\"lazy\" decoding=\"async\" alt=\"花從喇叭裡唱出來，生日過得像好歌\"></a><a href=\"#pic-block-02\"><img src=\"who/block-02.webp\" width=\"168\" height=\"168\" loading=\"lazy\" decoding=\"async\" alt=\"生日快樂，給平凡添顆紅櫻桃\"></a><a href=\"#pic-film-01\"><img src=\"who/film-01.webp\" width=\"168\" height=\"168\" loading=\"lazy\" decoding=\"async\" alt=\"生日快樂，窗台燭光陪著許願\"></a></span>", "<b>給家人或丟群組</b><span class=\"who-pics\"><a href=\"#pic-cloth-02\"><img src=\"who/cloth-02.webp\" width=\"168\" height=\"168\" loading=\"lazy\" decoding=\"async\" alt=\"生日快樂，何人不愛牡丹花\"></a><a href=\"#pic-zen-04\"><img src=\"who/zen-04.webp\" width=\"168\" height=\"168\" loading=\"lazy\" decoding=\"async\" alt=\"生日快樂，月到天心處，風來水面時\"></a><a href=\"#pic-comic-03\"><img src=\"who/comic-03.webp\" width=\"168\" height=\"168\" loading=\"lazy\" decoding=\"async\" alt=\"生日快樂，抬頭大笑過得盡興\"></a><a href=\"#pic-oil-02\"><img src=\"who/oil-02.webp\" width=\"168\" height=\"168\" loading=\"lazy\" decoding=\"async\" alt=\"生日快樂，花間小鳥銜來喜訊\"></a><a href=\"#pic-animal-01\"><img src=\"who/animal-01.webp\" width=\"168\" height=\"168\" loading=\"lazy\" decoding=\"async\" alt=\"生日快樂，走到哪都有好夥伴\"></a><a href=\"#pic-pomo-01\"><img src=\"who/pomo-01.webp\" width=\"168\" height=\"168\" loading=\"lazy\" decoding=\"async\" alt=\"生日快樂，手可摘星辰\"></a><a href=\"#pic-paper-03\"><img src=\"who/paper-03.webp\" width=\"168\" height=\"168\" loading=\"lazy\" decoding=\"async\" alt=\"生日快樂，一翻開全是新風景\"></a><a href=\"#pic-block-03\"><img src=\"who/block-03.webp\" width=\"168\" height=\"168\" loading=\"lazy\" decoding=\"async\" alt=\"生日快樂，好運專程送達\"></a><a href=\"#pic-film-04\"><img src=\"who/film-04.webp\" width=\"168\" height=\"168\" loading=\"lazy\" decoding=\"async\" alt=\"生日快樂，雲淡風輕近午天\"></a></span>"])])],
+ sections=[
+  dict(id="cloth", cls="tier la t1 s-cloth", name=("台灣花布",), noun="多畫風生日圖・台灣花布", sizes="(max-width: 860px) 46vw, 340px", lead_sizes="(max-width: 860px) 92vw, 640px",
+   h2="台灣花布生日圖：熱鬧牡丹配壽桃",
+   intro="寶藍底搭黃色桌面，中間放著大紅牡丹花布包起來的圓包袱，上面打個大結，濃色對比特別有喜氣。",
+   images=[
+    ("cloth-01", "生日快樂 如南山之壽", "", "紅色花布上開滿寶藍色和珊瑚色的大牡丹，中間是一顆米白色的大壽桃，桃子底下有兩片綠葉", "sub:cloth"),
+    ("cloth-02", "生日快樂 何人不愛牡丹花", "", "寶藍色的底，一個用大紅牡丹花布包起來的圓包袱，上面打了一個大結，放在黃色的桌上", "sub:cloth"),
+    ("cloth-03", "生日快樂 端盤紅龜粿添口福", "", "黃色的底，藍色牡丹花布圖案的圓盤上放著五個紅龜粿，墊著綠葉，兩邊是紅色和粉紅色的牡丹", "sub:cloth"),
+   ]),
+  dict(id="zen", cls="tier lb t2 s-zen", name=("禪風淡彩",), noun="多畫風生日圖・禪風淡彩", sizes="(max-width: 860px) 46vw, 340px", lead_sizes="(max-width: 860px) 92vw, 640px",
+   h2="禪風淡彩：淡色留白",
+   intro="不愛大紅大紫的話，可以看看這區。米白紙上鋪著竹蓆，擺青瓷茶壺和兩個茶杯，旁邊小竹筒插著紅山茶。",
+   images=[
+    ("zen-04", "生日快樂 月到天心處 風來水面時", "", "淡藍灰的天空，一輪很大的淡金色圓月，左下角一枝開著小橘花的桂花，兩隻麻雀靠在枝上", "sub:zen"),
+    ("zen-01", "生日快樂 好福氣在枝頭泛紅", "", "米白色的紙，一根桃枝從右邊伸進來，掛著兩顆泛紅的大桃子和幾片長葉子", "sub:zen"),
+    ("zen-03", "生日快樂 竹下忘言對紫茶", "", "米白色的紙，竹蓆上一把青瓷茶壺和兩個茶杯，旁邊的小竹筒插著一朵紅山茶", "sub:zen"),
+   ]),
+  dict(id="comic", cls="tier lc t3 s-comic", name=("溫暖漫畫",), noun="多畫風生日圖・溫暖漫畫", sizes="(max-width: 860px) 46vw, 340px", lead_sizes="(max-width: 860px) 92vw, 640px",
+   h2="溫暖漫畫生日圖，大家圍著笑開懷",
+   intro="從正上方看院子裡鋪大紅桌布的圓桌，大人小孩圍著魚、麵線和壽桃抬頭大笑，熱熱鬧鬧的，特別適合傳給家人。",
+   images=[
+    ("comic-03", "生日快樂 抬頭大笑過得盡興", "", "從正上方看，院子裡一張鋪大紅桌布的圓桌，桌邊擺滿魚、麵線、壽桃、水果和茶，十個大人小孩圍坐著抬頭大笑", "sub:comic"),
+    ("comic-01", "生日快樂 吃麵線把福氣拉長", "", "老麵店裡，白頭髮的長輩面前一大碗豬腳麵線和一顆紅蛋，小女孩和小男孩靠在兩旁大笑", "sub:comic"),
+    ("comic-02", "生日快樂 有朋自遠方來 不亦樂乎", "", "紅色鐵門打開，三個朋友探出頭來笑，一個拿著彩色氣球，一個抱著一大束橘色和粉紅色的花", "sub:comic"),
+   ]),
+  dict(id="oil", cls="tier la t4 s-oil", name=("文藝復興風",), noun="多畫風生日圖・文藝復興風", sizes="(max-width: 860px) 46vw, 340px", lead_sizes="(max-width: 860px) 92vw, 640px",
+   h2="文藝復興風，濃重色調搭高腳盤",
+   intro="想挑份量感重一點的畫面，這區底色用得很深。像近乎黑色的底，銅色高腳盤堆滿桃子、剝開的石榴和紫葡萄。",
+   images=[
+    ("oil-02", "生日快樂 花間小鳥銜來喜訊", "", "很深的墨綠色底，牡丹、玫瑰、鬱金香、牽牛花、櫻桃、橘子和葡萄圍成一圈，有兩隻蝴蝶和一隻小鳥", "sub:oil"),
+    ("oil-01", "生日快樂 剝開石榴嚐盡甘美", "", "近乎黑色的深底，銅色高腳盤上堆滿桃子、剝開的石榴、紫葡萄和無花果", "sub:oil"),
+    ("oil-03", "生日快樂 可愛深紅愛淺紅", "", "酒紅色的深底，銀色高腳盤上一個大蛋糕，堆著裹了糖霜的櫻桃、草莓和玫瑰", "sub:oil"),
+   ]),
+  dict(id="animal", cls="tier lb t5 s-animal", name=("動物慶生",), noun="多畫風生日圖・動物慶生", sizes="(max-width: 860px) 46vw, 340px", lead_sizes="(max-width: 860px) 92vw, 640px",
+   h2="動物慶生：湖上水獺、桌邊貓狗",
+   intro="愛看小動物的話別錯過這層。有隻水獺仰躺在湖水上閉著眼笑，肚子上抱著綁緞帶的禮物，看著心情就輕鬆。",
+   images=[
+    ("animal-01", "生日快樂 走到哪都有好夥伴", "", "森林空地上，台灣黑熊、小鹿、松鼠和藍鵲戴著紙帽，圍著樹樁上的莓果蛋糕，蛋糕上點了三根蠟燭", "sub:animal"),
+    ("animal-02", "生日快樂 戴上紙帽笑開懷", "", "柴犬、虎斑貓和小鸚鵡戴著紙帽趴在桌邊，一起盯著一個草莓小蛋糕", "sub:animal"),
+    ("animal-03", "生日快樂 怡然自得", "", "水獺仰躺在湖水上，閉著眼睛笑，肚子上抱著一個綁著緞帶的禮物", "sub:animal"),
+   ]),
+  dict(id="pomo", cls="tier lc t6 s-pomo", name=("後現代幾何",), noun="多畫風生日圖・後現代幾何", sizes="(max-width: 860px) 46vw, 340px", lead_sizes="(max-width: 860px) 92vw, 640px",
+   h2="後現代幾何：撞色鮮明、線條活潑",
+   intro="亮橘底上拿圓柱圓錐疊出積木蛋糕，搭藍白棋盤格和三根蠟燭，造型俏皮很耐看。",
+   images=[
+    ("pomo-02", "生日快樂 驚喜疊得高又穩", "", "翠綠色的底，五個花樣都不同的禮物盒歪歪地疊成一座高塔，最上面打了一個黃色的大蝴蝶結", "sub:pomo"),
+    ("pomo-01", "生日快樂 手可摘星辰", "", "亮橘色的底，用圓柱、半球、圓錐疊成的積木蛋糕，有藍白直條和棋盤格，上面三根藍白相間的蠟燭", "sub:pomo"),
+    ("pomo-04", "生日快樂 大碗盛著快活", "", "亮粉紅色的底，紅白直條的大碗裡，長長的麵線捲到半空中繞了一圈又回到碗裡，旁邊兩顆圓滾滾的桃子，底下是藍白棋盤格的桌面", "sub:pomo"),
+   ]),
+  dict(id="paper", cls="tier la t7 s-paper", name=("紙雕",), noun="多畫風生日圖・紙雕", sizes="(max-width: 860px) 46vw, 340px", lead_sizes="(max-width: 860px) 92vw, 640px",
+   h2="紙雕：一層一層疊出立體卡片感",
+   intro="淡綠底上是一張打開的立體卡片，站起一座粉紅三層蛋糕，旁有氣球和禮物盒，看得出層層疊疊的紙雕感。",
+   images=[
+    ("paper-02", "生日快樂 如松柏之茂", "", "淡粉紅色的紙一層一層剪成圓窗，窗邊有松枝、桃花和雲，兩隻白鶴並肩站在石頭上", "sub:paper"),
+    ("paper-03", "生日快樂 一翻開全是新風景", "", "淡綠色的底，一張打開的立體卡片，裡面站起一座粉紅色三層蛋糕，旁邊是禮物盒、氣球和一串小三角旗", "sub:paper"),
+    ("paper-04", "生日快樂 風船解與月徘徊", "", "淡紫色的天空，一艘珊瑚紅的小紙帆船載滿禮物盒，船上綁著氣球，後面一輪淡黃色的大圓月，下面是一層層深紫色的紙浪", "sub:paper"),
+   ]),
+  dict(id="showa", cls="tier lb t8 s-showa", name=("昭和老海報",), noun="多畫風生日圖・昭和老海報", sizes="(max-width: 860px) 46vw, 340px", lead_sizes="(max-width: 860px) 92vw, 640px",
+   h2="昭和老海報：汽水、花束跟大桃子",
+   intro="粉紅底上，留聲機喇叭開出玫瑰、鬱金香和香豌豆花，愛懷舊海報味道的人會喜歡。",
+   images=[
+    ("showa-01", "生日快樂 歡喜像氣泡往上冒", "", "淡黃色的底，高高一杯翠綠色的哈密瓜汽水，上面有冰淇淋和櫻桃，後面一個穿綠底花朵和服的短髮女孩托著臉，抬頭微笑", "sub:showa"),
+    ("showa-03", "花從喇叭裡唱出來 生日過得像好歌", "", "粉紅色的底，老留聲機的大喇叭裡開出一大束玫瑰、鬱金香和香豌豆花", "sub:showa"),
+    ("showa-04", "生日快樂 提整籃清甜回家", "", "竹籃裡裝滿大顆的桃子，提把上綁著珊瑚紅的大蝴蝶結，底下是一大片深藍色的桌面", "sub:showa"),
+   ]),
+  dict(id="block", cls="tier lc t9 s-block", name=("簡約大色塊",), noun="多畫風生日圖・簡約大色塊", sizes="(max-width: 860px) 46vw, 340px", lead_sizes="(max-width: 860px) 92vw, 640px",
+   h2="簡約大色塊，大面積單色配主角",
+   intro="大紅底只放一塊多層蛋糕跟一顆櫻桃，畫面俐落不花俏，同事生日很合用。",
+   images=[
+    ("block-02", "生日快樂 給平凡添顆紅櫻桃", "", "大紅色的底，一塊直立的多層蛋糕，奶油色、粉紅色、深莓紅色一層一層，上面放著一顆櫻桃", "sub:block"),
+    ("block-01", "生日快樂 好事熟得恰到好處", "", "深青綠色的底，一顆很大的粉紅色桃子從上面垂下來，旁邊兩片綠葉", "sub:block"),
+    ("block-03", "生日快樂 好運專程送達", "", "整張圖就像一份從上面看的禮物，芥末黃的包裝紙，深綠色的緞帶交叉，左上角打了一個米黃色的大蝴蝶結", "sub:block"),
+   ]),
+  dict(id="film", cls="tier la t10 s-film", name=("底片攝影感",), noun="多畫風生日圖・底片攝影感", sizes="(max-width: 860px) 46vw, 340px", lead_sizes="(max-width: 860px) 92vw, 640px",
+   h2="底片攝影感生日圖，淡綠淡黃很自然",
+   intro="七顆彩色氣球與落在淡黃牆上的影子，簡單又有生活感。",
+   images=[
+    ("film-01", "生日快樂 窗台燭光陪著許願", "", "舊木窗台上一個草莓鮮奶油蛋糕，點著三根細蠟燭，旁邊一條格子布，後面是淡綠色的牆", "sub:film"),
+    ("film-03", "生日快樂 家常滋味伴長壽", "", "圓木桌上一碗麵線，放著一顆紅蛋和兩朵香菇，旁邊一小盤兩顆壽桃，後面是淡綠色的牆", "sub:film"),
+    ("film-04", "生日快樂 雲淡風輕近午天", "", "淡黃色的牆，老鐵窗上綁著七顆彩色氣球，影子落在牆上", "sub:film"),
+   ]),
+ ],
+ alt_tail="，圖上寫著：{}",
+ poems=dict(id="poems", h2="圖上古人句子出自哪裡？一覽表", intro="這頁有 11 句是照古人原文放進去的，下面列出作者和出處，點句子就能跳到那張圖。", rows=[
+   ("cloth-01", "如南山之壽", "先秦《詩經・小雅・天保》"),
+   ("cloth-02", "何人不愛牡丹花", "唐 徐凝〈牡丹〉"),
+   ("zen-04", "月到天心處　風來水面時", "宋 邵雍〈清夜吟〉"),
+   ("zen-03", "竹下忘言對紫茶", "唐 錢起〈與趙莒茶讌〉", "朋友在竹子下喝紫茶，聊得合拍到不必開口，就是忘言。"),
+   ("comic-02", "有朋自遠方來　不亦樂乎", "《論語・學而》"),
+   ("oil-03", "可愛深紅愛淺紅", "唐 杜甫〈江畔獨步尋花〉其五", "一大叢桃花裡深紅可愛、淺紅也可愛，捨不得只看一種。"),
+   ("animal-03", "怡然自得", "《列子・黃帝》"),
+   ("pomo-01", "手可摘星辰", "唐 相傳 李白〈夜宿山寺〉"),
+   ("paper-02", "如松柏之茂", "先秦《詩經・小雅・天保》"),
+   ("paper-04", "風船解與月徘徊", "宋 蘇軾〈六月二十七日望湖樓醉書〉其二", "「解與」是懂得跟，船在風裡漂，好像會跟月亮慢慢來回。"),
+   ("film-04", "雲淡風輕近午天", "宋 程顥〈春日偶成〉"),
+ ]),
+ wish_groups=dict(id="wishes", h2="現成生日祝福語，按一下就複製",
+  intro="想多傳幾句話給壽星，挑一句按「複製」，切回 LINE 貼上就能送出。",
+  groups=[
+   ("給長輩", ["祝您生日快樂，這一年身體健康，每天精神都飽滿！", "今天是您的生日，願您一整年平平安安、出門都順順利利。", "生日快樂！希望您天天好心情，生活裡常有開心的事。", "敬祝您生日快樂，願您這一年笑口常開，天天過得舒心。"]),
+   ("給朋友和同事", ["生日快樂！找天有空再約出來喝茶聊天，祝你今年順順利利。", "今天你當主角，祝你生日過得盡興，想去的地方都能成行！", "祝你生日快樂，願你今年工作順心，做什麼都得心應手。", "生日快樂啦，希望你這一年開心事特別多，大小事都順心。"]),
+   ("給家人", ["我們家的大主角生日快樂，願你這一年好消息不斷、笑口常開！", "生日這天特別祝你一切順心，身體健康，日子越過越甜。", "跟你說聲生日快樂，希望你今年出門平安、在家舒坦。", "祝家裡的壽星生日快樂！願你每天精神飽滿，過得輕鬆愉快。"]),
+   ("傳到群組", ["群組今天有壽星！大家一起祝你生日快樂，天天開心順心。", "跟大家一起喊聲生日快樂，願壽星這一年平平安安、好事連連！", "壽星生日快樂！大家一起沾沾喜氣，祝你身體健康、天天好心情。", "一起來祝今天的壽星生日快樂，願你這一年想做的事都順利！"]),
+  ]),
+ copy=dict(   # 以下三段是多畫風早安圖頁已上線的字，原樣沿用
+  cta_text="這頁的圖在 LINE 收到後，按「✏️ 加上名字」就能在圖下方印上名字。領圖不用點數，加名字一張用 1 點，新朋友送 5 張。免下載 App、免綁卡。",
+  cta_more="",
+  save_hint="    <p class=\"save-hint\" data-ga-loc=\"save-hint\">按圖下方「加 LINE 好友，送你這張圖」，在 LINE 按一下送出，圖就送到你的 LINE。<br>\n      一次送一張，喜歡幾張就按幾次，不用錢。</p>\n"),
+ faq=[
+  ("這些圖不用錢就能存到手機轉傳嗎？", ["拿這頁的圖不用錢，也不會用掉加好友送的張數，有兩種存法。", "點圖片下的「加 LINE 好友，送你這張圖」，在 LINE 按一下送出，圖就送到自己的 LINE，一次送一張、喜歡幾張就按幾次；也能手指長按圖片，存到手機相簿。"]),
+  ("可以在圖上加上壽星的名字嗎？", ["可以。先按圖下面的「加 LINE 好友，送你這張圖」，LINE 打開後按一下送出，圖就會送到自己的 LINE。接著按「✏️ 加上名字」，打上想寫的字送出，字就會印在圖的下方，原本的圖不變。", "最多 40 個字、最多 3 行，要放在同一則訊息裡一次打完再送出。領圖不用點數，加上名字一張用 1 點；新朋友加好友送 5 張，可以先免費試，用完要付費買點數。"]),
+  ("要傳給長輩，挑哪幾張比較適合？", ["想走喜氣濃色，可以挑台灣花布裡紅色花布配大壽桃那張，或是黃底圓盤放五個紅龜粿那張，畫面大方又熱鬧。", "如果長輩偏好淡色系，禪風淡彩裡米白紙上伸出桃枝、掛著兩顆泛紅大桃子那張，看起來清清淡淡的很舒服。"]),
+  ("生日過了幾天才想到，或是想提早傳，這些圖合用嗎？", ["可以。這些圖上都沒有寫日期，也沒有寫「早安」，不管提早傳、當天白天晚上傳，還是晚幾天補傳都能用。"]),
+  ("圖上配的句子是誰寫的？古人的句子有改過字嗎？", ["有兩種，古人的句子都沒有改字。其中 11 句直接照古人原文寫上去，其餘是為這些圖新寫的現代短句，沒有出處。", "古人的句子包含杜甫、徐凝、錢起、蘇軾、邵雍、程顥寫的詩，還有相傳是李白寫的詩，以及出自《詩經》的句子，另外《論語》和《列子》各有一句。這 11 句的出處都列在上面的表裡。"]),
+  ("這些圖是真的花布、油畫、紙雕或底片照片嗎？誰做的？", ["都不是，這頁所有的圖都是早安圖王用 AI 做出來的。", "頁面上寫的台灣花布、文藝復興風、紙雕、昭和老海報和底片攝影感，指的都是畫面看起來的樣子，並不是真的花布、油畫、紙雕、老海報或底片照片。"]),
+  ("官網已經有生日快樂早安圖，跟這頁有什麼不同？", ["主要差在圖上有沒有寫「早安」和稱呼，以及怎麼分類。", "如果你要找寫著「早安」，或是已經印上「媽媽」「爸爸」「阿公」「外婆」「王老師」的款式，可以去<a href=\"../birthday/\">生日快樂早安圖</a>那頁；這頁全都不帶稱呼，直接用 10 種畫風分區，兩邊的圖都不用錢。"]),
+ ],
+ related=["birthday", "morning-art", "generator", "good-night"], more_extra=["cold-art", "mothers-day", "valentine", "womens-day"],
+),
+# </birthday-art>
 ]
 
 from wallpapers import WALL_TOPICS  # 手機桌布兩頁（新年、羊年）：內容在 wallpapers.py
