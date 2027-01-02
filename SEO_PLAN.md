@@ -195,6 +195,20 @@
   - 上線後：tuwang 圖庫要重產（`build_image_library` 的 `SOLO_SLUGS` 加 `dragon-boat`）再部署，領圖後才會有「✏ 加上名字」
 
 <!-- /dragon-boat -->
+<!-- birthday-art -->
+## 進度（第十四批，2027-01-02，分支 `birthday-art`；多畫風生日圖）
+
+- [x] 新頁 `/zaoan/birthday-art/`（30 張，照畫風分 10 區、每區 3 張：`#cloth` 台灣花布、`#zen` 禪風淡彩、`#comic` 溫暖漫畫、`#oil` 文藝復興風、`#animal` 動物慶生、`#pomo` 後現代幾何、`#paper` 紙雕、`#showa` 昭和老海報、`#block` 簡約大色塊、`#film` 底片攝影感）；照傳給誰挑的小圖 `#who`、古人句子出處表 `#poems`（11 句，三句有補充說明）、可複製的生日祝福語 16 句 `#wishes` 與 7 題 FAQ。已上線（2027-01-02 21:29，`b4f74ed`）
+  - 主打「多畫風生日圖、生日祝福圖、生日賀圖」。和 `/zaoan/birthday/` 的分法：標題不搶那頁的「生日快樂早安圖」；那頁有寫「早安」和寫上稱呼的款，這頁照畫風分、圖上都沒有「早安」和稱呼。`faq.diff` 講兩頁差在哪，兩頁互相連結
+  - 圖上沒有年份、日期、歲數；頁名和介紹不寫自誇的字（質感、設計感這類），也不提年紀
+  - 圖用 codex 訂閱額度生的無字版，沒有花 API 的錢：生 40 張、採用 30 張，沒有重畫。字由 `D:\zaoan-gen\bd\typeset.py` 用字型排上去，字體和顏色跟著畫風走
+  - 圖上的字：11 張是古人原文、19 張是新寫的現代短句。定案在 `C:\Dev\work\文案紀錄\早安圖王\2027-01-02-多畫風生日圖\` 的 `17-選版紀錄-圖上的字.md`，原文核對在 `14-詩句原文核對.txt`，頁面文字在 `29-選版紀錄-頁面文字.md`
+  - 頁面由 `D:\zaoan-gen\bd\web\page.py` 產生，不要直接改 `topics.py` 的這一段。改頁面文字：改 `choice.json` → `pick.py` → `web\page.py` → `_src/build.py`。改圖上的字：改 `mklines.py` 並重跑 → `typeset.py <圖名>` → `readcheck\run.py` 重讀 → `web\page.py` → `_src/build.py`。改完跑 `web\funccheck.py`（長按送圖、複製、跳轉、缺字）和 `abcheck.py`（A/B 六頁有沒有變）
+  - 版面：`birthday-art.css`，十種畫風＝十層蛋糕，快速選單就是那座蛋糕，點一層跳到那一區。標題用自帶的圓體 `cake-round.woff2`（昭源圓體，OFL，只切標題用到的字，`page.py` 每次重切）；內文字型獨立切，不動別頁共用的字型檔
+  - 入口：首頁熱門主題（排在多畫風早安圖前面）；birthday、morning-art 的相關主題卡片（各換掉神明、星期那張，那兩頁移到「更多」）；morning、generator、good-night、valentine、womens-day、qingming、mothers-day、dragon-boat、christmas、new-year、dongzhi、yuanxiao 的「更多」清單。A/B 測試的 6 頁沒動，等 2/11 測完再加
+  - LINE 圖庫已收（tuwang `8c57276`，2027-01-02 21:32）：生日的現成圖 9 → 39 張，領圖後有「✏ 加上名字」
+
+<!-- /birthday-art -->
 ## 觀微閣導流測試（2026-12-29，2026-12-29 上線）
 
 - 元旦與過年六頁（new-year、chinese-new-year、cny-eve、cny-day1、caishen、kaigong）在頁尾加好友 CTA 之後多一塊「2027 感情運勢，想看看嗎？」，直接連到觀微閣的 LINE；`_src/topic_page.py` 的 `guanwei()`
@@ -239,6 +253,7 @@
 | 24 | `/zaoan/qingming/` | 清明節圖片、清明節祝福圖、清明平安、清明節可以說快樂嗎 | FAQ 有 2027 日期 | 15 | 第十一批，2027-01-02 完成 |
 | 25 | `/zaoan/mothers-day/` | 母親節圖片、母親節快樂圖片、母親節祝福語、婆婆岳母母親節祝福 | FAQ 有 2027 日期 | 30 | 第十二批，2027-01-02 完成 |
 | 26 | `/zaoan/dragon-boat/` | 端午節圖片、端午安康圖片、端午節祝福語、端午可以說快樂嗎 | FAQ 有 2027 日期 | 23 | 第十三批，2027-01-02 完成 |
+| 27 | `/zaoan/birthday-art/` | 多畫風生日圖、生日祝福圖、生日賀圖 | 不帶年份 | 30 | 第十四批，2027-01-02 上線 |
 
 ## 待做頁（第二批起，依 SEO_RESEARCH.md 第 4 節）
 
