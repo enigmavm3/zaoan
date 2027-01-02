@@ -153,7 +153,9 @@ solo = {t["slug"] + "/index.html" for t in SOLO_TOPICS}
 no_own = lambda h: re.sub(r'<(\w+) class="own-font">[\s\S]*?</\1>', "", h)
 # 既有頁多出來的新字（「婦」＝婦女節圖片的連結）：不放進共用那份，只有用到的頁多載一個幾百位元組的小字型檔
 LATE = "婦"
-shared_css = fonts.build([no_own(h) for f, h in built.items() if f not in solo], used_fonts, skip=LATE)
+# 共用那份原本有、現在沒有頁面用到的字：留著，不然字型檔名會換掉，A/B 測試那六頁的檔案就會跟著變（2/11 測完可以清空）
+KEEP = "追思"
+shared_css = fonts.build([no_own(h) for f, h in built.items() if f not in solo] + [f"<p>{KEEP}</p>"], used_fonts, skip=LATE)
 late_css = "\n" + fonts.build([], used_fonts, only=LATE)
 has_late = lambda h: bool(set(LATE) & fonts.page_chars([h]))
 font_css = {f: fonts.build([h], used_fonts) if f in solo or no_own(h) != h else shared_css + (late_css if has_late(h) else "") for f, h in built.items()}
