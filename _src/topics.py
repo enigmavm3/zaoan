@@ -162,7 +162,7 @@ dict(
   ("冬至祝福語怎麼寫比較得體？",
    ["短短一句就好：問候＋湯圓＋平安健康。例如「冬至快樂！吃碗熱湯圓，全家團團圓圓、平平安安。」給長輩可以加一句「天冷多穿一件」。給朋友、同事、客戶的句子，整理在<a href=\"#wishes\">冬至祝福語</a>，可以直接複製。"]),
  ],
- related=["christmas", "new-year", "cold-weather", "generator"], more_extra=["valentine", "womens-day", "qingming", "mothers-day"],
+ related=["christmas", "new-year", "cold-weather", "generator"], more_extra=["valentine", "womens-day", "qingming", "mothers-day", "dragon-boat"],
 ),
 
 # ───────────────────────────── 2. 長輩圖產生器 ─────────────────────────────
@@ -212,7 +212,7 @@ dict(
   ("做好的圖怎麼傳給親友？",
    ["圖做好會傳到 LINE 聊天室，按住圖片選「轉傳」就能傳給親友或群組。圖片只暫存供傳送，喜歡的圖請自己存到手機。"]),
  ],
- related=["morning", "good-night", "chinese-new-year", "deity"], more_extra=["valentine", "womens-day", "qingming", "mothers-day"],
+ related=["morning", "good-night", "chinese-new-year", "deity"], more_extra=["valentine", "womens-day", "qingming", "mothers-day", "dragon-boat"],
 ),
 
 # ───────────────────────────── 3. 聖誕節 ─────────────────────────────
@@ -341,7 +341,7 @@ dict(
    ["用中文、講平安和健康最得體，例如「聖誕快樂！祝您平安喜樂、天天開心。」平安夜可以說「祝您平平安安、一夜好眠」。"]),
  ],
  related=["dongzhi", "new-year", "cold-weather", "generator"],
- more_extra=["christmas-wallpaper", "valentine", "womens-day", "qingming", "mothers-day"],
+ more_extra=["christmas-wallpaper", "valentine", "womens-day", "qingming", "mothers-day", "dragon-boat"],
 ),
 
 # ───────────────────────────── 4. 元旦 ─────────────────────────────
@@ -458,7 +458,7 @@ dict(
   ("元旦祝福語怎麼寫比較得體？",
    ["短短一句就好：新年快樂＋平安健康。例如「2027 新年快樂！祝您新的一年平安健康、萬事如意。」給長輩可以加一句「天冷多穿一點」。給朋友、同事、客戶、家族群組的句子，整理在<a href=\"#wishes\">元旦祝福語</a>，可以直接複製。"]),
  ],
- related=["christmas", "chinese-new-year", "dongzhi", "generator"], more_extra=["new-year-wallpaper", "goat-wallpaper", "cny-art", "valentine", "womens-day", "qingming", "mothers-day"],
+ related=["christmas", "chinese-new-year", "dongzhi", "generator"], more_extra=["new-year-wallpaper", "goat-wallpaper", "cny-art", "valentine", "womens-day", "qingming", "mothers-day", "dragon-boat"],
 ),
 
 # ───────────────────────────── 5. 天冷早安圖 ─────────────────────────────
@@ -610,7 +610,7 @@ dict(
   ("這些神明圖可以免費存下來嗎？",
    ["可以。這頁的圖都是早安圖王用 AI 做的。按圖下方的「加 LINE 好友，送你這張圖」，在 LINE 按一下送出，這張圖就送到你的 LINE，以恭敬的心分享給親友；也可以長按圖片存到手機。"]),
  ],
- related=["morning", "chinese-new-year", "good-night", "generator"], more_extra=["valentine", "womens-day", "qingming", "mothers-day"],
+ related=["morning", "chinese-new-year", "good-night", "generator"], more_extra=["valentine", "womens-day", "qingming", "mothers-day", "dragon-boat"],
 ),
 
 # ───────────────────────────── 7. 過年（2027 羊年） ─────────────────────────────
@@ -1204,7 +1204,7 @@ dict(
    ["看你要傳給誰，講幾句平常會說的關心就好。傳給長輩或爸媽，可以多關心身體，提醒過年後早晚還冷；傳給朋友，輕鬆問候有沒有吃湯圓、祝平安順心就很自然。",
     "如果一時想不到要打哪一句，這頁的<a href=\"#wishes\">元宵節祝福語</a>都幫你寫好了，點過去就能直接複製。"]),
  ],
- related=["chinese-new-year", "cny-day1", "dongzhi", "generator"], more_extra=["goat-wallpaper", "cny-art", "valentine", "womens-day", "qingming", "mothers-day"],
+ related=["chinese-new-year", "cny-day1", "dongzhi", "generator"], more_extra=["goat-wallpaper", "cny-art", "valentine", "womens-day", "qingming", "mothers-day", "dragon-boat"],
 ),
 
 # ═════════════════════════ 第三批（2026-12-04） ═════════════════════════
@@ -1288,7 +1288,7 @@ dict(
   ("有生日快樂長輩圖產生器嗎？",
    ["早安圖王就是 LINE 裡的 AI 長輩圖產生器：不用下載 App，打上名字就能做生日圖。和長輩圖 App、線上工具的比較，請看<a href=\"../generator/\">長輩圖產生器</a>。"]),
  ],
- related=["morning", "generator", "deity", "good-night"], more_extra=["valentine", "womens-day", "qingming", "mothers-day"],
+ related=["morning", "generator", "deity", "good-night"], more_extra=["valentine", "womens-day", "qingming", "mothers-day", "dragon-boat"],
 ),
 
 # ═════════════════════════ 第四批（2026-12-22）：常青頁 ═════════════════════════
@@ -1391,7 +1391,7 @@ dict(
   ("幾點傳早安圖比較好？",
    ["沒有一定，早上起床到九點左右都很自然。對方如果習慣睡晚一點，等他起床再傳，或晚一點傳到群組，比較不會吵到人。"]),
  ],
- related=["weekday", "good-night", "deity", "birthday"], more_extra=["cold-art", "morning-art", "almanac", "valentine", "womens-day", "qingming", "mothers-day"],
+ related=["weekday", "good-night", "deity", "birthday"], more_extra=["cold-art", "morning-art", "almanac", "valentine", "womens-day", "qingming", "mothers-day", "dragon-boat"],
 ),
 
 # ───────────────────────────── 14. 星期一到星期日早安圖（一頁七個錨點） ─────────────────────────────
@@ -1480,7 +1480,7 @@ dict(
   ("這 21 張圖可以存下來轉傳嗎？",
    ["可以，都是早安圖王用 AI 做的。按圖下方的「加 LINE 好友，送你這張圖」，在 LINE 按一下送出就會收到；或長按圖片存到手機，再傳給親友和群組。"]),
  ],
- related=["morning", "good-night", "cold-weather", "generator"], more_extra=["cold-art", "morning-art", "almanac", "valentine", "womens-day", "qingming", "mothers-day"],
+ related=["morning", "good-night", "cold-weather", "generator"], more_extra=["cold-art", "morning-art", "almanac", "valentine", "womens-day", "qingming", "mothers-day", "dragon-boat"],
 ),
 
 # ───────────────────────────── 15. 晚安圖（常青） ─────────────────────────────
@@ -1560,7 +1560,7 @@ dict(
   ("晚安祝福語怎麼寫，長輩看了會開心？",
    ["一句關心加一句祝福就夠，例如「今天辛苦了，祝您一夜好眠」。不用寫長，睡前看得輕鬆最好。更多句子整理在<a href=\"#wishes\">晚安祝福語</a>，可以直接複製。"]),
  ],
- related=["morning", "weekday", "deity", "generator"], more_extra=["cold-art", "valentine", "womens-day", "qingming", "mothers-day"],
+ related=["morning", "weekday", "deity", "generator"], more_extra=["cold-art", "valentine", "womens-day", "qingming", "mothers-day", "dragon-boat"],
 ),
 ]
 
@@ -1676,7 +1676,7 @@ dict(
   ("可以加上名字嗎？",
    ["這頁的農民曆早安圖是先做好的，日期和宜忌不能改。想要有名字的早安圖，加 LINE 好友「早安圖王」，點選單「早安」選風格，再打上「美華姐 早安」這樣的字，幾秒鐘就做好。加好友先送 5 張免費，不用綁卡。"]),
  ],
- related=["weekday", "morning", "cold-weather", "new-year"], more_extra=["valentine", "womens-day", "qingming", "mothers-day"],
+ related=["weekday", "morning", "cold-weather", "new-year"], more_extra=["valentine", "womens-day", "qingming", "mothers-day", "dragon-boat"],
 ),
 # <valentine>
 # ───────────────────────────── 情人節圖片（設計款） ─────────────────────────────
@@ -1770,7 +1770,7 @@ dict(
   ("圖上的句子是誰寫的？古人的話有改過字嗎？", ["圖上的字分成兩種，一共有 6 句是古人的原文，一個字都沒改；其他都是為了這些圖新寫的現代短句，沒有另外的出處。", "這些古人句子並不全是詩詞，除了李白、盧照鄰、劉方平、高駢和《詩經》的詩詞，其中一句「陌上花開 可緩緩歸矣」是吳越王錢鏐寫給王妃的信。想看這 6 句各出自哪裡，往上拉到上面的表格，點句子就會跳到那張圖。"]),
   ("這些圖是真的油畫或刺繡作品嗎？是誰做的？", ["不是真的油畫、刺繡或海報，這頁全部都是早安圖王用 AI 做的圖。", "頁面上提到油畫感、刺繡和羊毛氈的樣子、紙拼貼的樣子或老海報，講的是圖面看起來的感覺，不是真的手工作品，也不是實物拍出來的。"]),
  ],
- related=["morning", "good-night", "birthday", "chinese-new-year"], more_extra=["womens-day", "qingming", "mothers-day"],
+ related=["morning", "good-night", "birthday", "chinese-new-year"], more_extra=["womens-day", "qingming", "mothers-day", "dragon-boat"],
 ),
 # </valentine>
 # <womens-day>
@@ -1868,7 +1868,7 @@ dict(
   ("圖片裡那些詩詞是誰寫的？是原文嗎？", ["有 9 句出自杜甫、韓愈、王之渙、蘇軾、朱熹、秦觀的詩詞，全都是原文，一個字都沒改；另一部分則是新寫的現代短句。", "另外補充一下，「小園幾許 收盡春光」那句除了秦觀，也有人說是明代張綖寫的。想看哪句對應哪張圖，滑到出處表點一下就行。"]),
   ("這些圖是真的油畫或刺繡拍出來的嗎？是誰做的？", ["都不是，這頁所有的圖都是早安圖王用 AI 做的。", "上面寫的油畫感、刺繡和羊毛氈的樣子，還有老海報、花草裝飾風跟漫畫，指的都是畫面看起來的感覺，不是真的作品或拿實物拍的。"]),
  ],
- related=["morning", "birthday", "good-night", "weekday"], more_extra=["valentine", "qingming", "mothers-day"],
+ related=["morning", "birthday", "good-night", "weekday"], more_extra=["valentine", "qingming", "mothers-day", "dragon-boat"],
 ),
 # </womens-day>
 # <qingming>
@@ -1946,7 +1946,7 @@ dict(
   ("圖片裡的字是誰寫的？詩詞有沒有改過？", ["一部分是為這些圖新寫的短句，沒有別的出處。其餘 5 句是古人詩詞，全都照原文，沒改過字。", "這些詩詞出自王維、賀知章、志南、杜甫和張栻，其中「桃紅復含宿雨 柳綠更帶朝煙」也有人說是皇甫冉寫的。出處表有把這 5 句列出來，想看配哪張圖，點句子就能直接跳過去。"]),
   ("這些圖是真的油畫或刺繡嗎？是誰做的？", ["不是，這些圖全部都是早安圖王用 AI 做的。", "頁面上寫的油畫感、版畫感，或是像刺繡、紙拼貼、植物圖鑑的樣子，都是在說畫面看起來的風格，並不是真的拿畫布去畫、拿針線去繡，也不是真的照片或實體海報。"]),
  ],
- related=["morning", "morning-art", "weekday", "good-night"], more_extra=["womens-day", "mothers-day"],
+ related=["morning", "morning-art", "weekday", "good-night"], more_extra=["womens-day", "mothers-day", "dragon-boat"],
 ),
 # </qingming>
 # <mothers-day>
@@ -2045,9 +2045,98 @@ dict(
   ("圖上的句子是誰寫的？古詩有改字嗎？", ["圖上的字分兩種，其中 6 句是古人詩詞，完全照原文放上去、沒有改字；其餘是為了這批圖新寫的現代短句。", "古詩的作者有孟郊、于良史、皮日休、劉禹錫、蘇軾，還有一句出自《詩經》。詳細出處就列在圖片下面、常見問題上面的出處表，點句子還能直接跳到那張圖。"]),
   ("這些圖是真的花布或油畫拍的嗎？是誰做的？", ["不是真的花布、油畫、刺繡或海報，這些圖全部都是早安圖王用 AI 做出來的。", "頁面上寫的台灣花布、油畫感、版畫或紙摺，都是在形容圖片看起來的風格，方便你照喜歡的樣子挑選。"]),
  ],
- related=["morning-art", "birthday", "morning", "good-night"], more_extra=["womens-day", "qingming"],
+ related=["morning-art", "birthday", "morning", "good-night"], more_extra=["womens-day", "qingming", "dragon-boat"],
 ),
 # </mothers-day>
+# <dragon-boat>
+# ───────────────────────────── 端午節圖片（設計款） ─────────────────────────────
+# 由 C:\\Users\\User\\zaoan-gen\\next\\web\\page.py 產生（改字、換圖都重跑它，不要直接改這裡）。使用者看得到的字走 Gemini 擬稿、codex 審稿；圖是訂閱額度生的。
+# rooms=True 借用羊年賀圖頁的骨架，版面全部在 dragon-boat.css（body.zong-page）
+dict(
+ visual=dict(body_class="zong-page", stylesheet="dragon-boat.css", any_size=True, rooms=True, hero_pics=["dragon-boat-floralcloth-04", "dragon-boat-comic-01", "dragon-boat-memphis-01"], og=("og.jpg", 1200, 630, "dragon-boat-floralcloth-01"),
+  kicker="安康、快樂都有，挑張順眼的來傳",
+  nav_title="先選你要傳給誰",
+  lead_after=["拿圖不用錢：按圖下方「加 LINE 好友，送你這張圖」，到 LINE 按一下送出，圖先傳進自己的 LINE 再轉給別人，也能長按存手機。圖上文字是古人詩詞或新寫短句，想附文字去 <a href=\"#wishes\">祝福語</a> 挑。"]),
+ slug="dragon-boat", kind="generic", crumb="端午節圖片", short="端午節圖片", emoji="🎋",
+ title="端午節圖片｜免費端午安康祝福圖，傳給家人朋友｜早安圖王",
+ desc="收錄 23 張端午節祝福圖，按家人長輩、朋友同事和群組分好，想傳端午安康圖片或端午快樂都有。風格包含台灣花布、漫畫、植物圖鑑等樣子，挑好圖按加 LINE 好友就送圖，不用錢，頁尾也有祝福語能直接複製。",
+ h1="端午節圖片", h1_html="<span>端午節</span><span>圖片</span>",
+ lead=["這頁收了 23 張正方形端午節圖片，有粽子、龍舟、香包、艾草這些過節畫面，照家人長輩、朋友同事和群組分好三區。"],
+ sections=[
+  dict(id="family", cls="pole n8 lb to-family", name=("家人、", "長輩"), noun="端午節圖片・傳給家人長輩", sizes="(max-width: 860px) 46vw, 310px", lead_sizes="(max-width: 860px) 90vw, 640px",
+   h2="傳給家人長輩的端午節圖片",
+   intro="過節前幾天就能傳了。有紙拼提籃裝滿粽子、阿公和孫子看立蛋，也有剝開露出蛋黃的粽子，傳給家人報個平安。",
+   images=[
+    ("dragon-boat-comic-01", "人齊了 粽子特別香", "", "祖母和孫女坐在桌子後面大笑，前面一大盤粽子", "sub:comic"),
+    ("dragon-boat-washi-01", "端午節安康 拎著這籃回家過節", "", "米黃色的底，紙拼成的提籃裝滿粽子，提把上掛著一個粉橘色的香包", "sub:washi"),
+    ("dragon-boat-floralcloth-03", "端午節安康 熱氣把家人喊回來", "", "藍色的底，一個竹蒸籠裝滿粽子，旁邊是粉紅色和紅色的牡丹", "sub:floralcloth"),
+    ("dragon-boat-botanical-02", "端午安康 剝開先找那顆蛋黃", "", "淺綠色的底，粽葉上兩顆包好的粽子和兩塊剝開的粽子，看得到蛋黃、香菇和栗子，旁邊有栗子和花生", "sub:botanical"),
+    ("dragon-boat-comic-02", "端午快樂 中午最要緊的小事", "", "小男孩和祖父把下巴靠在桌上，盯著一顆立起來的蛋，旁邊一盤粽子", "sub:comic"),
+    ("dragon-boat-silhouette-03", "端午安康 山在遠處家在簷下", "", "黃綠色的天空，屋簷下掛著一串粽子和一把艾草，遠遠的有山和太陽", "sub:silhouette"),
+    ("dragon-boat-floralcloth-02", "掛念都縫在布裡 端午平安", "", "黃色的底，三個花布香包掛成一排，愛心形、菱形和圓形，下面都垂著流蘇", "sub:floralcloth"),
+    ("dragon-boat-botanical-01", "端午安康 五日逢佳節", "", "橘粉色的紙，一把艾草和菖蒲用紅繩綁在一起，旁邊兩顆粽子", "sub:botanical"),
+   ]),
+  dict(id="friends", cls="pole n8 lb to-friends", name=("朋友、", "同事"), noun="端午節圖片・傳給朋友同事", sizes="(max-width: 860px) 46vw, 310px", lead_sizes="(max-width: 860px) 90vw, 640px",
+   h2="傳給朋友、同事的端午節圖",
+   intro="平常各忙各的，趁這天傳給朋友或同事。瞇眼笑的小老虎、聞粽子的橘貓，還有山谷裡兩艘龍舟，選一張傳過去表心意。",
+   images=[
+    ("dragon-boat-comic-03", "端午安康 人在舟中便是仙", "", "粉紅色的夕陽天空，一隻柴犬、一隻橘貓和一隻白兔坐在紅色龍舟上，一起划槳大笑", "sub:comic"),
+    ("dragon-boat-deco-02", "端午平安 留住這縷清香", "", "紫色的底，中間一個綠色和金色的香包，下面垂著流蘇，兩邊各掛一顆金色小粽子", "sub:deco"),
+    ("dragon-boat-matchbox-01", "端午快樂 留點孩子氣給自己", "", "米黃色的底，一隻橘色的小老虎坐著瞇眼笑，胸前掛著一個香包", "sub:matchbox"),
+    ("dragon-boat-memphis-02", "端午安康 鼻子最先知道過節", "", "黃色的牆前，一隻橘貓坐在木桌上，伸長脖子聞一串掛在竹竿上的粽子", "sub:memphis"),
+    ("dragon-boat-woodcut-01", "端午平安 荷葉盛住半日清涼", "", "深綠色的底，一大片荷葉上放著三顆粽子，右上方一隻蜻蜓", "sub:woodcut"),
+    ("dragon-boat-memphis-01", "端午快樂 睜大眼去看夏天", "", "紫色的底，一個正面的彩色龍頭，眼睛大大的，黃色的長鬍鬚，下面是藍色波浪", "sub:memphis"),
+    ("dragon-boat-botanical-03", "端午臨中夏 時清日復長", "", "淺藍色的紙，開著橘紅色花的石榴樹枝，上面結了一顆小石榴，還掛著一顆粽子", "sub:botanical"),
+    ("dragon-boat-silhouette-02", "端午節安康 兩岸青山相對出", "", "綠色的山谷，太陽剛出來，河上遠遠的有兩艘龍舟", "sub:silhouette"),
+   ]),
+  dict(id="group", cls="pole n7 la to-group", name=("群組",), noun="端午節圖片・傳到群組", sizes="(max-width: 860px) 46vw, 310px", lead_sizes="(max-width: 860px) 90vw, 640px",
+   h2="端午節群組問候直接傳這幾張",
+   intro="一大早群組裡大家互傳問候，畫滿牡丹的藍色龍舟，或是紅底花布前掛六顆粽子這幾張都夠喜氣，丟進去大家一起熱鬧。",
+   images=[
+    ("dragon-boat-floralcloth-04", "端午節安康 在開滿花的浪裡划", "", "橘紅色的布，一艘畫滿粉紅色牡丹的藍色龍舟，一個人打鼓，五個人笑著划船，下面是海浪和大朵牡丹", "sub:floralcloth"),
+    ("dragon-boat-silhouette-01", "端午快樂 划進傍晚的橘色裡", "", "橘紅色的夕陽前面，一艘龍舟划在水上，一排人拿著槳，船頭坐著一個鼓手", "sub:silhouette"),
+    ("dragon-boat-deco-03", "端午安康 萬戶千門喜氣多", "", "寶藍色的底，三顆綠色粽子排成金字塔的樣子，綁著金色繩結，背後是金色的光芒", "sub:deco"),
+    ("dragon-boat-memphis-03", "端午節安康 水光瀲灩晴方好", "", "青綠色的底，橘色的大太陽前面一艘彩色龍舟，一個人打鼓，六個人划船，頭上都綁紅頭帶，下面是藍色的波浪", "sub:memphis"),
+    ("dragon-boat-floralcloth-01", "端午安康 嘉節慶年年", "", "紅底粉紅牡丹的花布前面，掛著一串六顆粽子", "sub:floralcloth"),
+    ("dragon-boat-silhouette-04", "端午快樂 如日之升", "", "紅色的大太陽前面，一個很大的深紫色龍頭影子，張著嘴，留著長長的鬍鬚，後面是橘色的山，下面是波浪", "sub:silhouette"),
+    ("dragon-boat-deco-01", "端午節安康 並肩划開水色", "", "深紅色的底，正面看過去的金色龍舟，中間一個金色龍頭，兩邊各四個人在划船，下面是綠色和金色的波浪", "sub:deco"),
+   ]),
+ ],
+ alt_tail="，圖上寫著：{}",
+ poems=dict(id="poems", h2="圖上的古人詩詞都出自哪裡", intro="下面列出這 8 句詩詞的作者與出處，點句子就會直接跳到那張圖。", rows=[   # lines.json 的 src
+   ("dragon-boat-botanical-01", "五日逢佳節", "宋 歐陽修〈端午帖子詞・皇帝閣〉其一"),
+   ("dragon-boat-comic-03", "人在舟中便是仙", "宋 歐陽修〈采桑子・天容水色西湖好〉"),
+   ("dragon-boat-botanical-03", "端午臨中夏　時清日復長", "唐 玄宗李隆基〈端午〉"),
+   ("dragon-boat-silhouette-02", "兩岸青山相對出", "唐 李白〈望天門山〉"),
+   ("dragon-boat-deco-03", "萬戶千門喜氣多", "宋 晏殊〈端午詞・內廷〉"),
+   ("dragon-boat-memphis-03", "水光瀲灩晴方好", "宋 蘇軾〈飲湖上初晴後雨二首〉其二"),
+   ("dragon-boat-floralcloth-01", "嘉節慶年年", "宋 歐陽修〈端午帖子詞・皇后閣〉其二"),
+   ("dragon-boat-silhouette-04", "如日之升", "先秦〈詩經・小雅・天保〉"),
+ ]),
+ wish_groups=dict(id="wishes", h2="可以直接複製的端午節祝福語",
+  intro="下面這些句子直接就能用，按旁邊的「複製」就可以貼進 LINE。",
+  groups=[
+   ("給家人長輩", ["端午安康，天氣越來越熱，在家記得多喝水、吹涼一點。", "先跟家裡問聲端午平安，最近忙歸忙，心裡都記掛著你們。", "祝大家端午節快樂，有空我們再約時間聚一聚、吃頓飯。", "過節了，傳個訊息問候一聲，願家裡大大小小都平安順心。"]),
+   ("給朋友", ["端午安康！好久沒碰面了，改天約出來喝杯茶聊聊天。", "過節問候一聲，祝你端午快樂，每天都過得輕鬆自在。", "天氣一熱就想到端午到了，祝你這陣子一切平安順利。", "最近過得還好嗎？先祝你端午節安康，有空隨時約！"]),
+   ("給同事和客戶", ["端午安康！平常在公司多虧互相照應，這陣子大家都辛苦了。", "先祝各位同事端午快樂，忙完手邊的事記得好好喘口氣。", "趁著佳節問候一聲，祝您端午安康，平日一切順利。", "平常感謝您的配合與幫忙，祝您與府上端午平安、順心愉快。"]),
+   ("傳到群組", ["各位早安，祝群組裡的大家端午安康，今天心情愉快！", "端午節快樂！天熱出門記得防曬補水，大家都要順順利利。", "進來跟大家打個招呼，祝各位端午平安，每天都開心順心。", "一年又到端午，祝福這裡的每一位安康平安、過得舒坦。"]),
+  ]),
+ copy=dict(   # 以下三段是羊年賀圖頁已上線的字，原樣沿用
+  cta_text="這頁的圖在 LINE 收到後，按「✏️ 加上名字」就能在圖下方印上名字。領圖不用點數，加名字一張用 1 點，新朋友送 5 張。免下載 App、免綁卡。",
+  cta_more="",
+  save_hint="    <p class=\"save-hint\" data-ga-loc=\"save-hint\">按圖下方「加 LINE 好友，送你這張圖」，在 LINE 按一下送出，圖就送到你的 LINE。<br>\n      一次送一張，喜歡幾張就按幾次，不用錢。</p>\n"),
+ faq=[
+  ("這些端午節圖片可以免費存下來轉傳嗎？", ["拿這頁的圖不用錢，也不會用掉加好友送的張數，有兩種存法。", "點圖片下的「加 LINE 好友，送你這張圖」，在 LINE 按一下送出，圖就送到自己的 LINE，一次送一張、喜歡幾張就按幾次；也能手指長按圖片，存到手機相簿。"]),
+  ("可以在端午節圖片上加上自己的名字嗎？", ["可以。先按圖下面的「加 LINE 好友，送你這張圖」，LINE 打開後按一下送出，圖就會送到自己的 LINE。接著按「✏️ 加上名字」，打上想寫的字送出，字就會印在圖的下方，原本的圖不變。", "最多 40 個字、最多 3 行，要放在同一則訊息裡一次打完再送出。領圖不用點數，加上名字一張用 1 點；新朋友加好友送 5 張，可以先免費試，用完要付費買點數。"]),
+  ("端午節可以說「快樂」嗎，還是只能說「安康」？", ["兩種都可以，平常都有人在說。這頁的圖「端午安康」「端午快樂」和「端午平安」都有，照你跟對方的交情挑就行。", "如果拿不準對方怎麼習慣，選「安康」或「平安」就很穩妥。"]),
+  ("2027 年端午節是哪一天、放幾天？前後幾天傳圖可以嗎？", ["2027 年端午節是 6 月 9 日星期三，農曆五月初五。照政府的辦公日曆表，那天放假一天。前後兩天都要上班，沒有連假。", "這些圖上面沒有寫日期。提早幾天先打招呼、當天傳，或是端午過了幾天想到再補傳，都可以。"]),
+  ("要傳給同事或客戶，挑哪幾張圖比較得體？", ["建議從「朋友、同事」區挑畫面清爽的幾張，給同事或客戶都很合適。", "像深綠底、大片荷葉放三顆粽子和一隻蜻蜓那張很耐看。綠色山谷裡太陽剛出來、河上遠遠兩艘龍舟那張很大方。紫底中間綠金香包配兩顆金色小粽子那張也端莊。"]),
+  ("圖上的文字是誰寫的？古詩有改字嗎？", ["圖上的字分兩種，一種是古人詩詞，一種是為這些圖新寫的現代短句。古人句子一共 8 句，全都照原文放上去，一個字都沒有改。", "作者有歐陽修、唐玄宗李隆基、李白、晏殊、蘇軾，還有一句出自《詩經》，有的寫端午，有的寫山水或別的事。詳細出處表就在圖的下面、常見問題的上面，點句子就能跳到那張圖。"]),
+  ("這些圖片是真的花布或版畫拍的嗎？是誰做的？", ["不是真的布料或作品，這頁所有圖都是早安圖王用 AI 做出來的。", "像台灣花布、版畫、紙拼貼或植物圖鑑這些，說的都是畫面看起來的樣子，不是真的刺繡、手繪或實品拍照。"]),
+ ],
+ related=["morning-art", "morning", "weekday", "good-night"], more_extra=["mothers-day", "qingming"],
+),
+# </dragon-boat>
 # ───────────────────────────── 17. 聖誕桌布與聖誕卡片（年輕人找手機桌布、英文聖誕卡） ─────────────────────────────
 dict(
  visual=dict(body_class="xmas-wall", stylesheet="christmas-wallpaper.css", any_size=True,
@@ -2369,7 +2458,7 @@ dict(
    ["不是名畫，也不是某位畫家畫的，這些圖都是早安圖王用 AI 做的。",
     "頁面上寫的文藝復興油畫、印象派等名稱，指的是呈現出來的畫風特色，方便大家依喜好挑選，並非真實畫作。"]),
  ],
- related=["chinese-new-year", "new-year", "yuanxiao", "kaigong"], more_extra=["goat-wallpaper", "new-year-wallpaper", "valentine", "womens-day", "qingming", "mothers-day"],
+ related=["chinese-new-year", "new-year", "yuanxiao", "kaigong"], more_extra=["goat-wallpaper", "new-year-wallpaper", "valentine", "womens-day", "qingming", "mothers-day", "dragon-boat"],
 ),
 # </cny-art>
 # <morning-art>
@@ -2517,7 +2606,7 @@ dict(
   ("這些是誰做的？油畫、紙雕和底片風格都是真的嗎？", ["都不是真的，這 40 張全都是早安圖王用 AI 做出來的。", "8 種風格只是幫大家分辨畫面看起來的樣子，不管是油畫、木版畫、紙雕、底片感，還是裡面的動物，都不是真的實體成品或照片。"]),
   ("這頁「質感早安圖」和官網另一頁的「早安圖」差在哪裡？", ["主要差在分類方式、張數和畫面風格。這頁放了 40 張，依台灣街景早晨、油畫花朵、底片攝影感等 8 種畫面風格整理，淡色和搶眼色都有，圖上的字是古人原文搭配現代短句。", "官網另一頁的<a href=\"../morning/\">早安圖</a>則有 30 張，是照花卉、風景、可愛動物、平安健康、正能量五類來分，兩邊都不用錢，看今天想傳哪種感覺，兩頁都能輪著挑。"]),
  ],
- related=["morning", "cold-weather", "weekday", "good-night"], more_extra=["cold-art", "valentine", "womens-day", "qingming", "mothers-day"],
+ related=["morning", "cold-weather", "weekday", "good-night"], more_extra=["cold-art", "valentine", "womens-day", "qingming", "mothers-day", "dragon-boat"],
 ),
 # </morning-art>
 # <cold-art>
@@ -2631,7 +2720,7 @@ dict(
   ("這些圖是實際拍的照片，還是真的畫作？", ["都不是，這 30 張圖全部都是早安圖王用 AI 做的。", "頁面上寫的膠彩花鳥、暖桌攝影、黏土小鎮、毛線織品、色鉛筆繪本、水彩風景，講的是圖片看起來的視覺風格，並不是真的膠彩畫、實拍照片、黏土、毛線織品、色鉛筆畫或水彩畫。"]),
   ("網站上還有「天冷早安圖」和「質感早安圖」，我該看哪一頁？", ["看你現在想傳哪一種感覺。想找冬天限定、有 6 種風格又帶古人句子或現代短句的，挑這頁 30 張就對了。", "喜歡文字直接一點、照寒流或保暖主題挑圖，推薦逛 <a href=\"../cold-weather/\">天冷早安圖</a>（共 24 張，分五區）；如果平常春夏秋冬都想換圖傳，不限冬天，那就看有 40 張、8 種風格的 <a href=\"../morning-art/\">質感早安圖</a>。"]),
  ],
- related=["cold-weather", "morning-art", "morning", "good-night"], more_extra=["almanac", "cny-art", "valentine", "womens-day", "qingming", "mothers-day"],
+ related=["cold-weather", "morning-art", "morning", "good-night"], more_extra=["almanac", "cny-art", "valentine", "womens-day", "qingming", "mothers-day", "dragon-boat"],
 ),
 # </cold-art>
 ]

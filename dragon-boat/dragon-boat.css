@@ -1,0 +1,125 @@
+/* 只有「端午節圖片」頁（body.zong-page）載入；共用的 style.css 不動。
+   版面＝掛粽子的竹竿：每一排上面橫一根竹竿，圖用棉繩綁著垂下來，長短不一；標題也是掛上去的一張牌子。選單是三個垂著流蘇的香包牌，分隔線是端午的五色線。 */
+.zong-page {
+  --paper: #fff9e3; --ink: #12321f; --ink-soft: #3f5a45; --leafc: #0b3d24; --orange: #ff9a4a; --sun: #ffd24a; --aqua: #8fe0d6; --lime: #c3e57a; --cord: #7a4a14; --redc: #c9210f; --rule: #d9cf9f; --card: #fff9e3; --red: #0b3d24; --red-deep: #062616;
+  --pad: max(24px, calc(50vw - 660px)); --ph: 26px;
+  --pole: repeating-linear-gradient(90deg, #0000 0 206px, #e8f3b4 206px 209px, #35601a 209px 213px, #0000 213px 216px), linear-gradient(#b5d766, #7cae3d 42%, #48761f);
+  --braid: repeating-linear-gradient(115deg, #15803d 0 12px, #d8230f 12px 24px, #ffcf24 24px 36px, #fff 36px 48px, #1b2a78 48px 60px);
+  --str: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100' preserveAspectRatio='none'%3E%3Cpath d='M50 0L6 100M50 0L94 100' fill='none' stroke='%237a4a14' stroke-width='5' vector-effect='non-scaling-stroke'/%3E%3C/svg%3E");
+  background: var(--paper); color: var(--ink); font-size: 19px; line-height: 1.85;
+}
+.zong-page::before { display: none; }
+.zong-page .topbar { background: var(--paper); border-bottom: 0; backdrop-filter: none; } .zong-page .seal { box-shadow: none; }
+.zong-page .topic > .wrap { max-width: none; padding-inline: var(--pad); }
+.zong-page .topic > .wrap:first-child, .zong-page .topic > .page-head { overflow: clip; background: var(--orange); } .zong-page .topic > .wrap:first-child { display: flow-root; padding-top: 0; padding-bottom: 12px; }
+.zong-page .crumbs { position: relative; z-index: 3; margin: 12px 0 0; padding: 0; color: var(--ink); } .zong-page .crumbs a { color: var(--ink); }
+
+/* 頁首：一根竹竿，三張圖掛在上面 */
+.zong-page .topic .page-head { position: relative; display: grid; grid-template-columns: minmax(0, .82fr) minmax(0, 1.18fr); column-gap: 56px; align-items: start; margin: 0; padding-block: 0; text-align: left; }
+.zong-page .page-head::before, .hall-plan::before, .zong-page .pole .pic::before { content: ""; position: absolute; z-index: 0; top: 0; left: -100vw; right: -100vw; height: var(--ph); background: var(--pole); box-shadow: 0 5px 0 rgba(18, 50, 31, .14); }
+.zong-page .page-head > * { grid-column: 1; }
+.zong-page .page-head h1 { margin: 0; padding-top: 74px; font-size: clamp(72px, 9.6vw, 142px); line-height: 1.06; letter-spacing: .01em; color: var(--leafc); } .zong-page .page-head h1 span { display: block; white-space: nowrap; } .zong-page .page-head h1::after { display: none; }
+.zong-page .page-head p { max-width: 24em; margin: 0; font-size: 20px; color: var(--ink); text-wrap: pretty; }
+.zong-page .page-head .kicker { margin: 20px 0 12px; font-family: var(--serif); font-weight: 900; font-size: 26px; line-height: 1.5; color: var(--leafc); }
+.zong-page .cover-pics { grid-column: 2; grid-row: 1 / 4; display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; align-items: start; }
+.cover-pics a { --s: 88px; position: relative; display: block; padding-top: var(--s); } .cover-pics a:nth-child(2) { --s: 196px; } .cover-pics a:nth-child(3) { --s: 120px; }
+.cover-pics a::before, .hall-plan a::before, .zong-page .pic figure::before { content: ""; position: absolute; z-index: 1; top: calc(var(--ph) - 2px); left: 22%; right: 22%; height: calc(var(--s) - var(--ph) + 4px); background: var(--str) center / 100% 100% no-repeat; }
+.cover-pics a::after, .hall-plan li::after, .zong-page .pic::after { content: ""; position: absolute; z-index: 1; top: -4px; left: calc(50% - 9px); width: 18px; height: calc(var(--ph) + 8px); border-radius: 6px; background: repeating-linear-gradient(#f3dca6 0 4px, var(--cord) 4px 6px); }
+.cover-pics img, .zong-page .pic img { position: relative; z-index: 2; display: block; width: 100%; height: auto; aspect-ratio: 1; border-radius: 0; box-shadow: 0 10px 0 rgba(18, 50, 31, .13); }
+.cover-pics a:focus-visible { outline: 5px solid var(--leafc); outline-offset: 4px; }
+
+/* 選單：三個掛著的香包牌，下面垂流蘇 */
+.zong-page .page-head .hall-plan { --s: 64px; position: relative; grid-column: 1 / -1; margin-top: 64px; padding-top: var(--ph); }
+.zong-page .page-head .hall-plan p { max-width: none; margin: 22px 0 -40px; font-family: var(--serif); font-weight: 900; font-size: 26px; color: var(--leafc); }
+.hall-plan ul { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 270px)); justify-content: end; gap: 40px; }
+.hall-plan li { position: relative; margin-top: calc(-1 * var(--ph)); } .zong-page .page-head .hall-plan p + ul { margin-top: -6px; }
+.hall-plan a { display: grid; justify-items: center; gap: 10px; margin-top: var(--s); padding: 16px 16px 14px; background: var(--tag); color: var(--ink); text-decoration: none; }
+.hall-plan a::after { content: ""; position: absolute; top: 100%; left: calc(50% - 15px); width: 30px; height: 62px; background: linear-gradient(var(--redc) 0 12px, #0000 12px), repeating-linear-gradient(90deg, var(--redc) 0 4px, #0000 4px 6.5px); }
+.hall-plan img { width: 100%; max-width: 238px; height: auto; aspect-ratio: 1; } .hall-plan b { font-family: var(--serif); font-weight: 900; font-size: 26px; line-height: 1.35; } .hall-plan b span { display: inline-block; }
+.hall-plan a:hover b { text-decoration: underline; text-decoration-thickness: 4px; text-underline-offset: 6px; } .hall-plan a:hover { color: var(--ink); } .hall-plan a:focus-visible { outline: 5px solid var(--leafc); outline-offset: 3px; border-radius: 0; }
+.zong-page .to-family { --tag: var(--lime); } .zong-page .to-friends { --tag: var(--aqua); } .zong-page .to-group { --tag: var(--sun); }
+.zong-page .page-head .lead-after { grid-column: 1 / -1; max-width: 40em; margin: 96px 0 56px; }
+
+/* 每區：標題牌佔一格，圖一排一根竹竿 */
+.zong-page .doc.wide { max-width: none; padding: 0; } .zong-page .doc.wide > * { max-width: none; }
+.zong-page .doc > section { position: relative; margin: 0; padding: 60px var(--pad); scroll-margin-top: 0; }
+.zong-page .doc h2 { display: block; margin: 0; padding: 0; border: 0; font-size: 36px; line-height: 1.35; letter-spacing: 0; color: var(--leafc); text-wrap: balance; word-break: keep-all; overflow-wrap: anywhere; }
+.zong-page .doc > .pole { overflow: clip; padding-top: 44px; background: var(--tag); }
+.zong-page .doc > .pole h2 { font-size: clamp(30px, 2.5vw, 36px); line-height: 1.32; } .zong-page .doc > .pole > p { margin: 0; text-wrap: pretty; }
+.zong-page .doc > .pole > .save-hint { border: 0; border-radius: 0; box-shadow: none; background: none; color: var(--ink); font-size: 17px; } .zong-page .save-hint a { color: inherit; }
+.zong-page .pic { --s: 70px; position: relative; min-width: 0; padding: 0; border: 0; border-radius: 0; background: none; } .zong-page .pic figure { position: static; margin: 0; padding-top: var(--s); }
+.zong-page .pic figcaption { position: relative; z-index: 2; margin-top: 22px; padding: 0; background: none; color: var(--ink); font-size: 21px; line-height: 1.4; text-align: left; word-break: keep-all; text-wrap: balance; }
+.zong-page .pic-line { display: flex; flex-wrap: wrap; align-items: center; justify-content: flex-start; min-height: 48px; margin: 0; padding: 4px 0; border: 0; font-size: 18px; letter-spacing: 0; text-align: left; color: var(--ink); }
+.zong-page .pic-line b { color: inherit; } .zong-page .pic-line span { text-decoration-color: currentColor; text-decoration-thickness: 1px; } .zong-page .pic-line:hover { color: var(--ink); } .zong-page .pic-line:hover span { text-decoration-thickness: 3px; } .zong-page .pic-line:focus-visible { outline: 3px solid var(--leafc); outline-offset: 2px; }
+.zong-page .pic[id] { scroll-margin-top: 80px; }
+.zong-page .tl-grid { margin: 0; color: var(--ink); } .zong-page .tl-grid * { color: var(--ink); }
+@media (min-width: 861px) {
+  .zong-page .doc > .pole { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); grid-template-rows: auto auto 1fr; column-gap: 26px; align-items: start; }
+  .pole .pic-grid { display: contents; }
+  .zong-page .pole { --h: 1; } .zong-page .to-friends { --h: 3; } .zong-page .to-group { --h: 1 / 3; }   /* 標題牌放第幾欄 */
+  .zong-page .doc > .pole::before { content: ""; position: relative; z-index: 2; grid-column: var(--h); grid-row: 1 / 4; align-self: stretch; margin-top: 74px; background: var(--paper); box-shadow: 0 10px 0 rgba(18, 50, 31, .13); }
+  .zong-page .doc > .pole::after { content: ""; position: relative; z-index: 1; grid-column: var(--h); grid-row: 1; justify-self: stretch; height: 52px; margin: 24px 22% 0; background: var(--str) center / 100% 100% no-repeat; }
+  .zong-page .doc > .pole > h2, .zong-page .doc > .pole > p { position: relative; z-index: 3; grid-column: var(--h); padding-inline: 22px; }
+  .zong-page .doc > .to-friends::before, .zong-page .doc > .to-group::before { grid-row: 1 / 3; }
+  .zong-page .pole > h2 { grid-row: 1; padding-top: 104px; } .zong-page .doc > .pole > p { grid-row: 2; padding-top: 14px; padding-bottom: 24px; } .zong-page .doc > .pole > .save-hint { grid-row: 3; margin: 0; padding: 0 22px 24px; }
+  .pole .pic:nth-child(1 of .pic) { --s: 168px; grid-column: 3 / 5; grid-row: 1 / 5; } .to-friends .pic:nth-child(1 of .pic) { grid-column: 1 / 3; }
+  .pole .pic:nth-child(1 of .pic) figcaption { margin-top: 26px; font-size: 32px; } .pole .pic:nth-child(1 of .pic) figure::before { left: 30%; right: 30%; }
+  .pole .pic:nth-child(2 of .pic) { --s: 128px; grid-column: 2; grid-row: 1 / 4; } .to-friends .pic:nth-child(2 of .pic) { grid-column: 4; }
+  .pole .pic:nth-child(n+3 of .pic) { grid-row: 4; margin-top: 52px; } .pole .pic:nth-child(3 of .pic) { --s: 118px; grid-column: 1; } .pole .pic:nth-child(4 of .pic) { grid-column: 2; } .to-friends .pic:nth-child(3 of .pic) { grid-column: 3; } .to-friends .pic:nth-child(4 of .pic) { grid-column: 4; }
+  .pole .pic:nth-child(n+5 of .pic) { grid-row: 6; } .pole .pic:nth-child(5 of .pic) { --s: 84px; grid-column: 1; } .pole .pic:nth-child(6 of .pic) { --s: 132px; grid-column: 2; } .pole .pic:nth-child(7 of .pic) { --s: 66px; grid-column: 3; } .pole .pic:nth-child(8 of .pic) { --s: 110px; grid-column: 4; }
+  /* 七張的區：標題牌佔兩格，下面兩張，再一排四張 */
+  .n7 .pic:nth-child(2 of .pic) { --s: 70px; grid-column: 1; grid-row: 4; margin-top: 52px; } .n7 .pic:nth-child(3 of .pic) { --s: 112px; grid-column: 2; }
+  .n7 .pic:nth-child(4 of .pic) { --s: 120px; grid-column: 1; grid-row: 6; } .n7 .pic:nth-child(5 of .pic) { --s: 72px; grid-column: 2; } .n7 .pic:nth-child(6 of .pic) { --s: 104px; grid-column: 3; } .n7 .pic:nth-child(7 of .pic) { --s: 60px; grid-column: 4; }
+  .zong-page .pole .after-save { grid-column: 1 / -1; grid-row: 5; margin-top: 30px; } .zong-page .pole .pic:nth-child(n+5 of .pic) ~ .after-save { grid-row: 7; } .zong-page .pole .tl-grid { grid-column: 1 / -1; grid-row: 8; margin-top: 30px; }
+}
+.zong-page .after-save { position: relative; z-index: 3; border-radius: 0; background: var(--paper); color: var(--ink); } .zong-page .after-save .as-thumb { box-shadow: none; border-radius: 0; }
+
+/* 加好友：粽葉綠，上面一條五色線 */
+.zong-page .topic-cta { position: relative; margin: 0; padding: 62px var(--pad) 56px; border-radius: 0; box-shadow: none; background: var(--leafc); color: #fff; }
+.zong-page .topic-cta::before { content: ""; position: absolute; inset: 0 0 auto; height: 14px; background: var(--braid); }
+.zong-page .topic-cta .cta-title { font-size: 36px; color: var(--sun); } .zong-page .topic-cta p { max-width: 36em; margin-inline: auto; color: #fff; } .zong-page .topic-cta .trust-line, .zong-page .topic-cta .trust-line *, .zong-page .topic-cta .qr-desk p { color: #fff; }
+
+/* 出處：兩欄，每句前面一顆小粽子 */
+.zong-page #poems > p { max-width: 38em; margin: 12px 0 0; color: var(--ink-soft); }
+.zong-page .poem-list { list-style: none; margin: 30px 0 0; padding: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 10px 60px; }
+.zong-page .poem-list li { position: relative; display: block; margin: 0; padding: 6px 0 14px 54px; border: 0; border-bottom: 2px solid var(--rule); font-size: 18px; line-height: 1.6; color: var(--ink-soft); }
+.zong-page .poem-list li::before { content: ""; position: absolute; left: 2px; top: 16px; width: 36px; height: 32px; background: linear-gradient(#0000 56%, #f3dca6 56% 66%, #0000 66%), linear-gradient(100deg, #3f8f3a 50%, #2a6b2b 50%); clip-path: polygon(50% 0, 100% 88%, 92% 100%, 8% 100%, 0 88%); }
+.zong-page .poem-list a { display: flex; align-items: center; min-height: 48px; font-family: var(--serif); font-weight: 900; font-size: 27px; line-height: 1.4; color: var(--leafc); text-decoration: none; }
+.zong-page .poem-list a:hover { text-decoration: underline; text-decoration-thickness: 3px; text-underline-offset: 5px; } .zong-page .poem-list a:focus-visible { outline: 3px solid var(--leafc); outline-offset: 2px; }
+
+/* 祝福語 */
+.zong-page .doc > #wishes { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 26px; background: var(--orange); }
+.zong-page #wishes > h2, .zong-page #wishes > p { grid-column: 1 / -1; margin: 0; } .zong-page #wishes > p { max-width: none; margin-top: -14px; }
+.zong-page .wish-box { position: relative; margin: 0; padding: 36px 30px 18px; border: 0; border-radius: 0; background: var(--paper); box-shadow: none; color: var(--ink); } .zong-page .wish-box::before { content: ""; position: absolute; inset: 0 0 auto; height: 12px; background: var(--braid); }
+.zong-page .wish-box h3 { margin: 0 0 6px; font-size: 27px; color: var(--leafc); }
+.zong-page .doc .wish-list li { padding: 12px 0; border-top: 1px solid var(--rule); } .zong-page .doc .wish-list li:first-child { border-top: 1px solid var(--rule); }
+.zong-page .copy-btn { border: 2px solid var(--leafc); border-radius: 0; background: none; color: var(--leafc); } .zong-page .copy-btn:hover { background: none; text-decoration: underline; } .zong-page .copy-btn.ok { background: var(--leafc); border-color: var(--leafc); color: #fff; }
+.zong-page #save h2, .zong-page #related h2, .zong-page #faq h2 { margin-bottom: 22px; }
+.zong-page .flow li { border: 0; border-radius: 0; box-shadow: none; background: #f4ecc6; } .zong-page .flow li::before { background: var(--leafc); }
+.zong-page #faq h2, .zong-page #faq .faq { max-width: 900px; margin-inline: auto; } .zong-page .faq details { border: 0; border-radius: 0; box-shadow: none; background: #f4ecc6; } .zong-page .faq .ans { color: var(--ink); }
+.zong-page .doc > #related { padding-top: 0; } .zong-page .rel-card { border-radius: 0; box-shadow: none; } .zong-page .rel-more { margin-top: 24px; }
+.zong-page .site-footer { background: var(--lime); border-top: 0; }
+
+@media (max-width: 1180px) { .zong-page .topic .page-head { column-gap: 30px; } .cover-pics { gap: 14px; } .zong-page .doc > .pole { column-gap: 18px; } .zong-page .pic figcaption { font-size: 18px; } .zong-page .pic-line { font-size: 16px; } .pole .pic:nth-child(1 of .pic) figcaption { font-size: 26px; } .hall-plan ul { gap: 24px; } .zong-page .doc > .pole > p { font-size: 17px; } }
+@media (max-width: 860px) {
+  .zong-page { --pad: 16px; --ph: 20px; font-size: 18px; }
+  .zong-page .topic .page-head { display: flow-root; } .zong-page .page-head::before { display: none; }
+  .zong-page .page-head h1 { padding-top: 4px; font-size: clamp(64px, 23vw, 150px); } .zong-page .page-head .kicker { margin: 10px 0 20px; font-size: 21px; } .zong-page .page-head p { font-size: 18px; }
+  .zong-page .cover-pics { position: relative; gap: 10px; } .zong-page .cover-pics::before { content: ""; position: absolute; top: 0; left: -100vw; right: -100vw; height: var(--ph); background: var(--pole); box-shadow: 0 4px 0 rgba(18, 50, 31, .14); }
+  .cover-pics a { --s: 52px; } .cover-pics a:nth-child(2) { --s: 86px; } .cover-pics a:nth-child(3) { --s: 62px; } .cover-pics img { box-shadow: 0 5px 0 rgba(18, 50, 31, .13); }
+  .cover-pics a::after, .hall-plan li::after, .zong-page .pic::after { left: calc(50% - 7px); width: 14px; }
+  .zong-page .page-head .lead { margin-top: 22px; }
+  .zong-page .page-head .hall-plan { --s: 46px; margin-top: 30px; padding-top: 0; } .zong-page .hall-plan::before { top: auto; display: none; } .zong-page .page-head .hall-plan p { margin: 0 0 14px; font-size: 22px; }
+  .hall-plan ul { position: relative; grid-template-columns: repeat(3, 1fr); gap: 10px; } .zong-page .page-head .hall-plan p + ul { margin-top: 0; } .hall-plan ul::before { content: ""; position: absolute; top: 0; left: -100vw; right: -100vw; height: var(--ph); background: var(--pole); box-shadow: 0 4px 0 rgba(18, 50, 31, .14); } .hall-plan li { margin-top: 0; padding-top: var(--s); }
+  .hall-plan a { gap: 6px; margin-top: 0; height: 100%; padding: 8px 6px 8px; align-content: start; } .hall-plan b { font-size: 20px; line-height: 1.3; text-align: center; } .hall-plan a::after { left: calc(50% - 11px); width: 22px; height: 40px; }
+  .zong-page .page-head .lead-after { margin: 66px 0 40px; }
+  .zong-page .doc > section { padding-block: 40px; } .zong-page .doc h2 { font-size: 28px; } .zong-page .doc > .pole { padding-top: 34px; } .zong-page .doc > .pole h2 { font-size: 30px; } .zong-page .doc > .pole > p { margin-top: 12px; }
+  .pole .pic-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 26px 12px; margin: 26px 0 0; align-items: start; } .pole .pic:first-child, .n8 .pic:nth-last-child(1 of .pic) { grid-column: 1 / -1; }
+  .zong-page .pic { --s: 48px; } .zong-page .pic:nth-child(4n+2 of .pic), .zong-page .pic:nth-child(4n+5 of .pic) { --s: 76px; } .zong-page .pic:first-child { --s: 62px; } .zong-page .pic img { box-shadow: 0 6px 0 rgba(18, 50, 31, .13); }
+  .zong-page .pic figcaption { margin-top: 16px; font-size: 19px; } .zong-page .pic:first-child figcaption, .n8 .pic:nth-last-child(1 of .pic) figcaption { font-size: 27px; } .zong-page .pic:first-child .pic-line i, .n8 .pic:nth-last-child(1 of .pic) .pic-line i { display: inline; } .zong-page .pic-line { font-size: 18px; }
+  .zong-page .pic[id] { scroll-margin-top: 12px; } .zong-page .pole .after-save, .zong-page .tl-grid { grid-column: 1 / -1; }
+  .zong-page .topic-cta { padding: 46px 16px 40px; } .zong-page .topic-cta .cta-title { font-size: 27px; }
+  .zong-page .poem-list { grid-template-columns: 1fr; gap: 6px; } .zong-page .poem-list a { font-size: 24px; } .zong-page .poem-list li { padding-left: 48px; font-size: 17px; }
+  .zong-page .doc > #wishes { display: block; } .zong-page #wishes > p { margin: 10px 0 0; } .zong-page .wish-box { margin-top: 18px; padding: 30px 16px 12px; } .zong-page .wish-box h3 { font-size: 24px; }
+  .zong-page .doc .wish-list li { flex-direction: row; align-items: center; gap: 12px; } .zong-page .copy-btn { align-self: center; padding-inline: 14px; }
+}
