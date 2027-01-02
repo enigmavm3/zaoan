@@ -646,7 +646,7 @@ document.addEventListener('click', function (e) {
     return "".join(out)
 
 
-HOT_FIRST = ["new-year", "chinese-new-year", "cny-art", "cold-art", "valentine", "womens-day", "qingming", "morning-art", "christmas"]  # 首頁主打：排在「熱門主題」最前面（節日過了就換），其餘照 topics.py 的順序
+HOT_FIRST = ["new-year", "chinese-new-year", "cny-art", "cold-art", "valentine", "womens-day", "qingming", "mothers-day", "morning-art", "christmas"]  # 首頁主打：排在「熱門主題」最前面（節日過了就換），其餘照 topics.py 的順序
 
 
 def hot_topics():
